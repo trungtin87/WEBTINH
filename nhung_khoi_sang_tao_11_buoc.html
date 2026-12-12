@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Những Khối Sáng Tạo: Vượt Qua Cơn Bế Tắc Ý Tưởng (11 Bước Kèm Hình Ảnh)</title>
+<style>
+    :root {
+        --bg: #f6f4f0;
+        --surface: #ffffff;
+        --surface-alt: #fbf9f5;
+        --text: #1f2421;
+        --text-muted: #5c6460;
+        --accent: #d96b27;
+        --accent-dark: #b35216;
+        --accent-soft: #fdf1e8;
+        --brass: #b88935;
+        --border: #e5e0d8;
+        --shadow: 0 10px 30px rgba(31, 36, 33, 0.07);
+        --radius: 16px;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        line-height: 1.75;
+        font-size: 16px;
+    }
+
+    /* Top Sticky Navigation */
+    .top-nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+        padding: 10px 20px;
+    }
+
+    .nav-inner {
+        max-width: 1040px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .nav-inner::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nav-brand {
+        font-weight: 800;
+        color: var(--accent);
+        white-space: nowrap;
+        font-size: 0.95rem;
+        margin-right: 6px;
+        letter-spacing: -0.01em;
+    }
+
+    .toc-chip {
+        text-decoration: none;
+        color: var(--text-muted);
+        background: var(--bg);
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: 0.84rem;
+        font-weight: 600;
+        white-space: nowrap;
+        border: 1px solid transparent;
+        transition: all 0.2s ease;
+    }
+
+    .toc-chip:hover {
+        color: var(--accent);
+        background: var(--accent-soft);
+        border-color: rgba(217, 107, 39, 0.25);
+    }
+
+    /* Container */
+    .container {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 32px 20px 80px;
+    }
+
+    /* Hero Section */
+    .hero {
+        background: var(--surface);
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
+        margin-bottom: 32px;
+    }
+
+    .hero-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        align-items: stretch;
+    }
+
+    @media (max-width: 820px) {
+        .hero-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .hero-image {
+        position: relative;
+        min-height: 320px;
+        background: #232323;
+    }
+
+    .hero-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .hero-body {
+        padding: 36px 34px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .hero-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--accent-soft);
+        color: var(--accent-dark);
+        font-weight: 700;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 5px 12px;
+        border-radius: 999px;
+        width: fit-content;
+        margin-bottom: 14px;
+    }
+
+    .hero h1 {
+        font-size: 1.95rem;
+        line-height: 1.25;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin-bottom: 10px;
+        color: var(--text);
+    }
+
+    .hero-en-title {
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        font-style: italic;
+        margin-bottom: 20px;
+    }
+
+    .meta-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border);
+        font-size: 0.88rem;
+        color: var(--text-muted);
+    }
+
+    .meta-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    /* Intro Card */
+    .card {
+        background: var(--surface);
+        border-radius: var(--radius);
+        padding: 32px 34px;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
+        margin-bottom: 32px;
+    }
+
+    .section-title {
+        font-size: 1.4rem;
+        font-weight: 800;
+        margin-bottom: 18px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text);
+    }
+
+    .intro-text p {
+        margin-bottom: 16px;
+        font-size: 1.04rem;
+    }
+
+    .intro-text p:last-child {
+        margin-bottom: 0;
+    }
+
+    .rules-box {
+        margin-top: 22px;
+        background: var(--surface-alt);
+        border-left: 4px solid var(--accent);
+        border-radius: 10px;
+        padding: 18px 22px;
+    }
+
+    .rules-box h3 {
+        font-size: 1rem;
+        color: var(--accent-dark);
+        margin-bottom: 8px;
+    }
+
+    .rules-box ul {
+        padding-left: 20px;
+        color: var(--text);
+    }
+
+    .rules-box li {
+        margin-bottom: 6px;
+    }
+
+    /* Supplies Grid */
+    .supplies-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+        gap: 14px;
+    }
+
+    .supply-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px 16px;
+    }
+
+    .supply-num {
+        background: var(--brass);
+        color: #fff;
+        font-weight: 700;
+        font-size: 0.78rem;
+        padding: 3px 8px;
+        border-radius: 6px;
+        margin-top: 2px;
+        flex-shrink: 0;
+    }
+
+    .supply-name {
+        font-weight: 700;
+        font-size: 0.96rem;
+        margin-bottom: 3px;
+    }
+
+    .supply-note {
+        font-size: 0.86rem;
+        color: var(--text-muted);
+        line-height: 1.45;
+    }
+
+    /* Step Cards */
+    .step-card {
+        background: var(--surface);
+        border-radius: var(--radius);
+        padding: 32px 34px;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
+        margin-bottom: 36px;
+        scroll-margin-top: 72px;
+    }
+
+    .step-header {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 22px;
+    }
+
+    .step-badge {
+        display: inline-block;
+        background: var(--text);
+        color: #fff;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 4px 12px;
+        border-radius: 999px;
+        width: fit-content;
+    }
+
+    .step-titles h2 {
+        font-size: 1.5rem;
+        font-weight: 800;
+        line-height: 1.3;
+        color: var(--text);
+    }
+
+    .en-subtitle {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        font-style: italic;
+    }
+
+    /* Carousel / Slideshow */
+    .carousel {
+        margin-bottom: 24px;
+        background: #181a19;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid #2c302e;
+    }
+
+    .carousel-viewport {
+        position: relative;
+        width: 100%;
+        background: #141615;
+    }
+
+    .slide {
+        display: none;
+        flex-direction: column;
+    }
+
+    .slide.active {
+        display: flex;
+        animation: fadeSlide 0.28s ease;
+    }
+
+    @keyframes fadeSlide {
+        from { opacity: 0.45; }
+        to { opacity: 1; }
+    }
+
+    .slide img {
+        width: 100%;
+        max-height: 540px;
+        object-fit: contain;
+        background: #141615;
+        cursor: zoom-in;
+        display: block;
+    }
+
+    .slide-caption {
+        background: #202422;
+        color: #eceae4;
+        padding: 12px 16px;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        border-top: 1px solid #2e3330;
+    }
+
+    .slide-badge {
+        background: var(--accent);
+        color: #fff;
+        font-weight: 700;
+        font-size: 0.78rem;
+        padding: 2px 9px;
+        border-radius: 999px;
+        white-space: nowrap;
+    }
+
+    .zoom-btn {
+        background: rgba(255,255,255,0.1);
+        color: #fff;
+        border: 1px solid rgba(255,255,255,0.2);
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        cursor: pointer;
+        margin-left: auto;
+        transition: background 0.2s;
+    }
+
+    .zoom-btn:hover {
+        background: rgba(255,255,255,0.22);
+    }
+
+    .carousel-arrow {
+        position: absolute;
+        top: calc(50% - 24px);
+        transform: translateY(-50%);
+        background: rgba(20, 22, 21, 0.72);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        font-size: 1.15rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+        z-index: 5;
+    }
+
+    .carousel-arrow:hover {
+        background: var(--accent);
+        border-color: var(--accent);
+        transform: translateY(-50%) scale(1.06);
+    }
+
+    .carousel-arrow.prev { left: 14px; }
+    .carousel-arrow.next { right: 14px; }
+
+    .carousel-thumbs {
+        display: flex;
+        gap: 8px;
+        padding: 10px 12px;
+        background: #1b1e1c;
+        overflow-x: auto;
+        border-top: 1px solid #2a2e2c;
+    }
+
+    .thumb-btn {
+        border: 2px solid transparent;
+        border-radius: 8px;
+        overflow: hidden;
+        width: 68px;
+        height: 50px;
+        padding: 0;
+        cursor: pointer;
+        background: #000;
+        opacity: 0.55;
+        flex-shrink: 0;
+        transition: all 0.2s ease;
+    }
+
+    .thumb-btn:hover {
+        opacity: 0.85;
+    }
+
+    .thumb-btn.active {
+        border-color: var(--accent);
+        opacity: 1;
+        transform: translateY(-1px);
+    }
+
+    .thumb-btn img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    /* Step Text */
+    .step-content p {
+        margin-bottom: 14px;
+        font-size: 1.03rem;
+        color: var(--text);
+    }
+
+    .step-content a {
+        color: var(--accent-dark);
+        text-decoration: underline;
+        font-weight: 600;
+    }
+
+    .step-content blockquote {
+        margin: 18px 0;
+        padding: 18px 22px;
+        background: var(--accent-soft);
+        border-left: 4px solid var(--accent);
+        border-radius: 10px;
+        font-size: 1.08rem;
+        font-style: italic;
+        color: #3a2618;
+    }
+
+    .step-tip {
+        margin-top: 18px;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 16px;
+        font-size: 0.94rem;
+        color: var(--text-muted);
+    }
+
+    .tip-icon {
+        font-size: 1.15rem;
+        line-height: 1.4;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        background: rgba(12, 14, 13, 0.92);
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        flex-direction: column;
+    }
+
+    .lightbox.open {
+        display: flex;
+    }
+
+    .lightbox img {
+        max-width: 92vw;
+        max-height: 80vh;
+        border-radius: 10px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+        object-fit: contain;
+    }
+
+    .lightbox-caption {
+        color: #f0eee9;
+        margin-top: 14px;
+        font-size: 0.98rem;
+        text-align: center;
+        max-width: 760px;
+    }
+
+    .lightbox-close {
+        position: absolute;
+        top: 20px;
+        right: 26px;
+        background: rgba(255,255,255,0.14);
+        color: #fff;
+        border: none;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        font-size: 1.4rem;
+        cursor: pointer;
+    }
+
+    .lightbox-close:hover {
+        background: var(--accent);
+    }
+
+    footer {
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.88rem;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+        .hero-body, .card, .step-card {
+            padding: 22px 18px;
+        }
+        .hero h1 {
+            font-size: 1.55rem;
+        }
+        .step-titles h2 {
+            font-size: 1.25rem;
+        }
+        .slide img {
+            max-height: 360px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<nav class="top-nav" aria-label="Điều hướng nhanh">
+    <div class="nav-inner">
+        <span class="nav-brand">🤖 Khối Sáng Tạo</span>
+        
+<a href="#intro" class="toc-chip">Giới thiệu</a>
+<a href="#supplies" class="toc-chip">Vật liệu</a>
+<a href="#step-1" class="toc-chip">Bước 1</a>
+<a href="#step-2" class="toc-chip">Bước 2</a>
+<a href="#step-3" class="toc-chip">Bước 3</a>
+<a href="#step-4" class="toc-chip">Bước 4</a>
+<a href="#step-5" class="toc-chip">Bước 5</a>
+<a href="#step-6" class="toc-chip">Bước 6</a>
+<a href="#step-7" class="toc-chip">Bước 7</a>
+<a href="#step-8" class="toc-chip">Bước 8</a>
+<a href="#step-9" class="toc-chip">Bước 9</a>
+<a href="#step-10" class="toc-chip">Bước 10</a>
+<a href="#step-11" class="toc-chip">Bước 11</a>
+
+    </div>
+</nav>
+
+<main class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+        <div class="hero-grid">
+            <div class="hero-image">
+                <img src="https://content.instructables.com/F1S/KBUZ/MWCRJTTQ/F1SKBUZMWCRJTTQ.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F1SKBUZMWCRJTTQ(1).jpg';" alt="Những Khối Sáng Tạo - Đầu robot mini từ gỗ vụn">
+            </div>
+            <div class="hero-body">
+                <div class="hero-kicker">🛠️ Dự Án Thủ Công DIY • 11 Bước</div>
+                <h1>Những Khối Sáng Tạo: Vượt Qua Cơn Bế Tắc Ý Tưởng</h1>
+                <div class="hero-en-title">Creative Blocks: Making Your Way Out of a Creative Slump</div>
+                <div class="meta-bar">
+                    <span class="meta-item">👤 Tác giả: <strong>danthemakerman</strong></span>
+                    <span class="meta-item">📅 Nguồn: Instructables</span>
+                    <span class="meta-item">🖼️ 43 hình ảnh trình chiếu theo từng bước</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Introduction -->
+    <section id="intro" class="card">
+        <h2 class="section-title">✨ Câu Chuyện Khởi Nguồn</h2>
+        <div class="intro-text">
+            <p>Tôi nhận ra rằng mình cảm thấy bình yên và mãn nguyện nhất khi được tự tay làm ra một thứ gì đó. Nó giống như một liệu pháp tinh thần giúp tôi chuyển sự tập trung sang những thứ mình có thể kiểm soát, thay vì cứ chìm đắm trong lo âu. Và tôi phát hiện ra rằng món đồ mình làm phức tạp hay đơn giản thực ra chẳng hề quan trọng.</p>
+            <p>Tuy nhiên, có những lúc tôi không có nhu cầu cụ thể nào nhưng lại rất muốn bắt tay vào chế tác. Chính điều đó đã dẫn tôi đến việc tạo ra những <strong>“khối sáng tạo” (creative blocks)</strong> — về cơ bản là những chiếc đầu robot nhỏ xinh. Tôi làm chúng bất cứ khi nào muốn sáng tạo nhưng lại đang cạn kiệt cảm hứng.</p>
+            <p>Đôi khi tôi gần như phải tự ép mình bắt đầu làm một cái, nhưng rồi thường lại làm liền một lúc vài cái vì quá trình này khơi thông dòng chảy sáng tạo và các ý tưởng cứ thế tuôn trào. Giống như việc tự ép mình đến phòng gym vậy: ban đầu chẳng muốn đi chút nào, nhưng một khi đã bắt đầu tập, bạn sẽ cuốn vào nhịp điệu và bước ra với tinh thần sảng khoái hơn hẳn.</p>
+            <p>Trước đây tôi đã làm khá nhiều chú robot như vậy và thường tặng cho các con mình để chúng bày rải rác khắp phòng. Con gái tôi thấy chúng rất dễ thương, còn con trai tôi thì mê robot — thế là cả nhà đều vui!</p>
+        </div>
+        <div class="rules-box">
+            <h3>📌 2 Quy Tắc Cá Nhân Khi Chế Tác</h3>
+            <ul>
+                <li><strong>Chỉ dùng đồ thừa sẵn có:</strong> Bắt buộc chỉ tận dụng gỗ vụn và kim loại thừa trong xưởng, tuyệt đối không mua thêm bất kỳ vật liệu mới nào.</li>
+                <li><strong>Phải hoàn thành ít nhất một sản phẩm:</strong> Đã bắt tay vào làm là phải đi đến bước cuối cùng.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Supplies -->
+    <section id="supplies" class="card">
+        <h2 class="section-title">🧰 Vật Liệu &amp; Dụng Cụ Chuẩn Bị</h2>
+        <div class="supplies-grid">
+            
+    <div class="supply-item">
+        <div class="supply-num">01</div>
+        <div class="supply-info">
+            <div class="supply-name">Gỗ vụn thừa (Wood Scraps)</div>
+            <div class="supply-note">Các khối gỗ đủ dày để tự đứng vững làm phần đầu, hoặc mảnh mỏng làm chi tiết phụ.</div>
+        </div>
+    </div>
+    
+    <div class="supply-item">
+        <div class="supply-num">02</div>
+        <div class="supply-info">
+            <div class="supply-name">Ống & tấm kim loại vụn (Metal Tubing & Sheet Scraps)</div>
+            <div class="supply-note">Ống đồng thau (brass) hoặc nhôm nhiều đường kính khác nhau làm mắt, mũi và miệng.</div>
+        </div>
+    </div>
+    
+    <div class="supply-item">
+        <div class="supply-num">03</div>
+        <div class="supply-info">
+            <div class="supply-name">Máy khoan / Khoan bàn (Drill / Drill Press)</div>
+            <div class="supply-note">Dùng để khoan lỗ chính xác cho mắt và mũi.</div>
+        </div>
+    </div>
+    
+    <div class="supply-item">
+        <div class="supply-num">04</div>
+        <div class="supply-info">
+            <div class="supply-name">Mũi khoan (Drill Bits)</div>
+            <div class="supply-note">Hoặc tận dụng chính ống đồng thau mài vát làm mũi khoan vừa khít.</div>
+        </div>
+    </div>
+    
+    <div class="supply-item">
+        <div class="supply-num">05</div>
+        <div class="supply-info">
+            <div class="supply-name">Máy chà nhám băng (Belt Sander)</div>
+            <div class="supply-note">Làm phẳng bề mặt gỗ vụn và mài vát cạnh ống đồng thau.</div>
+        </div>
+    </div>
+    
+    <div class="supply-item">
+        <div class="supply-num">06</div>
+        <div class="supply-info">
+            <div class="supply-name">Giấy nhám (Sandpaper)</div>
+            <div class="supply-note">Nhám khoảng 120–220 grit hoặc mịn hơn nếu muốn hoàn thiện thủ công.</div>
+        </div>
+    </div>
+    
+    <div class="supply-item">
+        <div class="supply-num">07</div>
+        <div class="supply-info">
+            <div class="supply-name">Máy cưa vòng hoặc cưa vòng cầm tay (Band Saw / Portable Band Saw)</div>
+            <div class="supply-note">Cắt ống đồng, xẻ rãnh miệng; có thể thay bằng cưa sắt/cưa tay.</div>
+        </div>
+    </div>
+    
+    <div class="supply-item">
+        <div class="supply-num">08</div>
+        <div class="supply-info">
+            <div class="supply-name">Keo dán nhanh CA (CA Glue)</div>
+            <div class="supply-note">Cố định chắc chắn các chi tiết ống và tấm đồng thau vào gỗ.</div>
+        </div>
+    </div>
+    
+    <div class="supply-item">
+        <div class="supply-num">09</div>
+        <div class="supply-info">
+            <div class="supply-name">Sơn phủ bóng bảo vệ (Clear Coat)</div>
+            <div class="supply-note">Xịt vài lớp phủ bóng giúp bảo vệ bề mặt và tôn vân gỗ.</div>
+        </div>
+    </div>
+    
+        </div>
+    </section>
+
+    <!-- 11 Steps with Slideshows -->
+    
+    <article id="step-1" class="step-card">
+        <div class="step-header">
+            <div class="step-badge">BƯỚC 01 / 11</div>
+            <div class="step-titles">
+                <h2>Gỗ vụn người này là đầu robot của người khác</h2>
+                <div class="en-subtitle">One Man's Scrap Is Another Man's Robot Head</div>
+            </div>
+        </div>
+
+        <div class="carousel" id="carousel-1" data-current="0" data-total="5">
+            <div class="carousel-viewport">
+                
+        <div class="slide active" data-index="0">
+            <img src="https://content.instructables.com/FFM/NID7/MWCRIGWD/FFMNID7MWCRIGWD.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FFMNID7MWCRIGWD(1).jpg';" alt="Gỗ vụn người này là đầu robot của người khác - Ảnh 1" loading="lazy" onclick="openLightbox('https://content.instructables.com/FFM/NID7/MWCRIGWD/FFMNID7MWCRIGWD.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FFMNID7MWCRIGWD(1).jpg', 'Chọn phôi gỗ vụn có hình dáng thú vị và ống đồng thau phù hợp kích thước.')">
+            <div class="slide-caption">
+                <span class="slide-badge">1 / 5</span>
+                <span>Chọn phôi gỗ vụn có hình dáng thú vị và ống đồng thau phù hợp kích thước.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/FFM/NID7/MWCRIGWD/FFMNID7MWCRIGWD.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FFMNID7MWCRIGWD(1).jpg', 'Chọn phôi gỗ vụn có hình dáng thú vị và ống đồng thau phù hợp kích thước.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+        <div class="slide" data-index="1">
+            <img src="https://content.instructables.com/FJA/LOQZ/MWCRIGWI/FJALOQZMWCRIGWI.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FJALOQZMWCRIGWI(1).jpg';" alt="Gỗ vụn người này là đầu robot của người khác - Ảnh 2" loading="lazy" onclick="openLightbox('https://content.instructables.com/FJA/LOQZ/MWCRIGWI/FJALOQZMWCRIGWI.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FJALOQZMWCRIGWI(1).jpg', 'Thử ướm các đường kính ống đồng khác nhau để tìm tỷ lệ khuôn mặt ưng ý.')">
+            <div class="slide-caption">
+                <span class="slide-badge">2 / 5</span>
+                <span>Thử ướm các đường kính ống đồng khác nhau để tìm tỷ lệ khuôn mặt ưng ý.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/FJA/LOQZ/MWCRIGWI/FJALOQZMWCRIGWI.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FJALOQZMWCRIGWI(1).jpg', 'Thử ướm các đường kính ống đồng khác nhau để tìm tỷ lệ khuôn mặt ưng ý.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+        <div class="slide" data-index="2">
+            <img src="https://content.instructables.com/FK1/M47U/MWCRIRE2/FK1M47UMWCRIRE2.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FK1M47UMWCRIRE2(1).jpg';" alt="Gỗ vụn người này là đầu robot của người khác - Ảnh 3" loading="lazy" onclick="openLightbox('https://content.instructables.com/FK1/M47U/MWCRIRE2/FK1M47UMWCRIRE2.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FK1M47UMWCRIRE2(1).jpg', 'Các mảnh gỗ vụn tự nhiên với đường vân và góc cạnh độc đáo.')">
+            <div class="slide-caption">
+                <span class="slide-badge">3 / 5</span>
+                <span>Các mảnh gỗ vụn tự nhiên với đường vân và góc cạnh độc đáo.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/FK1/M47U/MWCRIRE2/FK1M47UMWCRIRE2.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FK1M47UMWCRIRE2(1).jpg', 'Các mảnh gỗ vụn tự nhiên với đường vân và góc cạnh độc đáo.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+        <div class="slide" data-index="3">
+            <img src="https://content.instructables.com/F30/T2EN/MWCRIGX0/F30T2ENMWCRIGX0.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F30T2ENMWCRIGX0(1).jpg';" alt="Gỗ vụn người này là đầu robot của người khác - Ảnh 4" loading="lazy" onclick="openLightbox('https://content.instructables.com/F30/T2EN/MWCRIGX0/F30T2ENMWCRIGX0.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F30T2ENMWCRIGX0(1).jpg', 'Kiểm tra độ vững vàng của khối gỗ khi đặt đứng.')">
+            <div class="slide-caption">
+                <span class="slide-badge">4 / 5</span>
+                <span>Kiểm tra độ vững vàng của khối gỗ khi đặt đứng.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/F30/T2EN/MWCRIGX0/F30T2ENMWCRIGX0.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F30T2ENMWCRIGX0(1).jpg', 'Kiểm tra độ vững vàng của khối gỗ khi đặt đứng.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+        <div class="slide" data-index="4">
+            <img src="https://content.instructables.com/FXP/M3SO/MWCRIGX8/FXPM3SOMWCRIGX8.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FXPM3SOMWCRIGX8(1).jpg';" alt="Gỗ vụn người này là đầu robot của người khác - Ảnh 5" loading="lazy" onclick="openLightbox('https://content.instructables.com/FXP/M3SO/MWCRIGX8/FXPM3SOMWCRIGX8.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FXPM3SOMWCRIGX8(1).jpg', 'Bộ sưu tập ống đồng và nhôm thừa sẵn sàng cho khâu tạo hình.')">
+            <div class="slide-caption">
+                <span class="slide-badge">5 / 5</span>
+                <span>Bộ sưu tập ống đồng và nhôm thừa sẵn sàng cho khâu tạo hình.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/FXP/M3SO/MWCRIGX8/FXPM3SOMWCRIGX8.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FXPM3SOMWCRIGX8(1).jpg', 'Bộ sưu tập ống đồng và nhôm thừa sẵn sàng cho khâu tạo hình.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+                
+        <button type="button" class="carousel-arrow prev" onclick="moveSlide('carousel-1', -1)" aria-label="Ảnh trước">&#10094;</button>
+        <button type="button" class="carousel-arrow next" onclick="moveSlide('carousel-1', 1)" aria-label="Ảnh tiếp theo">&#10095;</button>
+        
+            </div>
+            
+        <div class="carousel-thumbs">
+            
+        <button type="button" class="thumb-btn active" onclick="goToSlide('carousel-1', 0)" aria-label="Xem ảnh 1">
+            <img src="https://content.instructables.com/FFM/NID7/MWCRIGWD/FFMNID7MWCRIGWD.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FFMNID7MWCRIGWD(1).jpg';" alt="Thumbnail 1" loading="lazy">
+        </button>
+        
+        <button type="button" class="thumb-btn" onclick="goToSlide('carousel-1', 1)" aria-label="Xem ảnh 2">
+            <img src="https://content.instructables.com/FJA/LOQZ/MWCRIGWI/FJALOQZMWCRIGWI.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FJALOQZMWCRIGWI(1).jpg';" alt="Thumbnail 2" loading="lazy">
+        </button>
+        
+        <button type="button" class="thumb-btn" onclick="goToSlide('carousel-1', 2)" aria-label="Xem ảnh 3">
+            <img src="https://content.instructables.com/FK1/M47U/MWCRIRE2/FK1M47UMWCRIRE2.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FK1M47UMWCRIRE2(1).jpg';" alt="Thumbnail 3" loading="lazy">
+        </button>
+        
+        <button type="button" class="thumb-btn" onclick="goToSlide('carousel-1', 3)" aria-label="Xem ảnh 4">
+            <img src="https://content.instructables.com/F30/T2EN/MWCRIGX0/F30T2ENMWCRIGX0.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F30T2ENMWCRIGX0(1).jpg';" alt="Thumbnail 4" loading="lazy">
+        </button>
+        
+        <button type="button" class="thumb-btn" onclick="goToSlide('carousel-1', 4)" aria-label="Xem ảnh 5">
+            <img src="https://content.instructables.com/FXP/M3SO/MWCRIGX8/FXPM3SOMWCRIGX8.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FXPM3SOMWCRIGX8(1).jpg';" alt="Thumbnail 5" loading="lazy">
+        </button>
+        
+        </div>
+        
+        </div>
+
+        <div class="step-content">
+            <p>Tôi có rất nhiều gỗ vụn cùng các tấm và ống đồng thau, nhôm thừa. Trước đây tôi từng làm dao vạch dấu (<a href='https://www.instructables.com/Marking-Knife-From-Saw-Blade' target='_blank' rel='noopener'>Làm dao vạch dấu từ lưỡi cưa : 23 bước - Instructables</a>) nên đã tích góp được cả một bộ sưu tập vật liệu lẻ tẻ đủ loại.</p>
+<p>Khi chọn một mẩu gỗ, tôi thường cứ lấy đại miếng nào đập vào mắt mình đầu tiên. Tôi chỉ lưu ý chọn miếng đủ dày để tự đứng vững trên mặt bàn — những mảnh quá mỏng sẽ không hợp làm phần đầu, nhưng vẫn dùng làm chi tiết trang trí rất ổn. Phần mắt thì đa số tôi dùng ống đồng thau, nên tôi lục đống phế liệu để tìm đường kính trông cân đối với khúc gỗ.</p>
+<p>Chẳng có đáp án nào là sai cả — điều quan trọng nhất là bắt tay vào làm. Thậm chí tôi còn cố gắng hạn chế cắt gọt lại khúc gỗ nếu không cần thiết; đôi khi may mắn, bạn sẽ vớ ngay được một hình khối cực kỳ thú vị từ chính đống gỗ vụn.</p>
+            <div class="step-tip">
+                <span class="tip-icon">💡</span>
+                <div>Quy tắc vàng: Không mua thêm vật liệu mới, chỉ dùng đồ thừa sẵn có và nhất định phải hoàn thành ít nhất 1 chú robot!</div>
+            </div>
+        </div>
+    </article>
+    
+    <article id="step-2" class="step-card">
+        <div class="step-header">
+            <div class="step-badge">BƯỚC 02 / 11</div>
+            <div class="step-titles">
+                <h2>Mài giũa qua từng vòng giấy nhám</h2>
+                <div class="en-subtitle">Like Sandpaper Through the Belt Sander These Are the Days of Our Lives</div>
+            </div>
+        </div>
+
+        <div class="carousel" id="carousel-2" data-current="0" data-total="1">
+            <div class="carousel-viewport">
+                
+        <div class="slide active" data-index="0">
+            <img src="https://content.instructables.com/FHT/Z0F7/MWCRIGWN/FHTZ0F7MWCRIGWN.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FHTZ0F7MWCRIGWN(1).jpg';" alt="Mài giũa qua từng vòng giấy nhám - Ảnh 1" loading="lazy" onclick="openLightbox('https://content.instructables.com/FHT/Z0F7/MWCRIGWN/FHTZ0F7MWCRIGWN.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FHTZ0F7MWCRIGWN(1).jpg', 'Chà nhám làm sạch tất cả các mặt của khối gỗ vụn trên máy chà nhám băng.')">
+            <div class="slide-caption">
+                <span class="slide-badge">1 / 1</span>
+                <span>Chà nhám làm sạch tất cả các mặt của khối gỗ vụn trên máy chà nhám băng.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/FHT/Z0F7/MWCRIGWN/FHTZ0F7MWCRIGWN.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FHTZ0F7MWCRIGWN(1).jpg', 'Chà nhám làm sạch tất cả các mặt của khối gỗ vụn trên máy chà nhám băng.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+                
+            </div>
+            
+        </div>
+
+        <div class="step-content">
+            <p>Tôi thích làm sạch tất cả các mặt của khối gỗ vì những mẩu gỗ vụn thường có nhiều vết trầy xước hoặc khuyết tật. Vì vậy, tôi dùng máy chà nhám băng để đánh phẳng và làm sạch toàn bộ các cạnh.</p>
+<p>Tôi thường lắp sẵn băng nhám độ hạt 120 trên máy. Dải nhám này hiện đã khá mòn nên độ mịn thực tế tương đương khoảng 220 grit — vừa khéo hợp với nhu cầu của tôi. Nếu muốn bề mặt mịn màng hơn nữa, bạn hoàn toàn có thể chà nhám bằng tay; các khối gỗ này rất nhỏ nên chà tay cũng chẳng tốn bao nhiêu thời gian.</p>
+            <div class="step-tip">
+                <span class="tip-icon">💡</span>
+                <div>Mẹo nhỏ: Băng nhám 120 grit đã qua sử dụng cho độ mịn tương đương ~220 grit, giúp làm sạch vết xước mà không ăn mòn quá nhiều phôi gỗ nhỏ.</div>
+            </div>
+        </div>
+    </article>
+    
+    <article id="step-3" class="step-card">
+        <div class="step-header">
+            <div class="step-badge">BƯỚC 03 / 11</div>
+            <div class="step-titles">
+                <h2>Chế tạo mũi khoan có kích thước hoàn hảo</h2>
+                <div class="en-subtitle">Making the Perfect Sized Drill Bit</div>
+            </div>
+        </div>
+
+        <div class="carousel" id="carousel-3" data-current="0" data-total="4">
+            <div class="carousel-viewport">
+                
+        <div class="slide active" data-index="0">
+            <img src="https://content.instructables.com/FT0/UMVY/MWCRIGXH/FT0UMVYMWCRIGXH.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FT0UMVYMWCRIGXH(1).jpg';" alt="Chế tạo mũi khoan có kích thước hoàn hảo - Ảnh 1" loading="lazy" onclick="openLightbox('https://content.instructables.com/FT0/UMVY/MWCRIGXH/FT0UMVYMWCRIGXH.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FT0UMVYMWCRIGXH(1).jpg', 'Đưa đầu ống đồng thau áp vào máy chà nhám băng ở góc 30°–45°.')">
+            <div class="slide-caption">
+                <span class="slide-badge">1 / 4</span>
+                <span>Đưa đầu ống đồng thau áp vào máy chà nhám băng ở góc 30°–45°.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/FT0/UMVY/MWCRIGXH/FT0UMVYMWCRIGXH.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FT0UMVYMWCRIGXH(1).jpg', 'Đưa đầu ống đồng thau áp vào máy chà nhám băng ở góc 30°–45°.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+        <div class="slide" data-index="1">
+            <img src="https://content.instructables.com/FDJ/U1VS/MWCRIGXR/FDJU1VSMWCRIGXR.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FDJU1VSMWCRIGXR(1).jpg';" alt="Chế tạo mũi khoan có kích thước hoàn hảo - Ảnh 2" loading="lazy" onclick="openLightbox('https://content.instructables.com/FDJ/U1VS/MWCRIGXR/FDJU1VSMWCRIGXR.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FDJU1VSMWCRIGXR(1).jpg', 'Mép ống sau khi mài vát tạo thành lưỡi cắt sắc bén.')">
+            <div class="slide-caption">
+                <span class="slide-badge">2 / 4</span>
+                <span>Mép ống sau khi mài vát tạo thành lưỡi cắt sắc bén.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/FDJ/U1VS/MWCRIGXR/FDJU1VSMWCRIGXR.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FDJU1VSMWCRIGXR(1).jpg', 'Mép ống sau khi mài vát tạo thành lưỡi cắt sắc bén.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+        <div class="slide" data-index="2">
+            <img src="https://content.instructables.com/F2S/YI84/MWCRIGY2/F2SYI84MWCRIGY2.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F2SYI84MWCRIGY2(1).jpg';" alt="Chế tạo mũi khoan có kích thước hoàn hảo - Ảnh 3" loading="lazy" onclick="openLightbox('https://content.instructables.com/F2S/YI84/MWCRIGY2/F2SYI84MWCRIGY2.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F2SYI84MWCRIGY2(1).jpg', 'Cắt ngắn thanh ống đồng trên bàn cưa vòng cầm tay để lắp vừa đầu kẹp khoan.')">
+            <div class="slide-caption">
+                <span class="slide-badge">3 / 4</span>
+                <span>Cắt ngắn thanh ống đồng trên bàn cưa vòng cầm tay để lắp vừa đầu kẹp khoan.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/F2S/YI84/MWCRIGY2/F2SYI84MWCRIGY2.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F2SYI84MWCRIGY2(1).jpg', 'Cắt ngắn thanh ống đồng trên bàn cưa vòng cầm tay để lắp vừa đầu kẹp khoan.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+        <div class="slide" data-index="3">
+            <img src="https://content.instructables.com/FZH/Q8NT/MWCRIGYE/FZHQ8NTMWCRIGYE.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FZHQ8NTMWCRIGYE(1).jpg';" alt="Chế tạo mũi khoan có kích thước hoàn hảo - Ảnh 4" loading="lazy" onclick="openLightbox('https://content.instructables.com/FZH/Q8NT/MWCRIGYE/FZHQ8NTMWCRIGYE.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FZHQ8NTMWCRIGYE(1).jpg', 'Cận cảnh &#x27;mũi khoan ống đồng&#x27; tự chế sẵn sàng hoạt động.')">
+            <div class="slide-caption">
+                <span class="slide-badge">4 / 4</span>
+                <span>Cận cảnh 'mũi khoan ống đồng' tự chế sẵn sàng hoạt động.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/FZH/Q8NT/MWCRIGYE/FZHQ8NTMWCRIGYE.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FZHQ8NTMWCRIGYE(1).jpg', 'Cận cảnh &#x27;mũi khoan ống đồng&#x27; tự chế sẵn sàng hoạt động.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+                
+        <button type="button" class="carousel-arrow prev" onclick="moveSlide('carousel-3', -1)" aria-label="Ảnh trước">&#10094;</button>
+        <button type="button" class="carousel-arrow next" onclick="moveSlide('carousel-3', 1)" aria-label="Ảnh tiếp theo">&#10095;</button>
+        
+            </div>
+            
+        <div class="carousel-thumbs">
+            
+        <button type="button" class="thumb-btn active" onclick="goToSlide('carousel-3', 0)" aria-label="Xem ảnh 1">
+            <img src="https://content.instructables.com/FT0/UMVY/MWCRIGXH/FT0UMVYMWCRIGXH.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FT0UMVYMWCRIGXH(1).jpg';" alt="Thumbnail 1" loading="lazy">
+        </button>
+        
+        <button type="button" class="thumb-btn" onclick="goToSlide('carousel-3', 1)" aria-label="Xem ảnh 2">
+            <img src="https://content.instructables.com/FDJ/U1VS/MWCRIGXR/FDJU1VSMWCRIGXR.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FDJU1VSMWCRIGXR(1).jpg';" alt="Thumbnail 2" loading="lazy">
+        </button>
+        
+        <button type="button" class="thumb-btn" onclick="goToSlide('carousel-3', 2)" aria-label="Xem ảnh 3">
+            <img src="https://content.instructables.com/F2S/YI84/MWCRIGY2/F2SYI84MWCRIGY2.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F2SYI84MWCRIGY2(1).jpg';" alt="Thumbnail 3" loading="lazy">
+        </button>
+        
+        <button type="button" class="thumb-btn" onclick="goToSlide('carousel-3', 3)" aria-label="Xem ảnh 4">
+            <img src="https://content.instructables.com/FZH/Q8NT/MWCRIGYE/FZHQ8NTMWCRIGYE.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FZHQ8NTMWCRIGYE(1).jpg';" alt="Thumbnail 4" loading="lazy">
+        </button>
+        
+        </div>
+        
+        </div>
+
+        <div class="step-content">
+            <p>Tôi khá chắc mình học được mẹo này từ một video của Jimmy Diresta. Để khoan được một lỗ có kích thước vừa khít tuyệt đối với ống đồng thau dự định làm mắt, tôi dùng chính đoạn ống đồng đó làm mũi khoan!</p>
+<p>Để cách này hiệu quả, bạn cần mài sắc một đầu ống — không cần phải quá hoàn hảo đâu. Chỉ cần đưa mép ống áp vào máy chà nhám băng ở góc khoảng 30° đến 45° để vát cạnh. Việc này làm mỏng thành ống và giúp bạn khoan được những lỗ nông trên gỗ rất ngọt. Thanh ống này hơi dài nên tôi dùng bàn cưa vòng cầm tay (<a href='https://www.instructables.com/How-to-Make-a-Portable-Bandsaw-Table' target='_blank' rel='noopener'>Cách làm bàn cưa vòng cầm tay : 14 bước - Instructables</a>) cắt ngắn bớt để lắp vừa máy khoan bàn.</p>
+            <div class="step-tip">
+                <span class="tip-icon">💡</span>
+                <div>Mẹo bổ sung: Ống đồng thau được mài vát mép cũng là dụng cụ đục lỗ trên giấy cực kỳ sắc bén và tròn đẹp!</div>
+            </div>
+        </div>
+    </article>
+    
+    <article id="step-4" class="step-card">
+        <div class="step-header">
+            <div class="step-badge">BƯỚC 04 / 11</div>
+            <div class="step-titles">
+                <h2>Cửa sổ tâm hồn</h2>
+                <div class="en-subtitle">Windows to the Soul</div>
+            </div>
+        </div>
+
+        <div class="carousel" id="carousel-4" data-current="0" data-total="4">
+            <div class="carousel-viewport">
+                
+        <div class="slide active" data-index="0">
+            <img src="https://content.instructables.com/FAI/MUYM/MWCRIGYR/FAIMUYMMWCRIGYR.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FAIMUYMMWCRIGYR(1).jpg';" alt="Cửa sổ tâm hồn - Ảnh 1" loading="lazy" onclick="openLightbox('https://content.instructables.com/FAI/MUYM/MWCRIGYR/FAIMUYMMWCRIGYR.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FAIMUYMMWCRIGYR(1).jpg', 'Đánh dấu vị trí mắt bằng bút chì trước khi khoan.')">
+            <div class="slide-caption">
+                <span class="slide-badge">1 / 4</span>
+                <span>Đánh dấu vị trí mắt bằng bút chì trước khi khoan.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/FAI/MUYM/MWCRIGYR/FAIMUYMMWCRIGYR.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FAIMUYMMWCRIGYR(1).jpg', 'Đánh dấu vị trí mắt bằng bút chì trước khi khoan.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+        <div class="slide" data-index="1">
+            <img src="https://content.instructables.com/FQ2/BRHS/MWCRIGZ5/FQ2BRHSMWCRIGZ5.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FQ2BRHSMWCRIGZ5(1).jpg';" alt="Cửa sổ tâm hồn - Ảnh 2" loading="lazy" onclick="openLightbox('https://content.instructables.com/FQ2/BRHS/MWCRIGZ5/FQ2BRHSMWCRIGZ5.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FQ2BRHSMWCRIGZ5(1).jpg', 'Lắp ống đồng mài vát vào máy khoan bàn và khoan thẳng xuống phôi gỗ.')">
+            <div class="slide-caption">
+                <span class="slide-badge">2 / 4</span>
+                <span>Lắp ống đồng mài vát vào máy khoan bàn và khoan thẳng xuống phôi gỗ.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/FQ2/BRHS/MWCRIGZ5/FQ2BRHSMWCRIGZ5.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FQ2BRHSMWCRIGZ5(1).jpg', 'Lắp ống đồng mài vát vào máy khoan bàn và khoan thẳng xuống phôi gỗ.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+        <div class="slide" data-index="2">
+            <img src="https://content.instructables.com/FLQ/7QDQ/MWCRIH00/FLQ7QDQMWCRIH00.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FLQ7QDQMWCRIH00(1).jpg';" alt="Cửa sổ tâm hồn - Ảnh 3" loading="lazy" onclick="openLightbox('https://content.instructables.com/FLQ/7QDQ/MWCRIH00/FLQ7QDQMWCRIH00.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FLQ7QDQMWCRIH00(1).jpg', 'Kiểm tra độ sâu của hốc mắt vừa khoan.')">
+            <div class="slide-caption">
+                <span class="slide-badge">3 / 4</span>
+                <span>Kiểm tra độ sâu của hốc mắt vừa khoan.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/FLQ/7QDQ/MWCRIH00/FLQ7QDQMWCRIH00.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FLQ7QDQMWCRIH00(1).jpg', 'Kiểm tra độ sâu của hốc mắt vừa khoan.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+        <div class="slide" data-index="3">
+            <img src="https://content.instructables.com/FN7/5QV8/MWCRIH0H/FN75QV8MWCRIH0H.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FN75QV8MWCRIH0H(1).jpg';" alt="Cửa sổ tâm hồn - Ảnh 4" loading="lazy" onclick="openLightbox('https://content.instructables.com/FN7/5QV8/MWCRIH0H/FN75QV8MWCRIH0H.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FN75QV8MWCRIH0H(1).jpg', 'Hai hốc mắt tròn trịa, vừa khít tuyệt đối với đường kính ống đồng.')">
+            <div class="slide-caption">
+                <span class="slide-badge">4 / 4</span>
+                <span>Hai hốc mắt tròn trịa, vừa khít tuyệt đối với đường kính ống đồng.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/FN7/5QV8/MWCRIH0H/FN75QV8MWCRIH0H.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FN75QV8MWCRIH0H(1).jpg', 'Hai hốc mắt tròn trịa, vừa khít tuyệt đối với đường kính ống đồng.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+                
+        <button type="button" class="carousel-arrow prev" onclick="moveSlide('carousel-4', -1)" aria-label="Ảnh trước">&#10094;</button>
+        <button type="button" class="carousel-arrow next" onclick="moveSlide('carousel-4', 1)" aria-label="Ảnh tiếp theo">&#10095;</button>
+        
+            </div>
+            
+        <div class="carousel-thumbs">
+            
+        <button type="button" class="thumb-btn active" onclick="goToSlide('carousel-4', 0)" aria-label="Xem ảnh 1">
+            <img src="https://content.instructables.com/FAI/MUYM/MWCRIGYR/FAIMUYMMWCRIGYR.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FAIMUYMMWCRIGYR(1).jpg';" alt="Thumbnail 1" loading="lazy">
+        </button>
+        
+        <button type="button" class="thumb-btn" onclick="goToSlide('carousel-4', 1)" aria-label="Xem ảnh 2">
+            <img src="https://content.instructables.com/FQ2/BRHS/MWCRIGZ5/FQ2BRHSMWCRIGZ5.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FQ2BRHSMWCRIGZ5(1).jpg';" alt="Thumbnail 2" loading="lazy">
+        </button>
+        
+        <button type="button" class="thumb-btn" onclick="goToSlide('carousel-4', 2)" aria-label="Xem ảnh 3">
+            <img src="https://content.instructables.com/FLQ/7QDQ/MWCRIH00/FLQ7QDQMWCRIH00.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FLQ7QDQMWCRIH00(1).jpg';" alt="Thumbnail 3" loading="lazy">
+        </button>
+        
+        <button type="button" class="thumb-btn" onclick="goToSlide('carousel-4', 3)" aria-label="Xem ảnh 4">
+            <img src="https://content.instructables.com/FN7/5QV8/MWCRIH0H/FN75QV8MWCRIH0H.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FN75QV8MWCRIH0H(1).jpg';" alt="Thumbnail 4" loading="lazy">
+        </button>
+        
+        </div>
+        
+        </div>
+
+        <div class="step-content">
+            <p>Với phần mắt, tôi chỉ cần chấm nhẹ vài dấu bằng bút chì để hình dung trước diện mạo sau khi hoàn thiện. Nếu bạn muốn tạo cảm giác 'dễ thương', bí quyết là đặt hai mắt thật sát nhau hoặc cách thật xa nhau.</p>
+<p>Tiếp theo, tôi lắp ống đồng thau đã mài vát vào máy khoan bàn và tiến hành khoan lỗ. Vì ống đồng này có đường kính nhỏ nên nó lấy luôn cả lõi gỗ bên trong ra ngoài (khác với lỗ mũi ở Bước 6). Những ống có đường kính lớn hơn thường chỉ cắt một rãnh tròn và để lại lõi gỗ ở giữa.</p>
+            <div class="step-tip">
+                <span class="tip-icon">💡</span>
+                <div>Bí quyết tạo biểu cảm: Hai mắt đặt thật gần nhau hoặc thật xa nhau sẽ mang lại vẻ ngộ nghĩnh, đáng yêu hơn hẳn!</div>
+            </div>
+        </div>
+    </article>
+    
+    <article id="step-5" class="step-card">
+        <div class="step-header">
+            <div class="step-badge">BƯỚC 05 / 11</div>
+            <div class="step-titles">
+                <h2>Ánh lấp lánh trong đôi mắt</h2>
+                <div class="en-subtitle">Twinkle in the Eyes</div>
+            </div>
+        </div>
+
+        <div class="carousel" id="carousel-5" data-current="0" data-total="8">
+            <div class="carousel-viewport">
+                
+        <div class="slide active" data-index="0">
+            <img src="https://content.instructables.com/FDH/1XM6/MWCRIH0Z/FDH1XM6MWCRIH0Z.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FDH1XM6MWCRIH0Z(1).jpg';" alt="Ánh lấp lánh trong đôi mắt - Ảnh 1" loading="lazy" onclick="openLightbox('https://content.instructables.com/FDH/1XM6/MWCRIH0Z/FDH1XM6MWCRIH0Z.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FDH1XM6MWCRIH0Z(1).jpg', 'Cắt hai đoạn ống đồng ngắn bằng máy cưa vòng cầm tay.')">
+            <div class="slide-caption">
+                <span class="slide-badge">1 / 8</span>
+                <span>Cắt hai đoạn ống đồng ngắn bằng máy cưa vòng cầm tay.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/FDH/1XM6/MWCRIH0Z/FDH1XM6MWCRIH0Z.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FDH1XM6MWCRIH0Z(1).jpg', 'Cắt hai đoạn ống đồng ngắn bằng máy cưa vòng cầm tay.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+        <div class="slide" data-index="1">
+            <img src="https://content.instructables.com/FI5/IVSD/MWCRIH1I/FI5IVSDMWCRIH1I.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FI5IVSDMWCRIH1I(1).jpg';" alt="Ánh lấp lánh trong đôi mắt - Ảnh 2" loading="lazy" onclick="openLightbox('https://content.instructables.com/FI5/IVSD/MWCRIH1I/FI5IVSDMWCRIH1I.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FI5IVSDMWCRIH1I(1).jpg', 'Nhỏ keo CA và gắn chặt hai đoạn ống đồng vào hốc mắt.')">
+            <div class="slide-caption">
+                <span class="slide-badge">2 / 8</span>
+                <span>Nhỏ keo CA và gắn chặt hai đoạn ống đồng vào hốc mắt.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/FI5/IVSD/MWCRIH1I/FI5IVSDMWCRIH1I.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FI5IVSDMWCRIH1I(1).jpg', 'Nhỏ keo CA và gắn chặt hai đoạn ống đồng vào hốc mắt.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+        <div class="slide" data-index="2">
+            <img src="https://content.instructables.com/FRU/PNG3/MWCRIH22/FRUPNG3MWCRIH22.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FRUPNG3MWCRIH22(1).jpg';" alt="Ánh lấp lánh trong đôi mắt - Ảnh 3" loading="lazy" onclick="openLightbox('https://content.instructables.com/FRU/PNG3/MWCRIH22/FRUPNG3MWCRIH22.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FRUPNG3MWCRIH22(1).jpg', 'Hai ống đồng nhô ra trong lúc chờ keo khô cố định.')">
+            <div class="slide-caption">
+                <span class="slide-badge">3 / 8</span>
+                <span>Hai ống đồng nhô ra trong lúc chờ keo khô cố định.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/FRU/PNG3/MWCRIH22/FRUPNG3MWCRIH22.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FRUPNG3MWCRIH22(1).jpg', 'Hai ống đồng nhô ra trong lúc chờ keo khô cố định.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+        <div class="slide" data-index="3">
+            <img src="https://content.instructables.com/FO9/AGP9/MWCRIH2N/FO9AGP9MWCRIH2N.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FO9AGP9MWCRIH2N(1).jpg';" alt="Ánh lấp lánh trong đôi mắt - Ảnh 4" loading="lazy" onclick="openLightbox('https://content.instructables.com/FO9/AGP9/MWCRIH2N/FO9AGP9MWCRIH2N.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FO9AGP9MWCRIH2N(1).jpg', 'Cắt sát phần ống đồng thừa bằng máy cưa vòng (hoặc cưa sắt).')">
+            <div class="slide-caption">
+                <span class="slide-badge">4 / 8</span>
+                <span>Cắt sát phần ống đồng thừa bằng máy cưa vòng (hoặc cưa sắt).</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/FO9/AGP9/MWCRIH2N/FO9AGP9MWCRIH2N.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FO9AGP9MWCRIH2N(1).jpg', 'Cắt sát phần ống đồng thừa bằng máy cưa vòng (hoặc cưa sắt).')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+        <div class="slide" data-index="4">
+            <img src="https://content.instructables.com/FEF/L5GS/MWCRIH39/FEFL5GSMWCRIH39.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FEFL5GSMWCRIH39(1).jpg';" alt="Ánh lấp lánh trong đôi mắt - Ảnh 5" loading="lazy" onclick="openLightbox('https://content.instructables.com/FEF/L5GS/MWCRIH39/FEFL5GSMWCRIH39.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FEFL5GSMWCRIH39(1).jpg', 'Khuôn mặt sau khi cắt phẳng phần ống mắt.')">
+            <div class="slide-caption">
+                <span class="slide-badge">5 / 8</span>
+                <span>Khuôn mặt sau khi cắt phẳng phần ống mắt.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/FEF/L5GS/MWCRIH39/FEFL5GSMWCRIH39.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FEFL5GSMWCRIH39(1).jpg', 'Khuôn mặt sau khi cắt phẳng phần ống mắt.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+        <div class="slide" data-index="5">
+            <img src="https://content.instructables.com/F57/ZP8D/MWCRIH3W/F57ZP8DMWCRIH3W.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F57ZP8DMWCRIH3W(1).jpg';" alt="Ánh lấp lánh trong đôi mắt - Ảnh 6" loading="lazy" onclick="openLightbox('https://content.instructables.com/F57/ZP8D/MWCRIH3W/F57ZP8DMWCRIH3W.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F57ZP8DMWCRIH3W(1).jpg', 'Đưa qua máy chà nhám băng để làm phẳng mịn bề mặt.')">
+            <div class="slide-caption">
+                <span class="slide-badge">6 / 8</span>
+                <span>Đưa qua máy chà nhám băng để làm phẳng mịn bề mặt.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/F57/ZP8D/MWCRIH3W/F57ZP8DMWCRIH3W.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F57ZP8DMWCRIH3W(1).jpg', 'Đưa qua máy chà nhám băng để làm phẳng mịn bề mặt.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+        <div class="slide" data-index="6">
+            <img src="https://content.instructables.com/FDL/4TC3/MWCRIH4K/FDL4TC3MWCRIH4K.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FDL4TC3MWCRIH4K(1).jpg';" alt="Ánh lấp lánh trong đôi mắt - Ảnh 7" loading="lazy" onclick="openLightbox('https://content.instructables.com/FDL/4TC3/MWCRIH4K/FDL4TC3MWCRIH4K.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FDL4TC3MWCRIH4K(1).jpg', 'Đôi mắt đồng thau sáng bóng nổi bật trên nền gỗ.')">
+            <div class="slide-caption">
+                <span class="slide-badge">7 / 8</span>
+                <span>Đôi mắt đồng thau sáng bóng nổi bật trên nền gỗ.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/FDL/4TC3/MWCRIH4K/FDL4TC3MWCRIH4K.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FDL4TC3MWCRIH4K(1).jpg', 'Đôi mắt đồng thau sáng bóng nổi bật trên nền gỗ.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+        <div class="slide" data-index="7">
+            <img src="https://content.instructables.com/FLM/RFM2/MWCRIH59/FLMRFM2MWCRIH59.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FLMRFM2MWCRIH59(1).jpg';" alt="Ánh lấp lánh trong đôi mắt - Ảnh 8" loading="lazy" onclick="openLightbox('https://content.instructables.com/FLM/RFM2/MWCRIH59/FLMRFM2MWCRIH59.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FLMRFM2MWCRIH59(1).jpg', 'Cận cảnh bề mặt mắt sau khi chà phẳng hoàn thiện.')">
+            <div class="slide-caption">
+                <span class="slide-badge">8 / 8</span>
+                <span>Cận cảnh bề mặt mắt sau khi chà phẳng hoàn thiện.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/FLM/RFM2/MWCRIH59/FLMRFM2MWCRIH59.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FLMRFM2MWCRIH59(1).jpg', 'Cận cảnh bề mặt mắt sau khi chà phẳng hoàn thiện.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+                
+        <button type="button" class="carousel-arrow prev" onclick="moveSlide('carousel-5', -1)" aria-label="Ảnh trước">&#10094;</button>
+        <button type="button" class="carousel-arrow next" onclick="moveSlide('carousel-5', 1)" aria-label="Ảnh tiếp theo">&#10095;</button>
+        
+            </div>
+            
+        <div class="carousel-thumbs">
+            
+        <button type="button" class="thumb-btn active" onclick="goToSlide('carousel-5', 0)" aria-label="Xem ảnh 1">
+            <img src="https://content.instructables.com/FDH/1XM6/MWCRIH0Z/FDH1XM6MWCRIH0Z.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FDH1XM6MWCRIH0Z(1).jpg';" alt="Thumbnail 1" loading="lazy">
+        </button>
+        
+        <button type="button" class="thumb-btn" onclick="goToSlide('carousel-5', 1)" aria-label="Xem ảnh 2">
+            <img src="https://content.instructables.com/FI5/IVSD/MWCRIH1I/FI5IVSDMWCRIH1I.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FI5IVSDMWCRIH1I(1).jpg';" alt="Thumbnail 2" loading="lazy">
+        </button>
+        
+        <button type="button" class="thumb-btn" onclick="goToSlide('carousel-5', 2)" aria-label="Xem ảnh 3">
+            <img src="https://content.instructables.com/FRU/PNG3/MWCRIH22/FRUPNG3MWCRIH22.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FRUPNG3MWCRIH22(1).jpg';" alt="Thumbnail 3" loading="lazy">
+        </button>
+        
+        <button type="button" class="thumb-btn" onclick="goToSlide('carousel-5', 3)" aria-label="Xem ảnh 4">
+            <img src="https://content.instructables.com/FO9/AGP9/MWCRIH2N/FO9AGP9MWCRIH2N.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FO9AGP9MWCRIH2N(1).jpg';" alt="Thumbnail 4" loading="lazy">
+        </button>
+        
+        <button type="button" class="thumb-btn" onclick="goToSlide('carousel-5', 4)" aria-label="Xem ảnh 5">
+            <img src="https://content.instructables.com/FEF/L5GS/MWCRIH39/FEFL5GSMWCRIH39.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FEFL5GSMWCRIH39(1).jpg';" alt="Thumbnail 5" loading="lazy">
+        </button>
+        
+        <button type="button" class="thumb-btn" onclick="goToSlide('carousel-5', 5)" aria-label="Xem ảnh 6">
+            <img src="https://content.instructables.com/F57/ZP8D/MWCRIH3W/F57ZP8DMWCRIH3W.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F57ZP8DMWCRIH3W(1).jpg';" alt="Thumbnail 6" loading="lazy">
+        </button>
+        
+        <button type="button" class="thumb-btn" onclick="goToSlide('carousel-5', 6)" aria-label="Xem ảnh 7">
+            <img src="https://content.instructables.com/FDL/4TC3/MWCRIH4K/FDL4TC3MWCRIH4K.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FDL4TC3MWCRIH4K(1).jpg';" alt="Thumbnail 7" loading="lazy">
+        </button>
+        
+        <button type="button" class="thumb-btn" onclick="goToSlide('carousel-5', 7)" aria-label="Xem ảnh 8">
+            <img src="https://content.instructables.com/FLM/RFM2/MWCRIH59/FLMRFM2MWCRIH59.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FLMRFM2MWCRIH59(1).jpg';" alt="Thumbnail 8" loading="lazy">
+        </button>
+        
+        </div>
+        
+        </div>
+
+        <div class="step-content">
+            <p>Tôi dùng máy cưa vòng cầm tay cắt hai đoạn ống đồng thau ngắn rồi dùng keo dán vào hai lỗ vừa khoan. Tôi chờ vài phút cho keo khô hẳn rồi dùng cưa vòng cắt bỏ phần ống thừa nhô ra ngoài.</p>
+<p>Nếu không có máy cưa vòng cầm tay, bạn hoàn toàn có thể dùng cưa sắt cầm tay. Đồng thau khá mềm nên việc cắt gọt không hề khó khăn. Sau đó, tôi đưa khối gỗ qua máy chà nhám băng để làm phẳng và sạch bề mặt khuôn mặt.</p>
+            <div class="step-tip">
+                <span class="tip-icon">💡</span>
+                <div>Lưu ý: Chờ keo CA khô hoàn toàn trong vài phút trước khi cắt phần ống thừa để tránh làm xê dịch chi tiết.</div>
+            </div>
+        </div>
+    </article>
+    
+    <article id="step-6" class="step-card">
+        <div class="step-header">
+            <div class="step-badge">BƯỚC 06 / 11</div>
+            <div class="step-titles">
+                <h2>Tớ lấy được mũi của cậu rồi nhé!</h2>
+                <div class="en-subtitle">I've Got Your Nose</div>
+            </div>
+        </div>
+
+        <div class="carousel" id="carousel-6" data-current="0" data-total="2">
+            <div class="carousel-viewport">
+                
+        <div class="slide active" data-index="0">
+            <img src="https://content.instructables.com/FKL/BG51/MWCRIH5Z/FKLBG51MWCRIH5Z.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FKLBG51MWCRIH5Z(1).jpg';" alt="Tớ lấy được mũi của cậu rồi nhé! - Ảnh 1" loading="lazy" onclick="openLightbox('https://content.instructables.com/FKL/BG51/MWCRIH5Z/FKLBG51MWCRIH5Z.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FKLBG51MWCRIH5Z(1).jpg', 'Dùng ống đồng đường kính lớn mài vát để khoan tạo hình chiếc mũi.')">
+            <div class="slide-caption">
+                <span class="slide-badge">1 / 2</span>
+                <span>Dùng ống đồng đường kính lớn mài vát để khoan tạo hình chiếc mũi.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/FKL/BG51/MWCRIH5Z/FKLBG51MWCRIH5Z.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FKLBG51MWCRIH5Z(1).jpg', 'Dùng ống đồng đường kính lớn mài vát để khoan tạo hình chiếc mũi.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+        <div class="slide" data-index="1">
+            <img src="https://content.instructables.com/FP7/SQYK/MWCRIH6Q/FP7SQYKMWCRIH6Q.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FP7SQYKMWCRIH6Q(1).jpg';" alt="Tớ lấy được mũi của cậu rồi nhé! - Ảnh 2" loading="lazy" onclick="openLightbox('https://content.instructables.com/FP7/SQYK/MWCRIH6Q/FP7SQYKMWCRIH6Q.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FP7SQYKMWCRIH6Q(1).jpg', 'Lõi gỗ nằm gọn bên trong vòng đồng thau tạo thành chiếc mũi cực kỳ dễ thương.')">
+            <div class="slide-caption">
+                <span class="slide-badge">2 / 2</span>
+                <span>Lõi gỗ nằm gọn bên trong vòng đồng thau tạo thành chiếc mũi cực kỳ dễ thương.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/FP7/SQYK/MWCRIH6Q/FP7SQYKMWCRIH6Q.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FP7SQYKMWCRIH6Q(1).jpg', 'Lõi gỗ nằm gọn bên trong vòng đồng thau tạo thành chiếc mũi cực kỳ dễ thương.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+                
+        <button type="button" class="carousel-arrow prev" onclick="moveSlide('carousel-6', -1)" aria-label="Ảnh trước">&#10094;</button>
+        <button type="button" class="carousel-arrow next" onclick="moveSlide('carousel-6', 1)" aria-label="Ảnh tiếp theo">&#10095;</button>
+        
+            </div>
+            
+        <div class="carousel-thumbs">
+            
+        <button type="button" class="thumb-btn active" onclick="goToSlide('carousel-6', 0)" aria-label="Xem ảnh 1">
+            <img src="https://content.instructables.com/FKL/BG51/MWCRIH5Z/FKLBG51MWCRIH5Z.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FKLBG51MWCRIH5Z(1).jpg';" alt="Thumbnail 1" loading="lazy">
+        </button>
+        
+        <button type="button" class="thumb-btn" onclick="goToSlide('carousel-6', 1)" aria-label="Xem ảnh 2">
+            <img src="https://content.instructables.com/FP7/SQYK/MWCRIH6Q/FP7SQYKMWCRIH6Q.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FP7SQYKMWCRIH6Q(1).jpg';" alt="Thumbnail 2" loading="lazy">
+        </button>
+        
+        </div>
+        
+        </div>
+
+        <div class="step-content">
+            <p>Đôi khi tôi làm thêm mũi cho khuôn mặt robot, đôi khi lại để trơn. Lần này tôi quyết định làm một chiếc mũi to tròn vì nghĩ nó sẽ tăng thêm nét ngộ nghĩnh, dễ thương cho nhân vật.</p>
+<p>Tôi áp dụng đúng mẹo biến ống đồng thau thành mũi khoan như trước để khoan lỗ mũi. Tuy nhiên lần này lõi gỗ bên trong vẫn nằm nguyên tại chỗ — và thực ra đây chính là kiểu hiệu ứng tôi thích nhất khi khoan mắt hoặc mũi, vì lõi gỗ tạo thành 'con ngươi' hoặc chóp mũi cực kỳ sinh động!</p>
+            <div class="step-tip">
+                <span class="tip-icon">💡</span>
+                <div>Hiệu ứng thú vị: Với ống đồng đường kính lớn, lõi gỗ giữ lại bên trong vòng đồng tạo nên điểm nhấn tự nhiên rất có hồn.</div>
+            </div>
+        </div>
+    </article>
+    
+    <article id="step-7" class="step-card">
+        <div class="step-header">
+            <div class="step-badge">BƯỚC 07 / 11</div>
+            <div class="step-titles">
+                <h2>Cậu có muốn biết vì sao tớ có những vết sẹo này không?</h2>
+                <div class="en-subtitle">You Want to Know How I Got These Scars</div>
+            </div>
+        </div>
+
+        <div class="carousel" id="carousel-7" data-current="0" data-total="3">
+            <div class="carousel-viewport">
+                
+        <div class="slide active" data-index="0">
+            <img src="https://content.instructables.com/F9I/QKTO/MWCRIH7I/F9IQKTOMWCRIH7I.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F9IQKTOMWCRIH7I(1).jpg';" alt="Cậu có muốn biết vì sao tớ có những vết sẹo này không? - Ảnh 1" loading="lazy" onclick="openLightbox('https://content.instructables.com/F9I/QKTO/MWCRIH7I/F9IQKTOMWCRIH7I.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F9IQKTOMWCRIH7I(1).jpg', 'Dùng máy cưa vòng xẻ một rãnh thẳng làm vị trí gắn miệng.')">
+            <div class="slide-caption">
+                <span class="slide-badge">1 / 3</span>
+                <span>Dùng máy cưa vòng xẻ một rãnh thẳng làm vị trí gắn miệng.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/F9I/QKTO/MWCRIH7I/F9IQKTOMWCRIH7I.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F9IQKTOMWCRIH7I(1).jpg', 'Dùng máy cưa vòng xẻ một rãnh thẳng làm vị trí gắn miệng.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+        <div class="slide" data-index="1">
+            <img src="https://content.instructables.com/FUJ/O90Z/MWCRIH8B/FUJO90ZMWCRIH8B.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FUJO90ZMWCRIH8B(1).jpg';" alt="Cậu có muốn biết vì sao tớ có những vết sẹo này không? - Ảnh 2" loading="lazy" onclick="openLightbox('https://content.instructables.com/FUJ/O90Z/MWCRIH8B/FUJO90ZMWCRIH8B.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FUJO90ZMWCRIH8B(1).jpg', 'Kiểm tra độ sâu và độ thẳng của rãnh miệng trên khuôn mặt.')">
+            <div class="slide-caption">
+                <span class="slide-badge">2 / 3</span>
+                <span>Kiểm tra độ sâu và độ thẳng của rãnh miệng trên khuôn mặt.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/FUJ/O90Z/MWCRIH8B/FUJO90ZMWCRIH8B.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FUJO90ZMWCRIH8B(1).jpg', 'Kiểm tra độ sâu và độ thẳng của rãnh miệng trên khuôn mặt.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+        <div class="slide" data-index="2">
+            <img src="https://content.instructables.com/F1G/TJW1/MWCRIH95/F1GTJW1MWCRIH95.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F1GTJW1MWCRIH95(1).jpg';" alt="Cậu có muốn biết vì sao tớ có những vết sẹo này không? - Ảnh 3" loading="lazy" onclick="openLightbox('https://content.instructables.com/F1G/TJW1/MWCRIH95/F1GTJW1MWCRIH95.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F1GTJW1MWCRIH95(1).jpg', 'Rãnh miệng đã sẵn sàng để đón mảnh ghép kim loại.')">
+            <div class="slide-caption">
+                <span class="slide-badge">3 / 3</span>
+                <span>Rãnh miệng đã sẵn sàng để đón mảnh ghép kim loại.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/F1G/TJW1/MWCRIH95/F1GTJW1MWCRIH95.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F1GTJW1MWCRIH95(1).jpg', 'Rãnh miệng đã sẵn sàng để đón mảnh ghép kim loại.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+                
+        <button type="button" class="carousel-arrow prev" onclick="moveSlide('carousel-7', -1)" aria-label="Ảnh trước">&#10094;</button>
+        <button type="button" class="carousel-arrow next" onclick="moveSlide('carousel-7', 1)" aria-label="Ảnh tiếp theo">&#10095;</button>
+        
+            </div>
+            
+        <div class="carousel-thumbs">
+            
+        <button type="button" class="thumb-btn active" onclick="goToSlide('carousel-7', 0)" aria-label="Xem ảnh 1">
+            <img src="https://content.instructables.com/F9I/QKTO/MWCRIH7I/F9IQKTOMWCRIH7I.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F9IQKTOMWCRIH7I(1).jpg';" alt="Thumbnail 1" loading="lazy">
+        </button>
+        
+        <button type="button" class="thumb-btn" onclick="goToSlide('carousel-7', 1)" aria-label="Xem ảnh 2">
+            <img src="https://content.instructables.com/FUJ/O90Z/MWCRIH8B/FUJO90ZMWCRIH8B.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FUJO90ZMWCRIH8B(1).jpg';" alt="Thumbnail 2" loading="lazy">
+        </button>
+        
+        <button type="button" class="thumb-btn" onclick="goToSlide('carousel-7', 2)" aria-label="Xem ảnh 3">
+            <img src="https://content.instructables.com/F1G/TJW1/MWCRIH95/F1GTJW1MWCRIH95.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F1GTJW1MWCRIH95(1).jpg';" alt="Thumbnail 3" loading="lazy">
+        </button>
+        
+        </div>
+        
+        </div>
+
+        <div class="step-content">
+            <p>Để tạo hình chiếc miệng, tôi dùng máy cưa vòng cầm tay xẻ một đường rãnh nông ngay trên mặt gỗ.</p>
+<p>Nếu không có máy cưa vòng cầm tay, bạn vẫn có thể dùng cưa tay để đạt kết quả tương tự — chỉ cần kẹp cố định khối gỗ thật chắc bằng ê-tô hoặc kẹp gỗ trong lúc cưa để đường cắt thẳng và an toàn.</p>
+            <div class="step-tip">
+                <span class="tip-icon">💡</span>
+                <div>An toàn lao động: Khối gỗ nhỏ rất dễ trượt — hãy dùng kẹp cố định chắc chắn nếu bạn xẻ rãnh miệng bằng cưa tay.</div>
+            </div>
+        </div>
+    </article>
+    
+    <article id="step-8" class="step-card">
+        <div class="step-header">
+            <div class="step-badge">BƯỚC 08 / 11</div>
+            <div class="step-titles">
+                <h2>Chế tác chiếc miệng</h2>
+                <div class="en-subtitle">A Mouth in the Making</div>
+            </div>
+        </div>
+
+        <div class="carousel" id="carousel-8" data-current="0" data-total="4">
+            <div class="carousel-viewport">
+                
+        <div class="slide active" data-index="0">
+            <img src="https://content.instructables.com/FIS/358W/MWCRIHA0/FIS358WMWCRIHA0.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FIS358WMWCRIHA0(1).jpg';" alt="Chế tác chiếc miệng - Ảnh 1" loading="lazy" onclick="openLightbox('https://content.instructables.com/FIS/358W/MWCRIHA0/FIS358WMWCRIHA0.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FIS358WMWCRIHA0(1).jpg', 'Lục tìm mảnh tấm đồng thau vụn có độ dày vừa khít rãnh cưa.')">
+            <div class="slide-caption">
+                <span class="slide-badge">1 / 4</span>
+                <span>Lục tìm mảnh tấm đồng thau vụn có độ dày vừa khít rãnh cưa.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/FIS/358W/MWCRIHA0/FIS358WMWCRIHA0.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FIS358WMWCRIHA0(1).jpg', 'Lục tìm mảnh tấm đồng thau vụn có độ dày vừa khít rãnh cưa.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+        <div class="slide" data-index="1">
+            <img src="https://content.instructables.com/FRH/UWAR/MWCRIHAW/FRHUWARMWCRIHAW.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FRHUWARMWCRIHAW(1).jpg';" alt="Chế tác chiếc miệng - Ảnh 2" loading="lazy" onclick="openLightbox('https://content.instructables.com/FRH/UWAR/MWCRIHAW/FRHUWARMWCRIHAW.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FRHUWARMWCRIHAW(1).jpg', 'Ướm thử mảnh đồng thau vào khe miệng.')">
+            <div class="slide-caption">
+                <span class="slide-badge">2 / 4</span>
+                <span>Ướm thử mảnh đồng thau vào khe miệng.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/FRH/UWAR/MWCRIHAW/FRHUWARMWCRIHAW.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FRHUWARMWCRIHAW(1).jpg', 'Ướm thử mảnh đồng thau vào khe miệng.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+        <div class="slide" data-index="2">
+            <img src="https://content.instructables.com/FI5/4DM4/MWCRIHBT/FI54DM4MWCRIHBT.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FI54DM4MWCRIHBT(1).jpg';" alt="Chế tác chiếc miệng - Ảnh 3" loading="lazy" onclick="openLightbox('https://content.instructables.com/FI5/4DM4/MWCRIHBT/FI54DM4MWCRIHBT.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FI54DM4MWCRIHBT(1).jpg', 'Đảm bảo mảnh đồng cắm đủ sâu và chắc chắn trong rãnh.')">
+            <div class="slide-caption">
+                <span class="slide-badge">3 / 4</span>
+                <span>Đảm bảo mảnh đồng cắm đủ sâu và chắc chắn trong rãnh.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/FI5/4DM4/MWCRIHBT/FI54DM4MWCRIHBT.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FI54DM4MWCRIHBT(1).jpg', 'Đảm bảo mảnh đồng cắm đủ sâu và chắc chắn trong rãnh.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+        <div class="slide" data-index="3">
+            <img src="https://content.instructables.com/F84/WNEH/MWCRIHCR/F84WNEHMWCRIHCR.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F84WNEHMWCRIHCR(1).jpg';" alt="Chế tác chiếc miệng - Ảnh 4" loading="lazy" onclick="openLightbox('https://content.instructables.com/F84/WNEH/MWCRIHCR/F84WNEHMWCRIHCR.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F84WNEHMWCRIHCR(1).jpg', 'Chuẩn bị sẵn sàng cho công đoạn dán keo cố định.')">
+            <div class="slide-caption">
+                <span class="slide-badge">4 / 4</span>
+                <span>Chuẩn bị sẵn sàng cho công đoạn dán keo cố định.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/F84/WNEH/MWCRIHCR/F84WNEHMWCRIHCR.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F84WNEHMWCRIHCR(1).jpg', 'Chuẩn bị sẵn sàng cho công đoạn dán keo cố định.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+                
+        <button type="button" class="carousel-arrow prev" onclick="moveSlide('carousel-8', -1)" aria-label="Ảnh trước">&#10094;</button>
+        <button type="button" class="carousel-arrow next" onclick="moveSlide('carousel-8', 1)" aria-label="Ảnh tiếp theo">&#10095;</button>
+        
+            </div>
+            
+        <div class="carousel-thumbs">
+            
+        <button type="button" class="thumb-btn active" onclick="goToSlide('carousel-8', 0)" aria-label="Xem ảnh 1">
+            <img src="https://content.instructables.com/FIS/358W/MWCRIHA0/FIS358WMWCRIHA0.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FIS358WMWCRIHA0(1).jpg';" alt="Thumbnail 1" loading="lazy">
+        </button>
+        
+        <button type="button" class="thumb-btn" onclick="goToSlide('carousel-8', 1)" aria-label="Xem ảnh 2">
+            <img src="https://content.instructables.com/FRH/UWAR/MWCRIHAW/FRHUWARMWCRIHAW.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FRHUWARMWCRIHAW(1).jpg';" alt="Thumbnail 2" loading="lazy">
+        </button>
+        
+        <button type="button" class="thumb-btn" onclick="goToSlide('carousel-8', 2)" aria-label="Xem ảnh 3">
+            <img src="https://content.instructables.com/FI5/4DM4/MWCRIHBT/FI54DM4MWCRIHBT.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FI54DM4MWCRIHBT(1).jpg';" alt="Thumbnail 3" loading="lazy">
+        </button>
+        
+        <button type="button" class="thumb-btn" onclick="goToSlide('carousel-8', 3)" aria-label="Xem ảnh 4">
+            <img src="https://content.instructables.com/F84/WNEH/MWCRIHCR/F84WNEHMWCRIHCR.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F84WNEHMWCRIHCR(1).jpg';" alt="Thumbnail 4" loading="lazy">
+        </button>
+        
+        </div>
+        
+        </div>
+
+        <div class="step-content">
+            <p>Tôi có thói quen giữ lại hơi nhiều mẩu tấm đồng thau vụn nhỏ xíu, nhưng chính những lúc thế này chúng lại phát huy tác dụng cực kỳ đắc lực.</p>
+<p>Tôi tìm một mảnh đồng thau mỏng có độ dày vừa khít với rãnh cưa vừa tạo để làm chiếc miệng rồi chuyển sang bước tiếp theo.</p>
+            <div class="step-tip">
+                <span class="tip-icon">💡</span>
+                <div>Tận dụng tối đa: Đừng vội vứt bỏ những mẩu đồng tấm vụn nhỏ — chúng là nguyên liệu hoàn hảo cho miệng, răng hoặc ăng-ten robot!</div>
+            </div>
+        </div>
+    </article>
+    
+    <article id="step-9" class="step-card">
+        <div class="step-header">
+            <div class="step-badge">BƯỚC 09 / 11</div>
+            <div class="step-titles">
+                <h2>Cắt tỉa phần thừa</h2>
+                <div class="en-subtitle">Trim the Trimmings</div>
+            </div>
+        </div>
+
+        <div class="carousel" id="carousel-9" data-current="0" data-total="5">
+            <div class="carousel-viewport">
+                
+        <div class="slide active" data-index="0">
+            <img src="https://content.instructables.com/F53/C0TN/MWCRIHDQ/F53C0TNMWCRIHDQ.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F53C0TNMWCRIHDQ(1).jpg';" alt="Cắt tỉa phần thừa - Ảnh 1" loading="lazy" onclick="openLightbox('https://content.instructables.com/F53/C0TN/MWCRIHDQ/F53C0TNMWCRIHDQ.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F53C0TNMWCRIHDQ(1).jpg', 'Dán cố định ống mũi và lá đồng làm miệng bằng keo CA.')">
+            <div class="slide-caption">
+                <span class="slide-badge">1 / 5</span>
+                <span>Dán cố định ống mũi và lá đồng làm miệng bằng keo CA.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/F53/C0TN/MWCRIHDQ/F53C0TNMWCRIHDQ.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F53C0TNMWCRIHDQ(1).jpg', 'Dán cố định ống mũi và lá đồng làm miệng bằng keo CA.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+        <div class="slide" data-index="1">
+            <img src="https://content.instructables.com/FE5/VMA4/MWCRIHEQ/FE5VMA4MWCRIHEQ.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FE5VMA4MWCRIHEQ(1).jpg';" alt="Cắt tỉa phần thừa - Ảnh 2" loading="lazy" onclick="openLightbox('https://content.instructables.com/FE5/VMA4/MWCRIHEQ/FE5VMA4MWCRIHEQ.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FE5VMA4MWCRIHEQ(1).jpg', 'Các chi tiết đồng thau trước khi cắt gọn phần thừa.')">
+            <div class="slide-caption">
+                <span class="slide-badge">2 / 5</span>
+                <span>Các chi tiết đồng thau trước khi cắt gọn phần thừa.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/FE5/VMA4/MWCRIHEQ/FE5VMA4MWCRIHEQ.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FE5VMA4MWCRIHEQ(1).jpg', 'Các chi tiết đồng thau trước khi cắt gọn phần thừa.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+        <div class="slide" data-index="2">
+            <img src="https://content.instructables.com/FN8/THK0/MWCRIHFR/FN8THK0MWCRIHFR.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FN8THK0MWCRIHFR(1).jpg';" alt="Cắt tỉa phần thừa - Ảnh 3" loading="lazy" onclick="openLightbox('https://content.instructables.com/FN8/THK0/MWCRIHFR/FN8THK0MWCRIHFR.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FN8THK0MWCRIHFR(1).jpg', 'Dùng máy cưa vòng cắt sát phần ống mũi nhô ra.')">
+            <div class="slide-caption">
+                <span class="slide-badge">3 / 5</span>
+                <span>Dùng máy cưa vòng cắt sát phần ống mũi nhô ra.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/FN8/THK0/MWCRIHFR/FN8THK0MWCRIHFR.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FN8THK0MWCRIHFR(1).jpg', 'Dùng máy cưa vòng cắt sát phần ống mũi nhô ra.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+        <div class="slide" data-index="3">
+            <img src="https://content.instructables.com/FPB/E5R3/MWCRIHGT/FPBE5R3MWCRIHGT.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FPBE5R3MWCRIHGT(1).jpg';" alt="Cắt tỉa phần thừa - Ảnh 4" loading="lazy" onclick="openLightbox('https://content.instructables.com/FPB/E5R3/MWCRIHGT/FPBE5R3MWCRIHGT.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FPBE5R3MWCRIHGT(1).jpg', 'Cắt gọn phần lá đồng thừa ở miệng.')">
+            <div class="slide-caption">
+                <span class="slide-badge">4 / 5</span>
+                <span>Cắt gọn phần lá đồng thừa ở miệng.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/FPB/E5R3/MWCRIHGT/FPBE5R3MWCRIHGT.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FPBE5R3MWCRIHGT(1).jpg', 'Cắt gọn phần lá đồng thừa ở miệng.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+        <div class="slide" data-index="4">
+            <img src="https://content.instructables.com/FH3/8YC8/MWCRIHHW/FH38YC8MWCRIHHW.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FH38YC8MWCRIHHW(1).jpg';" alt="Cắt tỉa phần thừa - Ảnh 5" loading="lazy" onclick="openLightbox('https://content.instructables.com/FH3/8YC8/MWCRIHHW/FH38YC8MWCRIHHW.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FH38YC8MWCRIHHW(1).jpg', 'Khuôn mặt robot đã thành hình rõ nét sau khi cắt tỉa.')">
+            <div class="slide-caption">
+                <span class="slide-badge">5 / 5</span>
+                <span>Khuôn mặt robot đã thành hình rõ nét sau khi cắt tỉa.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/FH3/8YC8/MWCRIHHW/FH38YC8MWCRIHHW.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FH38YC8MWCRIHHW(1).jpg', 'Khuôn mặt robot đã thành hình rõ nét sau khi cắt tỉa.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+                
+        <button type="button" class="carousel-arrow prev" onclick="moveSlide('carousel-9', -1)" aria-label="Ảnh trước">&#10094;</button>
+        <button type="button" class="carousel-arrow next" onclick="moveSlide('carousel-9', 1)" aria-label="Ảnh tiếp theo">&#10095;</button>
+        
+            </div>
+            
+        <div class="carousel-thumbs">
+            
+        <button type="button" class="thumb-btn active" onclick="goToSlide('carousel-9', 0)" aria-label="Xem ảnh 1">
+            <img src="https://content.instructables.com/F53/C0TN/MWCRIHDQ/F53C0TNMWCRIHDQ.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F53C0TNMWCRIHDQ(1).jpg';" alt="Thumbnail 1" loading="lazy">
+        </button>
+        
+        <button type="button" class="thumb-btn" onclick="goToSlide('carousel-9', 1)" aria-label="Xem ảnh 2">
+            <img src="https://content.instructables.com/FE5/VMA4/MWCRIHEQ/FE5VMA4MWCRIHEQ.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FE5VMA4MWCRIHEQ(1).jpg';" alt="Thumbnail 2" loading="lazy">
+        </button>
+        
+        <button type="button" class="thumb-btn" onclick="goToSlide('carousel-9', 2)" aria-label="Xem ảnh 3">
+            <img src="https://content.instructables.com/FN8/THK0/MWCRIHFR/FN8THK0MWCRIHFR.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FN8THK0MWCRIHFR(1).jpg';" alt="Thumbnail 3" loading="lazy">
+        </button>
+        
+        <button type="button" class="thumb-btn" onclick="goToSlide('carousel-9', 3)" aria-label="Xem ảnh 4">
+            <img src="https://content.instructables.com/FPB/E5R3/MWCRIHGT/FPBE5R3MWCRIHGT.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FPBE5R3MWCRIHGT(1).jpg';" alt="Thumbnail 4" loading="lazy">
+        </button>
+        
+        <button type="button" class="thumb-btn" onclick="goToSlide('carousel-9', 4)" aria-label="Xem ảnh 5">
+            <img src="https://content.instructables.com/FH3/8YC8/MWCRIHHW/FH38YC8MWCRIHHW.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FH38YC8MWCRIHHW(1).jpg';" alt="Thumbnail 5" loading="lazy">
+        </button>
+        
+        </div>
+        
+        </div>
+
+        <div class="step-content">
+            <p>Một lần nữa, tôi dùng keo CA để dán cố định các mảnh đồng thau (cả mũi và miệng) vào đúng vị trí.</p>
+<p>Ngay khi keo khô chắc, tôi dùng máy cưa vòng cầm tay cắt gọn toàn bộ phần kim loại thừa nhô ra khỏi bề mặt gỗ.</p>
+            <div class="step-tip">
+                <span class="tip-icon">💡</span>
+                <div>Gợi ý: Bạn có thể chừa lại một chút độ nhô nhẹ cho chiếc mũi nếu muốn tạo hiệu ứng nổi 3D thay vì chà phẳng hoàn toàn.</div>
+            </div>
+        </div>
+    </article>
+    
+    <article id="step-10" class="step-card">
+        <div class="step-header">
+            <div class="step-badge">BƯỚC 10 / 11</div>
+            <div class="step-titles">
+                <h2>Hoàn thiện những gì bạn đã bắt đầu</h2>
+                <div class="en-subtitle">Finish What You Started</div>
+            </div>
+        </div>
+
+        <div class="carousel" id="carousel-10" data-current="0" data-total="4">
+            <div class="carousel-viewport">
+                
+        <div class="slide active" data-index="0">
+            <img src="https://content.instructables.com/FJR/HWPG/MWCRIHJ0/FJRHWPGMWCRIHJ0.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FJRHWPGMWCRIHJ0(1).jpg';" alt="Hoàn thiện những gì bạn đã bắt đầu - Ảnh 1" loading="lazy" onclick="openLightbox('https://content.instructables.com/FJR/HWPG/MWCRIHJ0/FJRHWPGMWCRIHJ0.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FJRHWPGMWCRIHJ0(1).jpg', 'Chà phẳng bề mặt lần cuối trên máy chà nhám băng.')">
+            <div class="slide-caption">
+                <span class="slide-badge">1 / 4</span>
+                <span>Chà phẳng bề mặt lần cuối trên máy chà nhám băng.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/FJR/HWPG/MWCRIHJ0/FJRHWPGMWCRIHJ0.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FJRHWPGMWCRIHJ0(1).jpg', 'Chà phẳng bề mặt lần cuối trên máy chà nhám băng.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+        <div class="slide" data-index="1">
+            <img src="https://content.instructables.com/F6X/83WG/MWCRIHK5/F6X83WGMWCRIHK5.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F6X83WGMWCRIHK5(1).jpg';" alt="Hoàn thiện những gì bạn đã bắt đầu - Ảnh 2" loading="lazy" onclick="openLightbox('https://content.instructables.com/F6X/83WG/MWCRIHK5/F6X83WGMWCRIHK5.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F6X83WGMWCRIHK5(1).jpg', 'Kiểm tra độ mịn của các cạnh và chi tiết đồng thau.')">
+            <div class="slide-caption">
+                <span class="slide-badge">2 / 4</span>
+                <span>Kiểm tra độ mịn của các cạnh và chi tiết đồng thau.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/F6X/83WG/MWCRIHK5/F6X83WGMWCRIHK5.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F6X83WGMWCRIHK5(1).jpg', 'Kiểm tra độ mịn của các cạnh và chi tiết đồng thau.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+        <div class="slide" data-index="2">
+            <img src="https://content.instructables.com/FPT/TBT2/MWCRIHLB/FPTTBT2MWCRIHLB.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FPTTBT2MWCRIHLB(1).jpg';" alt="Hoàn thiện những gì bạn đã bắt đầu - Ảnh 3" loading="lazy" onclick="openLightbox('https://content.instructables.com/FPT/TBT2/MWCRIHLB/FPTTBT2MWCRIHLB.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FPTTBT2MWCRIHLB(1).jpg', 'Xịt lớp sơn phủ bóng trong suốt để bảo vệ tác phẩm.')">
+            <div class="slide-caption">
+                <span class="slide-badge">3 / 4</span>
+                <span>Xịt lớp sơn phủ bóng trong suốt để bảo vệ tác phẩm.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/FPT/TBT2/MWCRIHLB/FPTTBT2MWCRIHLB.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FPTTBT2MWCRIHLB(1).jpg', 'Xịt lớp sơn phủ bóng trong suốt để bảo vệ tác phẩm.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+        <div class="slide" data-index="3">
+            <img src="https://content.instructables.com/FY6/Q14I/MWCRIHMI/FY6Q14IMWCRIHMI.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FY6Q14IMWCRIHMI(1).jpg';" alt="Hoàn thiện những gì bạn đã bắt đầu - Ảnh 4" loading="lazy" onclick="openLightbox('https://content.instructables.com/FY6/Q14I/MWCRIHMI/FY6Q14IMWCRIHMI.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FY6Q14IMWCRIHMI(1).jpg', 'Để khô hoàn toàn trước khi trưng bày.')">
+            <div class="slide-caption">
+                <span class="slide-badge">4 / 4</span>
+                <span>Để khô hoàn toàn trước khi trưng bày.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/FY6/Q14I/MWCRIHMI/FY6Q14IMWCRIHMI.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FY6Q14IMWCRIHMI(1).jpg', 'Để khô hoàn toàn trước khi trưng bày.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+                
+        <button type="button" class="carousel-arrow prev" onclick="moveSlide('carousel-10', -1)" aria-label="Ảnh trước">&#10094;</button>
+        <button type="button" class="carousel-arrow next" onclick="moveSlide('carousel-10', 1)" aria-label="Ảnh tiếp theo">&#10095;</button>
+        
+            </div>
+            
+        <div class="carousel-thumbs">
+            
+        <button type="button" class="thumb-btn active" onclick="goToSlide('carousel-10', 0)" aria-label="Xem ảnh 1">
+            <img src="https://content.instructables.com/FJR/HWPG/MWCRIHJ0/FJRHWPGMWCRIHJ0.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FJRHWPGMWCRIHJ0(1).jpg';" alt="Thumbnail 1" loading="lazy">
+        </button>
+        
+        <button type="button" class="thumb-btn" onclick="goToSlide('carousel-10', 1)" aria-label="Xem ảnh 2">
+            <img src="https://content.instructables.com/F6X/83WG/MWCRIHK5/F6X83WGMWCRIHK5.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F6X83WGMWCRIHK5(1).jpg';" alt="Thumbnail 2" loading="lazy">
+        </button>
+        
+        <button type="button" class="thumb-btn" onclick="goToSlide('carousel-10', 2)" aria-label="Xem ảnh 3">
+            <img src="https://content.instructables.com/FPT/TBT2/MWCRIHLB/FPTTBT2MWCRIHLB.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FPTTBT2MWCRIHLB(1).jpg';" alt="Thumbnail 3" loading="lazy">
+        </button>
+        
+        <button type="button" class="thumb-btn" onclick="goToSlide('carousel-10', 3)" aria-label="Xem ảnh 4">
+            <img src="https://content.instructables.com/FY6/Q14I/MWCRIHMI/FY6Q14IMWCRIHMI.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FY6Q14IMWCRIHMI(1).jpg';" alt="Thumbnail 4" loading="lazy">
+        </button>
+        
+        </div>
+        
+        </div>
+
+        <div class="step-content">
+            <p>Tiếp theo, tôi dùng máy chà nhám băng để chà phẳng bề mặt khuôn mặt và làm sạch mọi cạnh thô ráp còn sót lại.</p>
+<p>Khi đã thực sự hài lòng với diện mạo của chú robot, tôi xịt thêm vài lớp sơn phủ bóng trong suốt (clear coat) để bảo vệ gỗ và giữ độ sáng cho các chi tiết đồng thau.</p>
+            <div class="step-tip">
+                <span class="tip-icon">💡</span>
+                <div>Hoàn thiện: Sơn phủ bóng trong suốt không chỉ bảo vệ gỗ khỏi ẩm mốc mà còn giúp vân gỗ nổi bật và ngăn đồng thau bị xỉn màu nhanh.</div>
+            </div>
+        </div>
+    </article>
+    
+    <article id="step-11" class="step-card">
+        <div class="step-header">
+            <div class="step-badge">BƯỚC 11 / 11</div>
+            <div class="step-titles">
+                <h2>Những tác phẩm hoàn thiện</h2>
+                <div class="en-subtitle">Finished Pieces</div>
+            </div>
+        </div>
+
+        <div class="carousel" id="carousel-11" data-current="0" data-total="2">
+            <div class="carousel-viewport">
+                
+        <div class="slide active" data-index="0">
+            <img src="https://content.instructables.com/FA2/RJZE/MWCRJTQ5/FA2RJZEMWCRJTQ5.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FA2RJZEMWCRJTQ5(1).jpg';" alt="Những tác phẩm hoàn thiện - Ảnh 1" loading="lazy" onclick="openLightbox('https://content.instructables.com/FA2/RJZE/MWCRJTQ5/FA2RJZEMWCRJTQ5.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FA2RJZEMWCRJTQ5(1).jpg', 'Cận cảnh một &#x27;Khối Sáng Tạo&#x27; hoàn chỉnh với biểu cảm ngộ nghĩnh.')">
+            <div class="slide-caption">
+                <span class="slide-badge">1 / 2</span>
+                <span>Cận cảnh một 'Khối Sáng Tạo' hoàn chỉnh với biểu cảm ngộ nghĩnh.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/FA2/RJZE/MWCRJTQ5/FA2RJZEMWCRJTQ5.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FA2RJZEMWCRJTQ5(1).jpg', 'Cận cảnh một &#x27;Khối Sáng Tạo&#x27; hoàn chỉnh với biểu cảm ngộ nghĩnh.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+        <div class="slide" data-index="1">
+            <img src="https://content.instructables.com/F50/21S0/MWCRJTRB/F5021S0MWCRJTRB.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F5021S0MWCRJTRB(1).jpg';" alt="Những tác phẩm hoàn thiện - Ảnh 2" loading="lazy" onclick="openLightbox('https://content.instructables.com/F50/21S0/MWCRJTRB/F5021S0MWCRJTRB.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F5021S0MWCRJTRB(1).jpg', 'Bộ sưu tập các đầu robot mini làm từ gỗ và kim loại vụn.')">
+            <div class="slide-caption">
+                <span class="slide-badge">2 / 2</span>
+                <span>Bộ sưu tập các đầu robot mini làm từ gỗ và kim loại vụn.</span>
+                <button class="zoom-btn" type="button" onclick="openLightbox('https://content.instructables.com/F50/21S0/MWCRJTRB/F5021S0MWCRJTRB.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024', 'Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F5021S0MWCRJTRB(1).jpg', 'Bộ sưu tập các đầu robot mini làm từ gỗ và kim loại vụn.')" title="Phóng to ảnh">🔍 Phóng to</button>
+            </div>
+        </div>
+        
+                
+        <button type="button" class="carousel-arrow prev" onclick="moveSlide('carousel-11', -1)" aria-label="Ảnh trước">&#10094;</button>
+        <button type="button" class="carousel-arrow next" onclick="moveSlide('carousel-11', 1)" aria-label="Ảnh tiếp theo">&#10095;</button>
+        
+            </div>
+            
+        <div class="carousel-thumbs">
+            
+        <button type="button" class="thumb-btn active" onclick="goToSlide('carousel-11', 0)" aria-label="Xem ảnh 1">
+            <img src="https://content.instructables.com/FA2/RJZE/MWCRJTQ5/FA2RJZEMWCRJTQ5.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/FA2RJZEMWCRJTQ5(1).jpg';" alt="Thumbnail 1" loading="lazy">
+        </button>
+        
+        <button type="button" class="thumb-btn" onclick="goToSlide('carousel-11', 1)" aria-label="Xem ảnh 2">
+            <img src="https://content.instructables.com/F50/21S0/MWCRJTRB/F5021S0MWCRJTRB.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024" onerror="this.onerror=null;this.src='Creative%20Blocks_%20Making%20Your%20Way%20Out%20of%20a%20Creative%20Slump%20_%2011%20Steps%20(with%20Pictures)%20-%20Instructables_files/F5021S0MWCRJTRB(1).jpg';" alt="Thumbnail 2" loading="lazy">
+        </button>
+        
+        </div>
+        
+        </div>
+
+        <div class="step-content">
+            <p>Lần tới khi bạn rơi vào trạng thái bế tắc sáng tạo, hãy thử lục lọi đống đồ thừa trong xưởng xem liệu bạn có thể khơi thông dòng chảy ý tưởng của mình hay không. Đôi khi, một cú hích nhỏ như vậy là tất cả những gì bạn thực sự cần.</p>
+<p><blockquote>“Bạn không thể dùng cạn kiệt sự sáng tạo. Bạn càng dùng nhiều, bạn càng có nhiều hơn.” — <strong>Maya Angelou</strong></blockquote></p>
+            <div class="step-tip">
+                <span class="tip-icon">💡</span>
+                <div>Thành quả: Từ những mẩu gỗ và kim loại tưởng chừng bỏ đi, bạn đã có ngay những 'khối sáng tạo' độc bản đầy cá tính!</div>
+            </div>
+        </div>
+    </article>
+    
+
+    <footer>
+        Dịch sang tiếng Việt và trình bày dạng trang đơn kèm trình chiếu ảnh tương tác từ bài hướng dẫn gốc của <strong>danthemakerman</strong> trên Instructables.
+    </footer>
+</main>
+
+<!-- Lightbox Modal -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+    <button type="button" class="lightbox-close" onclick="closeLightbox(event)" aria-label="Đóng">&times;</button>
+    <img id="lightbox-img" src="" alt="Ảnh phóng to">
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+</div>
+
+<script>
+    function moveSlide(carouselId, delta) {
+        const carousel = document.getElementById(carouselId);
+        if (!carousel) return;
+        const total = parseInt(carousel.dataset.total, 10);
+        let current = parseInt(carousel.dataset.current, 10);
+        let next = (current + delta + total) % total;
+        goToSlide(carouselId, next);
+    }
+
+    function goToSlide(carouselId, index) {
+        const carousel = document.getElementById(carouselId);
+        if (!carousel) return;
+        const slides = carousel.querySelectorAll('.slide');
+        const thumbs = carousel.querySelectorAll('.thumb-btn');
+        slides.forEach((s, i) => s.classList.toggle('active', i === index));
+        thumbs.forEach((t, i) => t.classList.toggle('active', i === index));
+        carousel.dataset.current = index;
+    }
+
+    function openLightbox(cdnUrl, localUrl, caption) {
+        const lb = document.getElementById('lightbox');
+        const img = document.getElementById('lightbox-img');
+        const cap = document.getElementById('lightbox-caption');
+        img.onerror = function() {
+            this.onerror = null;
+            this.src = localUrl;
+        };
+        img.src = cdnUrl;
+        cap.textContent = caption;
+        lb.classList.add('open');
+    }
+
+    function closeLightbox(e) {
+        if (e.target.id === 'lightbox' || e.target.classList.contains('lightbox-close')) {
+            document.getElementById('lightbox').classList.remove('open');
+        }
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            document.getElementById('lightbox').classList.remove('open');
+        }
+    });
+</script>
+</body>
+</html>
