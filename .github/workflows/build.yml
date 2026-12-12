@@ -1,0 +1,83 @@
+name: Build Pinterest Blog From Saved HTML
+on:
+  push:
+    branches: [ main ]
+    paths: [ '*.html' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xử lý file HTML, trích ảnh bìa và gắn giao diện điều hướng
+        run: |
+          python3 -c '
+          import os, glob, json, re, base64
+
+          os.makedirs(".thumbs", exist_ok=True)
+          posts = []
+
+          for f in sorted(glob.glob("*.html"), reverse=True):
+              if f == "index.html": continue
+              content = open(f, encoding="utf-8", errors="ignore").read()
+              slug = f[:-5]
+              
+              # Tự động gắn post-ui.js nếu file chưa có
+              if "post-ui.js" not in content:
+                  script_tag = "\n<script src=\"./post-ui.js\"></script>\n"
+                  if "</body>" in content.lower():
+                      content = re.sub(r"</body>", script_tag + "</body>", content, count=1, flags=re.I)
+                  else:
+                      content += script_tag
+                  with open(f, "w", encoding="utf-8") as html_out:
+                      html_out.write(content)
+
+              title_m = re.search(r"<title>(.*?)</title>", content, re.I | re.S)
+              cat_m = re.search(r"<meta\s+name=[\"\x27]category[\"\x27]\s+content=[\"\x27](.*?)[\"\x27]", content, re.I)
+              date_m = re.match(r"^(\d{4}-\d{2}-\d{2})-(.+)\.html$", f)
+
+              cover_path = ""
+              # 1. Ảnh Base64 (từ Save As Single File)
+              b64_m = re.search(r"src=[\"\x27]data:image/(png|jpeg|jpg|webp|gif);base64,([^\"\x27]+)[\"\x27]", content, re.I)
+              # 2. Link ảnh trực tiếp (https://...)
+              url_m = re.search(r"<img[^>]+src=[\"\x27](https?://[^\"\x27]+)[\"\x27]", content, re.I)
+              # 3. Hình vẽ SVG
+              svg_m = re.search(r"(<svg[\s\S]*?</svg>)", content, re.I)
+
+              if b64_m:
+                  ext = b64_m.group(1).lower()
+                  cover_path = f"./.thumbs/{slug}.{ext}"
+                  with open(f".thumbs/{slug}.{ext}", "wb") as img_out:
+                      img_out.write(base64.b64decode(b64_m.group(2)))
+              elif url_m:
+                  cover_path = url_m.group(1)
+              elif svg_m:
+                  svg_code = svg_m.group(1)
+                  if "xmlns=" not in svg_code:
+                      svg_code = svg_code.replace("<svg", "<svg xmlns=\"http://www.w3.org/2000/svg\"", 1)
+                  cover_path = f"./.thumbs/{slug}.svg"
+                  with open(f".thumbs/{slug}.svg", "w", encoding="utf-8") as svg_out:
+                      svg_out.write(svg_code)
+
+              fallback = (date_m.group(2) if date_m else slug).replace("-", " ").replace("_", " ")
+              posts.append({
+                  "url": "./" + f,
+                  "date": date_m.group(1) if date_m else "",
+                  "title": title_m.group(1).strip() if title_m else fallback,
+                  "category": cat_m.group(1).strip() if cat_m else "Bộ sưu tập",
+                  "cover": cover_path
+              })
+
+          with open("posts.json", "w", encoding="utf-8") as out:
+              json.dump(posts, out, ensure_ascii=False, indent=2)
+          '
+      - name: Lưu thay đổi vào repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add .
+          git diff --staged --quiet || (git commit -m "Tự động đóng gói bài viết mới" && git push)
