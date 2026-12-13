@@ -50,8 +50,8 @@ jobs:
 
               if b64_m:
                   ext = b64_m.group(1).lower()
-                  cover_path = f"./.thumbs/{slug}.{ext}"
-                  with open(f".thumbs/{slug}.{ext}", "wb") as img_out:
+                  cover_path = f"./thumbs/{slug}.{ext}"
+                  with open(f"thumbs/{slug}.{ext}", "wb") as img_out:
                       img_out.write(base64.b64decode(b64_m.group(2)))
               elif url_m:
                   cover_path = url_m.group(1)
@@ -59,8 +59,8 @@ jobs:
                   svg_code = svg_m.group(1)
                   if "xmlns=" not in svg_code:
                       svg_code = svg_code.replace("<svg", "<svg xmlns=\"http://www.w3.org/2000/svg\"", 1)
-                  cover_path = f"./.thumbs/{slug}.svg"
-                  with open(f".thumbs/{slug}.svg", "w", encoding="utf-8") as svg_out:
+                  cover_path = f"./thumbs/{slug}.svg"
+                  with open(f"thumbs/{slug}.svg", "w", encoding="utf-8") as svg_out:
                       svg_out.write(svg_code)
 
               fallback = (date_m.group(2) if date_m else slug).replace("-", " ").replace("_", " ")
