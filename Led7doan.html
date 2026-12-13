@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LED 7 Đoạn Là Gì? Sơ Đồ Chân, Anode/Cathode Chung & Bộ Tạo Mã Hex Trực Tuyến</title>
+  <meta name="description" content="Hướng dẫn chi tiết về LED 7 đoạn (7-Segment Display): cấu tạo các thanh a-g, phân biệt Anode chung và Cathode chung, bảng mã Hex 0-9, cách tính điện trở hạn dòng và công cụ mô phỏng trực quan.">
+  <meta name="keywords" content="LED 7 đoạn, 7 segment display, sơ đồ chân LED 7 đoạn, Anode chung, Cathode chung, bảng mã LED 7 đoạn, mã Hex LED 7 đoạn, điện tử cơ bản">
+  <meta name="category" content="Điện tử">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://trungtin87.github.io/WEBTINH/led-7-doan.html">
+
+  <!-- Open Graph / Chia sẻ mạng xã hội -->
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:title" content="LED 7 Đoạn Là Gì? Sơ Đồ Chân & Bộ Tạo Mã Hex Trực Tuyến">
+  <meta property="og:description" content="Cẩm nang trực quan về LED 7 đoạn kèm công cụ bấm thử từng thanh LED và xuất mã Hex/Binary cho Arduino, STM32, AVR.">
+  <meta property="og:url" content="https://trungtin87.github.io/WEBTINH/led-7-doan.html">
+  <meta property="og:image" content="https://trungtin87.github.io/WEBTINH/thumbs/led-7-doan.png">
+
+  <!-- JSON-LD Structured Data cho SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "LED 7 Đoạn Là Gì? Sơ Đồ Chân, Anode/Cathode Chung & Bộ Tạo Mã Hex Trực Tuyến",
+    "description": "Tài liệu kỹ thuật hướng dẫn cấu tạo, nguyên lý hoạt động, bảng mã Hex và công cụ mô phỏng LED 7 đoạn.",
+    "inLanguage": "vi",
+    "author": {
+      "@type": "Person",
+      "name": "Bùi Trung Tín"
+    },
+    "mainEntityOfPage": "https://trungtin87.github.io/WEBTINH/led-7-doan.html"
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #ef4444;
+      --accent-glow: rgba(239, 68, 68, 0.55);
+      --green: #10b981;
+      --blue: #38bdf8;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 18px 80px;
+    }
+
+    /* Header bài viết */
+    .badge {
+      display: inline-block;
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      line-height: 1.25;
+      margin: 14px 0 12px;
+      color: #fff;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+    .toc strong { display: block; margin-bottom: 8px; color: #fff; font-size: 0.95rem; }
+    .toc ul {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 6px 20px;
+    }
+    .toc a { color: var(--blue); text-decoration: none; font-size: 0.92rem; }
+    .toc a:hover { text-decoration: underline; }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 1.35rem;
+      color: #fff;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+
+    h3 { color: #e2e8f0; font-size: 1.1rem; margin: 18px 0 8px; }
+
+    .hero-img-wrap {
+      background: #060d18;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin: 18px 0;
+      text-align: center;
+    }
+    .hero-img-wrap img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .caption {
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 10px 14px;
+      background: rgba(15, 23, 42, 0.9);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Grid so sánh CA và CC */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .card-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card-box h3 { margin-top: 0; }
+
+    /* Công cụ mô phỏng tương tác */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width: 720px) {
+      .sim-layout { grid-template-columns: 1fr; }
+    }
+
+    .led-housing {
+      background: #090d16;
+      border: 2px solid #334155;
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: inset 0 0 24px rgba(0,0,0,0.8);
+    }
+
+    .seg {
+      fill: #1e293b;
+      stroke: #0f172a;
+      stroke-width: 2;
+      cursor: pointer;
+      transition: fill 0.15s, filter 0.15s;
+    }
+    .seg:hover { fill: #334155; }
+    .seg.on {
+      fill: var(--accent);
+      filter: drop-shadow(0 0 10px var(--accent-glow));
+    }
+    .seg-label {
+      fill: #94a3b8;
+      font-size: 11px;
+      font-family: monospace;
+      font-weight: bold;
+      pointer-events: none;
+      user-select: none;
+    }
+    .seg.on + .seg-label { fill: #ffffff; }
+
+    .controls-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mode-switch {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn:hover { border-color: var(--blue); }
+    .btn.active {
+      background: var(--blue);
+      color: #0f172a;
+      border-color: var(--blue);
+    }
+
+    .preset-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .preset-btn {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      font-family: monospace;
+      font-size: 1rem;
+    }
+
+    .code-output {
+      background: #060d18;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.92rem;
+    }
+    .code-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+    }
+    .code-val {
+      color: var(--green);
+      font-weight: bold;
+      font-size: 1.05rem;
+    }
+
+    /* Bảng dữ liệu */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      text-align: center;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 10px;
+    }
+    th {
+      background: var(--surface-2);
+      color: #fff;
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: rgba(30, 41, 59, 0.35); }
+    code {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--blue);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: monospace;
+    }
+
+    .formula-box {
+      background: #060d18;
+      border-left: 4px solid var(--green);
+      padding: 14px 18px;
+      border-radius: 0 10px 10px 0;
+      font-family: monospace;
+      font-size: 0.98rem;
+      margin: 12px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header style="margin-bottom: 24px;">
+      <span class="badge">Linh kiện điện tử &bull; Hiển thị số</span>
+      <h1>LED 7 Đoạn Là Gì? Cấu Tạo, Sơ Đồ Chân &amp; Bộ Tạo Mã Hex Trực Tuyến</h1>
+      <p class="lead">Tổng hợp kiến thức thực hành về linh kiện hiển thị LED 7 đoạn (7-Segment Display): quy ước các thanh a–g, phân biệt Anode chung / Cathode chung, công thức tính điện trở hạn dòng và công cụ mô phỏng xuất mã cho vi điều khiển.</p>
+
+      <nav class="toc">
+        <strong>Nội dung chính trong bài:</strong>
+        <ul>
+          <li><a href="#cau-tao">1. Cấu tạo &amp; Sơ đồ chân chuẩn</a></li>
+          <li><a href="#phan-loai">2. Phân biệt Anode chung &amp; Cathode chung</a></li>
+          <li><a href="#mo-phong">3. Công cụ mô phỏng &amp; Xuất mã Hex</a></li>
+          <li><a href="#bang-ma">4. Bảng mã hiển thị số 0–9 chuẩn</a></li>
+          <li><a href="#dien-tro">5. Tính điện trở hạn dòng &amp; Quét LED</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- MỤC 1: CẤU TẠO & SƠ ĐỒ CHÂN -->
+    <section id="cau-tao">
+      <h2>1. Cấu Tạo &amp; Sơ Đồ Chân LED 7 Đoạn (10 Chân)</h2>
+      <p><strong>LED 7 đoạn</strong> là tổ hợp gồm <strong>7 thanh LED</strong> xếp thành hình số 8 (ký hiệu chuẩn quốc tế là <code>a, b, c, d, e, f, g</code>) đi kèm thêm <strong>1 LED dấu chấm thập phân</strong> (<code>dp</code> - Decimal Point). Thực chất bên trong vỏ nhựa là 8 con LED đơn được nối chung một cực để tiết kiệm chân điều khiển.</p>
+
+      <div class="hero-img-wrap">
+        <img id="led7-pinout-img" alt="Sơ đồ chân và quy ước thanh LED 7 đoạn 10 chân chuẩn" width="900" height="560">
+        <div class="caption">Sơ đồ quy ước tên thanh (a–g, dp) và thứ tự 10 chân chuẩn của LED 7 đoạn loại 1 chữ số (chân 3 và chân 8 nối thông nhau bên trong).</div>
+      </div>
+
+      <ul>
+        <li><strong>Chân chung (COM):</strong> Nằm ở chính giữa hàng trên (chân 8) và chính giữa hàng dưới (chân 3). Hai chân này thông mạch với nhau bên trong linh kiện.</li>
+        <li><strong>Hàng trên (từ trái qua phải):</strong> Chân 10 (<code>g</code>), Chân 9 (<code>f</code>), Chân 8 (<code>COM</code>), Chân 7 (<code>a</code>), Chân 6 (<code>b</code>).</li>
+        <li><strong>Hàng dưới (từ trái qua phải):</strong> Chân 1 (<code>e</code>), Chân 2 (<code>d</code>), Chân 3 (<code>COM</code>), Chân 4 (<code>c</code>), Chân 5 (<code>dp</code>).</li>
+      </ul>
+    </section>
+
+    <!-- MỤC 2: PHÂN LOẠI -->
+    <section id="phan-loai">
+      <h2>2. Phân Biệt Anode Chung (CA) Và Cathode Chung (CC)</h2>
+      <p>Trước khi viết code hoặc thiết kế mạch in, việc đầu tiên cần làm là đo kiểm bằng đồng hồ vạn năng (thang đo diode) để xác định LED thuộc loại nào:</p>
+
+      <div class="grid-2">
+        <div class="card-box">
+          <h3 style="color: #fca5a5;">Loại 1: Anode Chung (Common Anode - CA)</h3>
+          <ul>
+            <li><strong>Cấu trúc:</strong> Toàn bộ cực dương (+) của 8 LED được nối chung ra chân <code>COM</code>.</li>
+            <li><strong>Cấp nguồn:</strong> Chân <code>COM</code> nối lên nguồn dương <strong>VCC</strong> (+3.3V hoặc +5V).</li>
+            <li><strong>Mức logic kích sáng:</strong> Tích cực mức thấp (<strong>0 / LOW</strong>). Muốn thanh nào sáng thì kéo chân tương ứng xuống GND.</li>
+          </ul>
+        </div>
+
+        <div class="card-box">
+          <h3 style="color: #6ee7b7;">Loại 2: Cathode Chung (Common Cathode - CC)</h3>
+          <ul>
+            <li><strong>Cấu trúc:</strong> Toàn bộ cực âm (&minus;) của 8 LED được nối chung ra chân <code>COM</code>.</li>
+            <li><strong>Cấp nguồn:</strong> Chân <code>COM</code> nối xuống mass <strong>GND</strong> (0V).</li>
+            <li><strong>Mức logic kích sáng:</strong> Tích cực mức cao (<strong>1 / HIGH</strong>). Muốn thanh nào sáng thì xuất điện áp dương ra chân đó.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- MỤC 3: CÔNG CỤ MÔ PHỎNG TƯƠNG TÁC -->
+    <section id="mo-phong">
+      <h2>3. Công Cụ Mô Phỏng LED 7 Đoạn &amp; Xuất Mã Hex Trực Tuyến</h2>
+      <p>Bấm trực tiếp vào từng thanh LED trên hình hoặc chọn ký tự mẫu bên dưới để lấy ngay mã Hex (chuẩn bit <code>dp g f e d c b a</code>) nạp vào chương trình:</p>
+
+      <div class="sim-layout">
+        <div class="led-housing">
+          <svg viewBox="0 0 180 280" width="170" height="265" aria-label="Mô phỏng LED 7 đoạn">
+            <!-- Thanh A -->
+            <polygon id="seg-a" class="seg on" points="42,20 128,20 116,36 54,36" onclick="toggleSeg('a')"/>
+            <text class="seg-label" x="81" y="32">a</text>
+            <!-- Thanh B -->
+            <polygon id="seg-b" class="seg on" points="134,25 146,37 138,125 124,113" onclick="toggleSeg('b')"/>
+            <text class="seg-label" x="131" y="78">b</text>
+            <!-- Thanh C -->
+            <polygon id="seg-c" class="seg on" points="122,145 136,133 128,223 114,211" onclick="toggleSeg('c')"/>
+            <text class="seg-label" x="121" y="182">c</text>
+            <!-- Thanh D -->
+            <polygon id="seg-d" class="seg on" points="38,215 110,215 122,231 24,231" onclick="toggleSeg('d')"/>
+            <text class="seg-label" x="70" y="227">d</text>
+            <!-- Thanh E -->
+            <polygon id="seg-e" class="seg on" points="28,133 42,145 34,211 20,223" onclick="toggleSeg('e')"/>
+            <text class="seg-label" x="27" y="182">e</text>
+            <!-- Thanh F -->
+            <polygon id="seg-f" class="seg on" points="38,25 52,37 44,113 30,125" onclick="toggleSeg('f')"/>
+            <text class="seg-label" x="37" y="78">f</text>
+            <!-- Thanh G -->
+            <polygon id="seg-g" class="seg" points="46,121 120,121 130,129 118,137 44,137 34,129" onclick="toggleSeg('g')"/>
+            <text class="seg-label" x="79" y="133">g</text>
+            <!-- Dấu chấm DP -->
+            <circle id="seg-dp" class="seg" cx="152" cy="223" r="10" onclick="toggleSeg('dp')"/>
+            <text class="seg-label" x="146" y="246">dp</text>
+          </svg>
+        </div>
+
+        <div class="controls-panel">
+          <div>
+            <div style="font-size:0.85rem; color:var(--muted); margin-bottom:6px;">Chọn loại LED:</div>
+            <div class="mode-switch">
+              <button id="btn-ca" class="btn active" onclick="setMode('CA')">Anode Chung (0 = Sáng)</button>
+              <button id="btn-cc" class="btn" onclick="setMode('CC')">Cathode Chung (1 = Sáng)</button>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:0.85rem; color:var(--muted); margin-bottom:6px;">Chọn nhanh ký tự mẫu:</div>
+            <div class="preset-grid" id="preset-buttons"></div>
+          </div>
+
+          <div class="code-output">
+            <div class="code-row">
+              <span>Mã Hex (dp..a):</span>
+              <span class="code-val" id="out-hex">0xC0</span>
+            </div>
+            <div class="code-row">
+              <span>Nhị phân (dp g f e d c b a):</span>
+              <span class="code-val" id="out-bin">0b11000000</span>
+            </div>
+            <div class="code-row">
+              <span>Các thanh đang sáng:</span>
+              <span style="color:#e2e8f0;" id="out-segs">a, b, c, d, e, f</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MỤC 4: BẢNG MÃ CHUẨN -->
+    <section id="bang-ma">
+      <h2>4. Bảng Mã Hiển Thị Số 0–9 (Thứ Tự Bit: dp g f e d c b a)</h2>
+      <p>Đây là thứ tự bit phổ biến nhất khi nối <code>a</code> vào chân D0 (LSB) và <code>dp</code> vào chân D7 (MSB) của một port 8-bit trên vi điều khiển:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Số</th>
+              <th>dp</th>
+              <th>g</th>
+              <th>f</th>
+              <th>e</th>
+              <th>d</th>
+              <th>c</th>
+              <th>b</th>
+              <th>a</th>
+              <th>Anode Chung (CA)</th>
+              <th>Cathode Chung (CC)</th>
+            </tr>
+          </thead>
+          <tbody id="code-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MỤC 5: ĐIỆN TRỞ HẠ DÒNG -->
+    <section id="dien-tro">
+      <h2>5. Tính Điện Trở Hạn Dòng &amp; Kỹ Thuật Quét LED</h2>
+      <p>Mỗi thanh LED bên trong hoạt động giống như một diode phát quang thông thường (điện áp rơi thuận $V_F \approx 1.8\text{V} - 2.2\text{V}$ với LED đỏ/vàng/xanh lá, dòng tiêu chuẩn $I_F \approx 10\text{mA} - 15\text{mA}$). Tuyệt đối không nối thẳng chân LED vào nguồn 5V mà phải mắc nối tiếp điện trở hạn dòng trên từng thanh <code>a–g, dp</code>:</p>
+
+      <div class="formula-box">
+        R = (V_CC - V_F) / I_F<br>
+        Ví dụ nguồn 5V, LED đỏ (V_F = 2V, I_F = 10mA): R = (5 - 2) / 0.01 = 300 &Omega; &rarr; Chọn trở chuẩn 330 &Omega;
+      </div>
+
+      <ul>
+        <li><strong>Không đặt 1 điện trở duy nhất ở chân COM:</strong> Nếu chỉ dùng 1 điện trở chung ở chân COM, độ sáng sẽ bị sụt rõ rệt khi hiển thị số <code>8</code> (7 thanh cùng sáng) so với số <code>1</code> (chỉ 2 thanh sáng).</li>
+        <li><strong>Hiển thị nhiều chữ số (Quét LED / Multiplexing):</strong> Khi ghép 4 hoặc 8 LED 7 đoạn, người ta nối chung tất cả các chân dữ liệu <code>a–dp</code> với nhau, và điều khiển đóng/ngắt từng chân <code>COM</code> thông qua transistor (như <strong>A1015 / 2SA1015</strong> cho Anode chung hoặc <strong>C1815 / 2SC1815</strong> cho Cathode chung) ở tần số quét trên 50Hz để mắt người nhìn thấy tất cả các số sáng đồng thời.</li>
+        <li><strong>IC giải mã chuyên dụng:</strong> Có thể dùng <strong>74LS47</strong> (cho LED Anode chung), <strong>CD4511</strong> (cho LED Cathode chung) hoặc thanh ghi dịch <strong>74HC595</strong> để tiết kiệm chân vi điều khiển.</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Vẽ ảnh bìa kỹ thuật lên Canvas để trang chủ WEBTINH tự động trích xuất làm thumbnail
+      function drawPinoutCover() {
+        const canvas = document.createElement('canvas');
+        canvas.width = 900;
+        canvas.height = 560;
+        const ctx = canvas.getContext('2d');
+
+        // Nền tối chuẩn PCB
+        ctx.fillStyle = '#060d18';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Lưới kỹ thuật
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+        ctx.lineWidth = 1;
+        for (let x = 0; x < canvas.width; x += 30) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+        }
+        for (let y = 0; y < canvas.height; y += 30) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+        }
+
+        // Tiêu đề
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = 'bold 21px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('SƠ ĐỒ CHÂN & CẤU TẠO LED 7 ĐOẠN (10 CHÂN CHUẨN)', 450, 42);
+
+        // Vẽ khối LED 7 đoạn bên trái
+        const boxX = 110, boxY = 115, boxW = 240, boxH = 340;
+        ctx.fillStyle = '#1e293b';
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(boxX, boxY, boxW, boxH, 14);
+        ctx.fill();
+        ctx.stroke();
+
+        // Các thanh LED mẫu trên hình vẽ
+        function drawSegment(x, y, w, h, label, active) {
+          ctx.fillStyle = active ? '#ef4444' : '#334155';
+          ctx.beginPath();
+          ctx.roundRect(x, y, w, h, 5);
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 14px monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(label, x + w / 2, y + h / 2 + 5);
+        }
+
+        drawSegment(175, 145, 110, 18, 'a', true);
+        drawSegment(288, 168, 18, 100, 'b', true);
+        drawSegment(288, 292, 18, 100, 'c', true);
+        drawSegment(175, 396, 110, 18, 'd', true);
+        drawSegment(154, 292, 18, 100, 'e', false);
+        drawSegment(154, 168, 18, 100, 'f', false);
+        drawSegment(175, 271, 110, 18, 'g', true);
+
+        // Dấu chấm DP
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath();
+        ctx.arc(322, 405, 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = 'bold 12px monospace';
+        ctx.fillText('dp', 322, 428);
+
+        // Vẽ sơ đồ 10 chân bên phải
+        const pinX = 530, pinY = 135, pinW = 220, pinH = 300;
+        ctx.fillStyle = '#0f172a';
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.roundRect(pinX, pinY, pinW, pinH, 12);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = 'bold 16px monospace';
+        ctx.fillText('MẶT TRÊN LINH KIỆN', pinX + pinW / 2, pinY + 155);
+
+        const topPins = [
+          { num: '10', name: 'g' },
+          { num: '9', name: 'f' },
+          { num: '8', name: 'COM', com: true },
+          { num: '7', name: 'a' },
+          { num: '6', name: 'b' }
+        ];
+        const botPins = [
+          { num: '1', name: 'e' },
+          { num: '2', name: 'd' },
+          { num: '3', name: 'COM', com: true },
+          { num: '4', name: 'c' },
+          { num: '5', name: 'dp' }
+        ];
+
+        topPins.forEach((p, idx) => {
+          const px = pinX + 26 + idx * 42;
+          ctx.fillStyle = p.com ? '#10b981' : '#38bdf8';
+          ctx.fillRect(px - 6, pinY - 22, 12, 22);
+          ctx.font = 'bold 14px monospace';
+          ctx.fillText(p.num, px, pinY - 30);
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillText(p.name, px, pinY + 22);
+        });
+
+        botPins.forEach((p, idx) => {
+          const px = pinX + 26 + idx * 42;
+          ctx.fillStyle = p.com ? '#10b981' : '#38bdf8';
+          ctx.fillRect(px - 6, pinY + pinH, 12, 22);
+          ctx.font = 'bold 14px monospace';
+          ctx.fillText(p.num, px, pinY + pinH + 40);
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillText(p.name, px, pinY + pinH - 12);
+        });
+
+        // Chú thích chân đáy
+        ctx.fillStyle = '#10b981';
+        ctx.font = '15px sans-serif';
+        ctx.fillText('Chân 3 & Chân 8 là chân chung (COM): nối +VCC (Anode chung) hoặc GND (Cathode chung)', 450, 520);
+
+        const imgEl = document.getElementById('led7-pinout-img');
+        if (imgEl) imgEl.src = canvas.toDataURL('image/png');
+      }
+
+      // 2. Logic công cụ mô phỏng LED 7 đoạn
+      const SEG_ORDER = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'dp'];
+      const PRESETS = {
+        '0': ['a','b','c','d','e','f'],
+        '1': ['b','c'],
+        '2': ['a','b','d','e','g'],
+        '3': ['a','b','c','d','g'],
+        '4': ['b','c','f','g'],
+        '5': ['a','c','d','f','g'],
+        '6': ['a','c','d','e','f','g'],
+        '7': ['a','b','c'],
+        '8': ['a','b','c','d','e','f','g'],
+        '9': ['a','b','c','d','f','g'],
+        'A': ['a','b','c','e','f','g'],
+        'b': ['c','d','e','f','g'],
+        'C': ['a','d','e','f'],
+        'd': ['b','c','d','e','g'],
+        'E': ['a','d','e','f','g'],
+        'F': ['a','e','f','g']
+      };
+
+      let state = { a: true, b: true, c: true, d: true, e: true, f: true, g: false, dp: false };
+      let mode = 'CA';
+
+      window.toggleSeg = function (seg) {
+        state[seg] = !state[seg];
+        updateSim();
+      };
+
+      window.setMode = function (newMode) {
+        mode = newMode;
+        document.getElementById('btn-ca').classList.toggle('active', mode === 'CA');
+        document.getElementById('btn-cc').classList.toggle('active', mode === 'CC');
+        updateSim();
+      };
+
+      function applyPreset(ch) {
+        const activeList = PRESETS[ch] || [];
+        SEG_ORDER.forEach(s => { state[s] = activeList.includes(s); });
+        updateSim();
+      }
+
+      function updateSim() {
+        SEG_ORDER.forEach(s => {
+          const el = document.getElementById('seg-' + s);
+          if (el) el.classList.toggle('on', state[s]);
+        });
+
+        let byteVal = 0;
+        let binStr = '';
+        // MSB -> LSB: dp g f e d c b a
+        for (let i = 7; i >= 0; i--) {
+          const segName = SEG_ORDER[i];
+          const isLit = state[segName];
+          const bit = mode === 'CA' ? (isLit ? 0 : 1) : (isLit ? 1 : 0);
+          byteVal = (byteVal << 1) | bit;
+          binStr += bit;
+        }
+
+        const hexStr = '0x' + byteVal.toString(16).toUpperCase().padStart(2, '0');
+        const activeNames = SEG_ORDER.filter(s => state[s]);
+
+        document.getElementById('out-hex').textContent = hexStr;
+        document.getElementById('out-bin').textContent = '0b' + binStr;
+        document.getElementById('out-segs').textContent = activeNames.length ? activeNames.join(', ') : '(Tắt toàn bộ)';
+      }
+
+      function initPresetsAndTable() {
+        const presetContainer = document.getElementById('preset-buttons');
+        Object.keys(PRESETS).forEach(ch => {
+          const btn = document.createElement('button');
+          btn.className = 'btn preset-btn';
+          btn.textContent = ch;
+          btn.onclick = () => applyPreset(ch);
+          presetContainer.appendChild(btn);
+        });
+
+        const tbody = document.getElementById('code-table-body');
+        ['0','1','2','3','4','5','6','7','8','9'].forEach(digit => {
+          const lit = PRESETS[digit];
+          let ccVal = 0;
+          const bits = [];
+          for (let i = 7; i >= 0; i--) {
+            const b = lit.includes(SEG_ORDER[i]) ? 1 : 0;
+            ccVal = (ccVal << 1) | b;
+            bits.push(b);
+          }
+          const caVal = (~ccVal) & 0xFF;
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><strong>${digit}</strong></td>
+            ${bits.map(b => `<td>${b}</td>`).join('')}
+            <td><code>0x${caVal.toString(16).toUpperCase().padStart(2, '0')}</code></td>
+            <td><code>0x${ccVal.toString(16).toUpperCase().padStart(2, '0')}</code></td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', function () {
+        drawPinoutCover();
+        initPresetsAndTable();
+        updateSim();
+      });
+    })();
+  </script>
+</body>
+</html>
