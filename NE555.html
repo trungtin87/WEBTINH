@@ -1,0 +1,1402 @@
+```html
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- =====================================================================
+         TỐI ƯU HÓA SEO KỸ THUẬT & ON-PAGE SEO (TIẾNG VIỆT)
+         ===================================================================== -->
+    <title>IC NE555 Là Gì? Sơ Đồ Chân, Cấu Tạo, Nguyên Lý & Công Cụ Tính Toán 555 Timer</title>
+    <meta name="description" content="Tìm hiểu chi tiết từ A-Z về vi mạch định thời huyền thoại IC NE555: sơ đồ chân DIP-8, cấu tạo khối bên trong, 3 chế độ hoạt động (Astable, Monostable, Bistable), thông số kỹ thuật và công cụ tính tần số trực tuyến.">
+    <meta name="keywords" content="IC 555, NE555, sơ đồ chân IC 555, nguyên lý hoạt động 555, mạch tạo xung 555, Astable 555, Monostable 555, tính toán tần số 555, linh kiện điện tử">
+    <meta name="author" content="Kỹ Thuật Điện Tử Việt Nam">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <link rel="canonical" href="https://example.edu.vn/cam-nang-ic-dinh-thoi-ne555">
+
+    <!-- Open Graph / Facebook / Zalo SEO -->
+    <meta property="og:locale" content="vi_VN">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="IC NE555 Là Gì? Sơ Đồ Chân, Nguyên Lý & Công Cụ Tính Toán Trực Quan">
+    <meta property="og:description" content="Khám phá toàn bộ kiến thức về huyền thoại điện tử NE555 Timer kèm hình ảnh sơ đồ kỹ thuật chuẩn xác và bộ tính toán xung nhịp trực tiếp.">
+    <meta property="og:url" content="https://example.edu.vn/cam-nang-ic-dinh-thoi-ne555">
+    <meta property="og:site_name" content="Cẩm Nang Điện Tử Thực Hành">
+    <!-- Placeholder Base64 OG Image (sẽ được cập nhật tự động bằng ảnh Base64 chất lượng cao khi khởi chạy) -->
+    <meta id="og-image-meta" property="og:image" content="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==">
+    <meta property="og:image:alt" content="Sơ đồ chân và nguyên lý hoạt động IC định thời NE555">
+
+    <!-- Twitter Card SEO -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="IC NE555 Là Gì? Sơ Đồ Chân, Cấu Tạo & Tính Toán Xung Nhịp">
+    <meta name="twitter:description" content="Hướng dẫn chi tiết sơ đồ chân DIP-8, cấu tạo nội tại và 3 chế độ mạch kinh điển của IC NE555.">
+    <meta id="twitter-image-meta" name="twitter:image" content="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==">
+
+    <!-- Dữ liệu có cấu trúc Schema.org JSON-LD (TechArticle + FAQPage) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "TechArticle",
+          "headline": "IC NE555 Là Gì? Sơ Đồ Chân, Cấu Tạo, Nguyên Lý & Công Cụ Tính Toán 555 Timer",
+          "description": "Tài liệu kỹ thuật toàn diện bằng tiếng Việt về vi mạch tích hợp định thời NE555 (555 Timer), bao gồm sơ đồ chân DIP-8, kiến trúc khối bên trong, các chế độ dao động Astable, Monostable, Bistable và công cụ mô phỏng xung.",
+          "author": {
+            "@type": "Organization",
+            "name": "Cẩm Nang Điện Tử Thực Hành"
+          },
+          "datePublished": "2026-01-15",
+          "dateModified": "2026-12-13",
+          "inLanguage": "vi",
+          "proficiencyLevel": "Beginner to Advanced",
+          "keywords": "NE555, 555 Timer, sơ đồ chân 555, mạch dao động đa hài, mạch đơn ổn"
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Tại sao vi mạch này lại có tên gọi là 555?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Có giai thoại cho rằng tên 555 xuất phát từ 3 điện trở 5kΩ mắc nối tiếp bên trong tạo thành cầu phân áp chuẩn, tuy nhiên theo kỹ sư thiết kế Hans Camenzind, giám đốc tiếp thị Art Fury đã chọn con số 555 đơn giản vì nghe rất bắt tai và dễ nhớ."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Điện áp hoạt động an toàn của IC NE555 là bao nhiêu?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Dòng IC NE555 tiêu chuẩn (công nghệ lưỡng cực BJT) hoạt động ổn định trong dải điện áp từ 4.5V đến 15V (tối đa tuyệt đối 16V - 18V tùy hãng). Nếu dùng phiên bản CMOS như LMC555 hoặc TLC555, điện áp có thể xuống thấp tới 1.5V - 2V."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Chân số 5 (CTRL / Control Voltage) của IC 555 dùng để làm gì nếu không sử dụng?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Nếu không dùng để điều chế độ rộng xung (PWM) hoặc thay đổi ngưỡng so sánh, chân số 5 nên được nối xuống mass (GND) thông qua một tụ gốm 10nF (103) để lọc nhiễu nguồn và giúp mạch dao động ổn định hơn."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "IC NE555 có thể điều khiển trực tiếp Rơ-le hoặc Động cơ DC không?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ngõ ra chân số 3 của NE555 cung cấp dòng tối đa lên đến 200mA, đủ sức kích trực tiếp các rơ-le 5V/12V cỡ nhỏ hoặc đèn LED công suất thấp. Tuy nhiên, bắt buộc phải mắc thêm diode dập xung ngược (như 1N4007) song song cuộn hút rơ-le để bảo vệ IC."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Inter & JetBrains Mono cho thông số kỹ thuật -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        pcb: {
+                            950: '#06110e',
+                            900: '#0b1e19',
+                            800: '#123128',
+                            700: '#1a473a',
+                            500: '#10b981',
+                            400: '#34d399',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-emerald-500 selection:text-slate-950">
+
+    <!-- =====================================================================
+         THANH ĐIỀU HƯỚNG (HEADER & NAV)
+         ===================================================================== -->
+    <header class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-md border-b border-emerald-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo thương hiệu kỹ thuật -->
+                <a href="#top" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
+                        <span class="font-mono font-bold text-slate-950 text-sm tracking-tighter">555</span>
+                    </div>
+                    <div>
+                        <span class="font-bold text-white text-lg tracking-tight block leading-none">NE555<span class="text-emerald-400">.VN</span></span>
+                        <span class="text-[11px] text-slate-400 font-mono">Cẩm Nang Vi Mạch Định Thời</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav aria-label="Điều hướng chính" class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+                    <a href="#tong-quan" class="hover:text-emerald-400 transition-colors">Tổng Quan</a>
+                    <a href="#so-do-chan" class="hover:text-emerald-400 transition-colors">Sơ Đồ Chân</a>
+                    <a href="#cau-tao" class="hover:text-emerald-400 transition-colors">Cấu Tạo Khối</a>
+                    <a href="#che-do-hoat-dong" class="hover:text-emerald-400 transition-colors">3 Chế Độ Mạch</a>
+                    <a href="#cong-cu-tinh" class="px-3.5 py-2 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500 hover:text-slate-950 font-semibold transition-all">
+                        ⚡ Tính Toán Xung
+                    </a>
+                </nav>
+
+                <!-- Nút mở menu Mobile -->
+                <button id="mobile-menu-btn" type="button" aria-label="Mở menu điều hướng" class="md:hidden p-2.5 rounded-lg text-slate-300 hover:bg-slate-800 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-4 space-y-2">
+            <a href="#tong-quan" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800">1. Tổng Quan & Lịch Sử</a>
+            <a href="#so-do-chan" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800">2. Sơ Đồ Chân DIP-8</a>
+            <a href="#cau-tao" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800">3. Cấu Tạo Bên Trong</a>
+            <a href="#che-do-hoat-dong" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800">4. 3 Chế Độ Hoạt Động</a>
+            <a href="#cong-cu-tinh" class="block px-3 py-2.5 rounded-lg bg-emerald-500 text-slate-950 font-bold text-center">⚡ Công Cụ Tính Toán NE555</a>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         PHẦN HERO (GIỚI THIỆU NỔI BẬT - H1)
+         ===================================================================== -->
+    <main id="top">
+        <section class="relative overflow-hidden pt-12 pb-16 lg:pt-20 lg:pb-24 border-b border-slate-800/80">
+            <!-- Hiệu ứng lưới mạch in nền -->
+            <div class="absolute inset-0 bg-[radial-gradient(#10b98118_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                <div class="grid lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                            HUYỀN THOẠI BÁN DẪN TỪ NĂM 1971 • HƠN 1 TỶ CHIP/NĂM
+                        </div>
+                        
+                        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
+                            IC Định Thời <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-amber-400">NE555</span>: Trái Tim Của Mọi Mạch Điện Tử
+                        </h1>
+                        
+                        <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+                            Từ mạch nháy đèn LED đơn giản cho người mới bắt đầu đến bộ điều chế độ rộng xung (PWM) trong công nghiệp — khám phá toàn bộ <strong>sơ đồ chân</strong>, <strong>cấu tạo nội tại</strong>, <strong>nguyên lý 3 chế độ hoạt động</strong> và công cụ tính toán xung nhịp trực quan ngay tại đây.
+                        </p>
+
+                        <div class="flex flex-wrap gap-4 pt-2">
+                            <a href="#cong-cu-tinh" class="px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold shadow-lg shadow-emerald-500/25 transition-all flex items-center gap-2">
+                                <span>Mở Bộ Tính Tần Số 555</span>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                            </a>
+                            <a href="#so-do-chan" class="px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold border border-slate-700 transition-all">
+                                Xem Sơ Đồ Chân & Chức Năng
+                            </a>
+                        </div>
+
+                        <!-- Thẻ thông số nhanh -->
+                        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800/80">
+                            <div>
+                                <div class="text-2xl sm:text-3xl font-extrabold text-white font-mono">4.5V–15V</div>
+                                <div class="text-xs text-slate-400 mt-1">Dải nguồn hoạt động</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl sm:text-3xl font-extrabold text-amber-400 font-mono">200 mA</div>
+                                <div class="text-xs text-slate-400 mt-1">Dòng kéo/đẩy ngõ ra</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400 font-mono">500 kHz</div>
+                                <div class="text-xs text-slate-400 mt-1">Tần số dao động tối đa</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Thẻ hiển thị ảnh Sơ đồ chân Base64 nổi bật ở Hero -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-slate-900/90 border border-emerald-500/30 rounded-2xl p-5 shadow-2xl shadow-emerald-950/50">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider">PINOUT • GÓI DIP-8 / SOIC-8</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-800 text-[11px] font-mono text-slate-300">Base64 Embedded</span>
+                            </div>
+                            <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800 flex items-center justify-center">
+                                <img id="img-pinout-hero" alt="Sơ đồ chân IC định thời NE555 8 chân DIP-8 tiếng Việt" class="w-full h-auto object-contain">
+                            </div>
+                            <p class="text-xs text-slate-400 mt-3 text-center">
+                                Hình 1: Sơ đồ bố trí 8 chân tiêu chuẩn của IC NE555 (nhìn từ trên xuống với khuyết định vị ở đỉnh).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             BÀI VIẾT CHUYÊN SÂU (ARTICLE)
+             ===================================================================== -->
+        <article class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-20">
+
+            <!-- PHẦN 1: TỔNG QUAN & THÔNG SỐ KỸ THUẬT -->
+            <section id="tong-quan" class="scroll-mt-24 space-y-8">
+                <div class="max-w-3xl">
+                    <span class="text-emerald-400 font-mono text-sm font-semibold tracking-wider uppercase">01. Lịch sử & Đặc tính</span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-white mt-1">IC NE555 Là Gì? Tại Sao Nó Trở Thành Huyền Thoại?</h2>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-7 space-y-4 text-slate-300 leading-relaxed">
+                        <p>
+                            <strong>IC NE555</strong> (thường gọi tắt là <strong>555 Timer</strong>) là một vi mạch tích hợp (IC) cực kỳ phổ biến dùng trong các ứng dụng định thời (timer), tạo xung dao động (oscillator) và mạch lật (flip-flop). Vi mạch này được kỹ sư tài ba <strong>Hans R. Camenzind</strong> thiết kế vào năm 1971 cho hãng Signetics và chính thức ra mắt thị trường vào năm 1972.
+                        </p>
+                        <p>
+                            Sở dĩ NE555 được mệnh danh là <em>"con chip bán chạy nhất mọi thời đại"</em> với hàng tỷ đơn vị được sản xuất mỗi năm là nhờ sự kết hợp hoàn hảo giữa: <strong>giá thành siêu rẻ</strong>, <strong>khả năng chịu tải đầu ra mạnh mẽ</strong> (lên tới 200mA, điều khiển trực tiếp LED hoặc rơ-le nhỏ), <strong>độ ổn định nhiệt cao</strong> và cách tính toán linh kiện ngoại vi vô cùng trực quan chỉ bằng vài điện trở và tụ điện.
+                        </p>
+                        <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-sm">
+                            <strong>💡 Sự thật thú vị:</strong> Bên trong một con chip NE555 nhỏ bé chỉ có 8 chân thực chất chứa tới <strong>25 transistor</strong>, <strong>2 diode</strong> và <strong>15 điện trở</strong> được tích hợp trên một đế silicon duy nhất!
+                        </div>
+                    </div>
+
+                    <!-- Bảng thông số kỹ thuật -->
+                    <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+                        <div class="px-5 py-3.5 bg-slate-800/70 border-b border-slate-700 font-semibold text-white flex items-center justify-between">
+                            <span>Thông Số Kỹ Thuật NE555</span>
+                            <span class="text-xs font-mono text-emerald-400">Datasheet Chuẩn</span>
+                        </div>
+                        <div class="divide-y divide-slate-800 text-sm">
+                            <div class="px-5 py-3 flex justify-between">
+                                <span class="text-slate-400">Điện áp cung cấp (VCC)</span>
+                                <span class="font-mono font-semibold text-white">4.5V – 15V (Max 16V)</span>
+                            </div>
+                            <div class="px-5 py-3 flex justify-between">
+                                <span class="text-slate-400">Dòng tiêu thụ tĩnh</span>
+                                <span class="font-mono font-semibold text-white">3mA (5V) – 10mA (15V)</span>
+                            </div>
+                            <div class="px-5 py-3 flex justify-between">
+                                <span class="text-slate-400">Dòng ngõ ra tối đa (Pin 3)</span>
+                                <span class="font-mono font-semibold text-emerald-400">±200 mA (Source/Sink)</span>
+                            </div>
+                            <div class="px-5 py-3 flex justify-between">
+                                <span class="text-slate-400">Tần số hoạt động tối đa</span>
+                                <span class="font-mono font-semibold text-white">~500 kHz (BJT) / 2 MHz (CMOS)</span>
+                            </div>
+                            <div class="px-5 py-3 flex justify-between">
+                                <span class="text-slate-400">Công suất tiêu tán tối đa</span>
+                                <span class="font-mono font-semibold text-white">600 mW</span>
+                            </div>
+                            <div class="px-5 py-3 flex justify-between">
+                                <span class="text-slate-400">Dải nhiệt độ làm việc</span>
+                                <span class="font-mono font-semibold text-white">0°C đến +70°C (NE555)</span>
+                            </div>
+                            <div class="px-5 py-3 flex justify-between">
+                                <span class="text-slate-400">Kiểu đóng gói phổ biến</span>
+                                <span class="font-mono font-semibold text-amber-400">DIP-8, SOIC-8, TSSOP-8</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PHẦN 2: SƠ ĐỒ CHÂN & CHỨC NĂNG CHI TIẾT 8 CHÂN -->
+            <section id="so-do-chan" class="scroll-mt-24 space-y-8">
+                <div class="max-w-3xl">
+                    <span class="text-emerald-400 font-mono text-sm font-semibold tracking-wider uppercase">02. Kết nối phần cứng</span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-white mt-1">Sơ Đồ Chân IC NE555 (DIP-8) & Chức Năng Từng Chân</h2>
+                    <p class="text-slate-400 mt-2">Thứ tự chân được đếm ngược chiều kim đồng hồ bắt đầu từ dấu chấm tròn hoặc vết lõm hình bán nguyệt ở đầu chip.</p>
+                </div>
+
+                <div class="overflow-x-auto bg-slate-900 border border-slate-800 rounded-2xl shadow-xl">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-800/80 text-slate-200 text-xs uppercase font-mono border-b border-slate-700">
+                                <th class="py-4 px-5">Chân</th>
+                                <th class="py-4 px-5">Ký Hiệu</th>
+                                <th class="py-4 px-5">Tên Tiếng Anh</th>
+                                <th class="py-4 px-5">Chức Năng & Vai Trò Kỹ Thuật</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800 text-sm">
+                            <tr class="hover:bg-slate-800/40 transition-colors">
+                                <td class="py-4 px-5 font-mono font-bold text-emerald-400">Chân 1</td>
+                                <td class="py-4 px-5 font-mono font-bold text-white">GND</td>
+                                <td class="py-4 px-5 text-slate-400">Ground</td>
+                                <td class="py-4 px-5 text-slate-300">Chân nối đất (0V), là điểm tham chiếu điện áp âm cho toàn bộ mạch.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/40 transition-colors">
+                                <td class="py-4 px-5 font-mono font-bold text-emerald-400">Chân 2</td>
+                                <td class="py-4 px-5 font-mono font-bold text-amber-400">TRIG</td>
+                                <td class="py-4 px-5 text-slate-400">Trigger</td>
+                                <td class="py-4 px-5 text-slate-300"><strong>Chân kích khởi (tích cực mức thấp):</strong> Khi điện áp tại chân này giảm xuống dưới <strong>1/3 VCC</strong>, ngõ ra chân 3 lập tức nhảy lên mức CAO (HIGH) và bắt đầu chu kỳ định thời.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/40 transition-colors">
+                                <td class="py-4 px-5 font-mono font-bold text-emerald-400">Chân 3</td>
+                                <td class="py-4 px-5 font-mono font-bold text-emerald-300">OUT</td>
+                                <td class="py-4 px-5 text-slate-400">Output</td>
+                                <td class="py-4 px-5 text-slate-300"><strong>Chân ngõ ra xung:</strong> Xuất mức CAO (~VCC - 1.5V) hoặc mức THẤP (~0.1V). Có khả năng cấp dòng hoặc hút dòng lên tới <strong>200mA</strong>.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/40 transition-colors">
+                                <td class="py-4 px-5 font-mono font-bold text-emerald-400">Chân 4</td>
+                                <td class="py-4 px-5 font-mono font-bold text-rose-400">RESET</td>
+                                <td class="py-4 px-5 text-slate-400">Reset</td>
+                                <td class="py-4 px-5 text-slate-300"><strong>Chân đặt lại (tích cực mức thấp):</strong> Khi kéo xuống dưới 0.7V (nối GND), ngõ ra chân 3 bị ép về mức THẤP bất kể trạng thái các chân khác. Bình thường nối trực tiếp lên <strong>VCC</strong>.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/40 transition-colors">
+                                <td class="py-4 px-5 font-mono font-bold text-emerald-400">Chân 5</td>
+                                <td class="py-4 px-5 font-mono font-bold text-sky-400">CTRL</td>
+                                <td class="py-4 px-5 text-slate-400">Control Voltage</td>
+                                <td class="py-4 px-5 text-slate-300"><strong>Điện áp điều khiển:</strong> Cho phép can thiệp điện áp ngoài để thay đổi ngưỡng 2/3 VCC (dùng tạo xung PWM/FM). Nếu không dùng, nối qua tụ <strong>10nF</strong> xuống GND để chống nhiễu.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/40 transition-colors">
+                                <td class="py-4 px-5 font-mono font-bold text-emerald-400">Chân 6</td>
+                                <td class="py-4 px-5 font-mono font-bold text-amber-400">THRES</td>
+                                <td class="py-4 px-5 text-slate-400">Threshold</td>
+                                <td class="py-4 px-5 text-slate-300"><strong>Chân ngưỡng:</strong> Theo dõi điện áp nạp trên tụ điện. Khi điện áp vượt quá <strong>2/3 VCC</strong>, ngõ ra chân 3 chuyển về mức THẤP và kết thúc chu kỳ định thời.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/40 transition-colors">
+                                <td class="py-4 px-5 font-mono font-bold text-emerald-400">Chân 7</td>
+                                <td class="py-4 px-5 font-mono font-bold text-purple-400">DISCH</td>
+                                <td class="py-4 px-5 text-slate-400">Discharge</td>
+                                <td class="py-4 px-5 text-slate-300"><strong>Chân xả điện:</strong> Nối với cực Collector hở của transistor xả bên trong. Khi ngõ ra chân 3 ở mức THẤP, chân 7 thông xuống GND để xả điện tích của tụ điện ngoài.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/40 transition-colors">
+                                <td class="py-4 px-5 font-mono font-bold text-emerald-400">Chân 8</td>
+                                <td class="py-4 px-5 font-mono font-bold text-rose-400">VCC</td>
+                                <td class="py-4 px-5 text-slate-400">Supply Voltage</td>
+                                <td class="py-4 px-5 text-slate-300">Chân cấp nguồn dương (+4.5V đến +15V DC).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- PHẦN 3: SƠ ĐỒ KHỐI CẤU TẠO BÊN TRONG -->
+            <section id="cau-tao" class="scroll-mt-24 space-y-8">
+                <div class="max-w-3xl">
+                    <span class="text-emerald-400 font-mono text-sm font-semibold tracking-wider uppercase">03. Kiến trúc vi mạch</span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-white mt-1">Cấu Tạo Khối Bên Trong IC NE555 Hoạt Động Như Thế Nào?</h2>
+                    <p class="text-slate-400 mt-2">Hiểu rõ 4 khối chức năng cốt lõi bên trong sẽ giúp bạn làm chủ hoàn toàn mọi biến thể mạch ứng dụng của 555.</p>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-8 items-center">
+                    <!-- Hình ảnh sơ đồ khối Base64 -->
+                    <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-mono text-amber-400 uppercase">INTERNAL BLOCK DIAGRAM • SƠ ĐỒ KHỐI NỘI TẠI</span>
+                            <span class="text-xs font-mono text-slate-400">3 × 5kΩ Divider</span>
+                        </div>
+                        <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800">
+                            <img id="img-block-diagram" alt="Sơ đồ khối cấu tạo bên trong IC NE555 với 3 điện trở 5kOhm, 2 bộ so sánh và Flip-Flop SR" class="w-full h-auto object-contain">
+                        </div>
+                        <p class="text-xs text-slate-400 mt-3 text-center">
+                            Hình 2: Sơ đồ nguyên lý khối bên trong vi mạch NE555.
+                        </p>
+                    </div>
+
+                    <!-- Giải thích 4 khối chức năng -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/40 transition-colors">
+                            <h3 class="font-bold text-white flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-md bg-emerald-500/20 text-emerald-400 font-mono text-xs flex items-center justify-center">1</span>
+                                Cầu Phân Áp Ba Điện Trở 5kΩ
+                            </h3>
+                            <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">
+                                Ba điện trở giá trị bằng nhau (<strong>5kΩ</strong>) mắc nối tiếp giữa VCC và GND tạo ra hai mức điện áp tham chiếu chuẩn xác không phụ thuộc vào giá trị tuyệt đối của nguồn: <strong>2/3 VCC</strong> (đưa vào chân (-) của Comparator 1) và <strong>1/3 VCC</strong> (đưa vào chân (+) của Comparator 2).
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/40 transition-colors">
+                            <h3 class="font-bold text-white flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-md bg-amber-500/20 text-amber-400 font-mono text-xs flex items-center justify-center">2</span>
+                                Hai Bộ So Sánh (Comparators)
+                            </h3>
+                            <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">
+                                <strong>Comparator 1 (Ngưỡng):</strong> So sánh chân 6 (THRES) với 2/3 VCC. Nếu V<sub>THRES</sub> &gt; 2/3 VCC, nó kích tín hiệu Reset (R=1) cho Flip-Flop.<br>
+                                <strong>Comparator 2 (Kích):</strong> So sánh chân 2 (TRIG) với 1/3 VCC. Nếu V<sub>TRIG</sub> &lt; 1/3 VCC, nó kích tín hiệu Set (S=1) cho Flip-Flop.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/40 transition-colors">
+                            <h3 class="font-bold text-white flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-md bg-sky-500/20 text-sky-400 font-mono text-xs flex items-center justify-center">3</span>
+                                Mạch Lật SR Flip-Flop & Tầng Đệm Ngõ Ra
+                            </h3>
+                            <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">
+                                Lưu giữ trạng thái logic (Set hoặc Reset) và đưa qua tầng khuếch đại đảo công suất (Output Stage) để xuất ra chân 3 với khả năng chịu dòng tới 200mA.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/40 transition-colors">
+                            <h3 class="font-bold text-white flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-md bg-purple-500/20 text-purple-400 font-mono text-xs flex items-center justify-center">4</span>
+                                Transistor Xả Điện (Discharge Transistor Q1)
+                            </h3>
+                            <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">
+                                Điều khiển bởi ngõ ra đảo Q̅ của Flip-Flop. Khi ngõ ra chân 3 ở mức THẤP, Q1 dẫn bão hòa, kéo chân 7 (DISCH) xuống mass để xả điện tích tụ ngoài.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PHẦN 4: 3 CHẾ ĐỘ HOẠT ĐỘNG KINH ĐIỂN -->
+            <section id="che-do-hoat-dong" class="scroll-mt-24 space-y-8">
+                <div class="max-w-3xl">
+                    <span class="text-emerald-400 font-mono text-sm font-semibold tracking-wider uppercase">04. Mạch ứng dụng cơ bản</span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-white mt-1">3 Chế Độ Hoạt Động Phổ Biến Nhất Của IC NE555</h2>
+                    <p class="text-slate-400 mt-2">Tùy thuộc vào cách mắc điện trở và tụ điện bên ngoài, NE555 có thể đảm nhiệm ba vai trò hoàn toàn khác nhau.</p>
+                </div>
+
+                <!-- Hình ảnh sơ đồ nguyên lý 3 chế độ Base64 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-mono text-emerald-400 uppercase">SCHEMATICS & WAVEFORMS • SƠ ĐỒ MẠCH & DẠNG SÓNG</span>
+                        <span class="text-xs font-mono text-slate-400">Astable • Monostable • Bistable</span>
+                    </div>
+                    <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800">
+                        <img id="img-modes-diagram" alt="Sơ đồ nguyên lý 3 chế độ hoạt động của IC 555: Astable, Monostable và Bistable kèm dạng sóng ngõ ra" class="w-full h-auto object-contain">
+                    </div>
+                    <p class="text-xs text-slate-400 mt-3 text-center">
+                        Hình 3: Sơ đồ nguyên lý kết nối linh kiện và dạng sóng ngõ ra tại chân 3 của 3 chế độ hoạt động chuẩn.
+                    </p>
+                </div>
+
+                <!-- 3 Thẻ phân tích chi tiết -->
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Chế độ 1: Astable -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-emerald-500/40 transition-all">
+                        <div>
+                            <div class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 font-mono text-xs font-semibold mb-3">
+                                CHẾ ĐỘ 1: ASTABLE
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Dao Động Đa Hài (Tạo Xung Liên Tục)</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                                Mạch không có trạng thái ổn định nào, tự động chuyển đổi liên tục giữa mức CAO và mức THẤP tạo ra chuỗi xung vuông đều đặn mà không cần tín hiệu kích ngoài. Chân 2 và chân 6 được nối chung với nhau.
+                            </p>
+                            <div class="bg-slate-950 rounded-xl p-3.5 border border-slate-800 font-mono text-xs space-y-1.5 text-slate-200">
+                                <div>• T<sub>HIGH</sub> = 0.693 × (R<sub>1</sub> + R<sub>2</sub>) × C</div>
+                                <div>• T<sub>LOW</sub> = 0.693 × R<sub>2</sub> × C</div>
+                                <div class="text-emerald-400 font-bold">• f = 1.44 / [(R<sub>1</sub> + 2R<sub>2</sub>) × C]</div>
+                                <div class="text-amber-400">• Duty = (R<sub>1</sub> + R<sub>2</sub>) / (R<sub>1</sub> + 2R<sub>2</sub>)</div>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800 text-xs text-slate-400">
+                            <strong>Ứng dụng:</strong> Đèn LED nhấp nháy, còi báo động, tạo xung clock, điều khiển PWM.
+                        </div>
+                    </div>
+
+                    <!-- Chế độ 2: Monostable -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-amber-500/40 transition-all">
+                        <div>
+                            <div class="inline-block px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 font-mono text-xs font-semibold mb-3">
+                                CHẾ ĐỘ 2: MONOSTABLE
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Đơn Ổn (Mạch Định Thời Một Xung)</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                                Bình thường ngõ ra chân 3 luôn ở mức THẤP. Khi có một xung kích mức thấp tại chân 2 (nhấn nút), ngõ ra nhảy lên mức CAO trong đúng khoảng thời gian <strong>T</strong> định trước rồi tự động trở về mức THẤP.
+                            </p>
+                            <div class="bg-slate-950 rounded-xl p-3.5 border border-slate-800 font-mono text-xs space-y-1.5 text-slate-200">
+                                <div class="text-amber-400 font-bold">• T (giây) = 1.1 × R × C</div>
+                                <div>• R tính bằng Ohm (Ω)</div>
+                                <div>• C tính bằng Farad (F)</div>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800 text-xs text-slate-400">
+                            <strong>Ứng dụng:</strong> Đèn cầu thang tự tắt, chống dội phím nhấn, mạch trễ đóng rơ-le.
+                        </div>
+                    </div>
+
+                    <!-- Chế độ 3: Bistable -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-sky-500/40 transition-all">
+                        <div>
+                            <div class="inline-block px-3 py-1 rounded-full bg-sky-500/15 text-sky-400 font-mono text-xs font-semibold mb-3">
+                                CHẾ ĐỘ 3: BISTABLE
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Lưỡng Ổn (Công Tắc Lật Flip-Flop)</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                                Không cần tụ định thời. Mạch có 2 trạng thái bền vững điều khiển bằng 2 nút nhấn: nhấn nút tại chân 2 (TRIG) để bật ngõ ra lên mức CAO (SET); nhấn nút tại chân 4 (RESET) để tắt ngõ ra về mức THẤP.
+                            </p>
+                            <div class="bg-slate-950 rounded-xl p-3.5 border border-slate-800 font-mono text-xs space-y-1.5 text-slate-200">
+                                <div class="text-sky-400 font-bold">• TRIG = 0V ➔ OUT = HIGH</div>
+                                <div class="text-rose-400 font-bold">• RESET = 0V ➔ OUT = LOW</div>
+                                <div>• Không dùng tụ C định thời</div>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800 text-xs text-slate-400">
+                            <strong>Ứng dụng:</strong> Công tắc bật/tắt 2 nút nhấn, mạch chốt cảm biến, mạch Schmitt Trigger.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PHẦN 5: CÔNG CỤ TÍNH TOÁN & MÔ PHỎNG DẠNG SÓNG TRỰC QUAN -->
+            <section id="cong-cu-tinh" class="scroll-mt-24">
+                <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/30 border border-emerald-500/30 rounded-3xl p-6 sm:p-10 shadow-2xl">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                        <div>
+                            <span class="text-emerald-400 font-mono text-xs font-semibold uppercase tracking-wider">⚡ CÔNG CỤ TƯƠNG TÁC TRỰC TIẾP</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Bộ Tính Toán Tần Số & Mô Phỏng Sóng NE555</h2>
+                        </div>
+                        <!-- Chọn chế độ tính -->
+                        <div class="inline-flex p-1 rounded-xl bg-slate-950 border border-slate-800 self-start">
+                            <button id="tab-astable" type="button" class="px-4 py-2 rounded-lg text-sm font-bold bg-emerald-500 text-slate-950 transition-all">
+                                Astable (Tạo Xung)
+                            </button>
+                            <button id="tab-monostable" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-400 hover:text-white transition-all">
+                                Monostable (Định Thời)
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid lg:grid-cols-12 gap-8 pt-8 items-start">
+                        <!-- Cột nhập thông số R1, R2, C -->
+                        <div class="lg:col-span-5 space-y-5">
+                            <!-- Điện trở R1 -->
+                            <div>
+                                <label for="input-r1" class="block text-sm font-medium text-slate-300 mb-1.5">
+                                    Điện trở R<sub>1</sub> (kΩ)
+                                </label>
+                                <div class="flex gap-2">
+                                    <input id="input-r1" type="number" min="0.1" step="0.1" value="10" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono focus:outline-none focus:border-emerald-500">
+                                    <span class="px-3.5 py-2.5 rounded-xl bg-slate-800 text-slate-300 font-mono text-sm flex items-center">kΩ</span>
+                                </div>
+                            </div>
+
+                            <!-- Điện trở R2 (Ẩn khi chọn Monostable) -->
+                            <div id="group-r2">
+                                <label for="input-r2" class="block text-sm font-medium text-slate-300 mb-1.5">
+                                    Điện trở R<sub>2</sub> (kΩ)
+                                </label>
+                                <div class="flex gap-2">
+                                    <input id="input-r2" type="number" min="0.1" step="0.1" value="47" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono focus:outline-none focus:border-emerald-500">
+                                    <span class="px-3.5 py-2.5 rounded-xl bg-slate-800 text-slate-300 font-mono text-sm flex items-center">kΩ</span>
+                                </div>
+                            </div>
+
+                            <!-- Tụ điện C -->
+                            <div>
+                                <label for="input-c" class="block text-sm font-medium text-slate-300 mb-1.5">
+                                    Tụ điện định thời C (µF)
+                                </label>
+                                <div class="flex gap-2">
+                                    <input id="input-c" type="number" min="0.0001" step="0.1" value="10" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono focus:outline-none focus:border-emerald-500">
+                                    <span class="px-3.5 py-2.5 rounded-xl bg-slate-800 text-slate-300 font-mono text-sm flex items-center">µF</span>
+                                </div>
+                            </div>
+
+                            <!-- Các nút chọn nhanh cấu hình phổ biến -->
+                            <div class="pt-2">
+                                <span class="text-xs text-slate-400 block mb-2">Gợi ý cấu hình thực tế:</span>
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" data-preset="led" class="preset-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-emerald-400 border border-slate-700">
+                                        LED Nháy ~1.4Hz
+                                    </button>
+                                    <button type="button" data-preset="buzzer" class="preset-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-amber-400 border border-slate-700">
+                                        Còi Buzzer ~1kHz
+                                    </button>
+                                    <button type="button" data-preset="pwm" class="preset-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-sky-400 border border-slate-700">
+                                        Xung Nhanh ~10kHz
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Thông báo lỗi nhập liệu (thay thế hoàn toàn alert) -->
+                            <div id="calc-error" class="hidden p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs">
+                                Vui lòng nhập giá trị R và C lớn hơn 0 để tính toán chính xác.
+                            </div>
+                        </div>
+
+                        <!-- Cột kết quả & Máy hiện sóng Oscilloscope -->
+                        <div class="lg:col-span-7 space-y-5">
+                            <!-- Lưới hiển thị kết quả số -->
+                            <div id="results-astable" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
+                                    <div class="text-xs text-slate-400">Tần số (f)</div>
+                                    <div id="res-freq" class="text-lg sm:text-xl font-bold font-mono text-emerald-400 mt-1">1.39 Hz</div>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
+                                    <div class="text-xs text-slate-400">Chu kỳ (T)</div>
+                                    <div id="res-period" class="text-lg sm:text-xl font-bold font-mono text-white mt-1">720.7 ms</div>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
+                                    <div class="text-xs text-slate-400">Duty Cycle</div>
+                                    <div id="res-duty" class="text-lg sm:text-xl font-bold font-mono text-amber-400 mt-1">54.8 %</div>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
+                                    <div class="text-xs text-slate-400">T<sub>HIGH</sub> / T<sub>LOW</sub></div>
+                                    <div id="res-th-tl" class="text-xs sm:text-sm font-bold font-mono text-sky-400 mt-1.5">395 / 326 ms</div>
+                                </div>
+                            </div>
+
+                            <div id="results-monostable" class="hidden grid-cols-2 gap-3">
+                                <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+                                    <div class="text-xs text-slate-400">Độ rộng xung ngõ ra (T)</div>
+                                    <div id="res-mono-time" class="text-2xl font-bold font-mono text-amber-400 mt-1">110.0 ms</div>
+                                </div>
+                                <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+                                    <div class="text-xs text-slate-400">Công thức áp dụng</div>
+                                    <div class="text-sm font-mono text-slate-300 mt-2">T = 1.1 × R<sub>1</sub> × C</div>
+                                </div>
+                            </div>
+
+                            <!-- Khung vẽ dạng sóng Oscilloscope trực quan -->
+                            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4">
+                                <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
+                                    <span>OSCILLOSCOPE • DẠNG SÓNG CHÂN 3 (OUT) & ĐIỆN ÁP TỤ (V<sub>C</sub>)</span>
+                                    <span class="text-emerald-400">● LIVE</span>
+                                </div>
+                                <div class="w-full h-48 relative">
+                                    <canvas id="wave-canvas" class="w-full h-full block rounded-lg"></canvas>
+                                </div>
+                                <div class="flex items-center gap-6 mt-2.5 text-xs font-mono">
+                                    <span class="flex items-center gap-1.5 text-emerald-400">
+                                        <span class="w-3 h-0.5 bg-emerald-400 inline-block"></span> Xung ngõ ra OUT (Pin 3)
+                                    </span>
+                                    <span class="flex items-center gap-1.5 text-amber-400">
+                                        <span class="w-3 h-0.5 bg-amber-400 inline-block"></span> Điện áp nạp/xả tụ V<sub>C</sub>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PHẦN 6: CÂU HỎI THƯỜNG GẶP (FAQ) -->
+            <section id="faq" class="scroll-mt-24 space-y-6">
+                <div class="max-w-3xl">
+                    <span class="text-emerald-400 font-mono text-sm font-semibold tracking-wider uppercase">05. Giải đáp thực hành</span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-white mt-1">Câu Hỏi Thường Gặp Khi Lắp Mạch IC NE555</h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-5">
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+                        <h3 class="font-bold text-white text-lg">1. Tại sao vi mạch này lại có tên gọi là 555?</h3>
+                        <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+                            Nhiều tài liệu cho rằng tên 555 bắt nguồn từ 3 điện trở 5kΩ mắc nối tiếp bên trong tạo cầu phân áp. Tuy nhiên, theo kỹ sư thiết kế Hans Camenzind, giám đốc tiếp thị Art Fury đã chọn mã số NE555 đơn giản vì con số 555 nghe rất ấn tượng và dễ ghi nhớ.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+                        <h3 class="font-bold text-white text-lg">2. Làm sao tạo Duty Cycle dưới 50% ở mạch Astable?</h3>
+                        <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+                            Ở mạch Astable chuẩn, tụ nạp qua (R1 + R2) và xả qua R2 nên Duty Cycle luôn lớn hơn 50%. Để đạt Duty Cycle từ 1% đến 99%, bạn chỉ cần mắc thêm <strong>1 diode 1N4148 song song với R2</strong> (cực Anode nối chân 7, Cathode nối chân 6) để tụ nạp chỉ qua R1.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+                        <h3 class="font-bold text-white text-lg">3. Sự khác biệt giữa NE555 và TLC555 / LMC555 là gì?</h3>
+                        <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+                            <strong>NE555</strong> dùng công nghệ lưỡng cực (BJT), chịu dòng lớn (200mA) nhưng ăn dòng tĩnh cao và cần nguồn tối thiểu 4.5V. Các bản CMOS như <strong>TLC555, LMC555, ICM7555</strong> siêu tiết kiệm pin, chạy được từ nguồn 1.5V–2V và tần số lên tới 2–3MHz.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+                        <h3 class="font-bold text-white text-lg">4. IC 555 bị nóng hoặc chết khi điều khiển Rơ-le?</h3>
+                        <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+                            Cuộn dây rơ-le là tải cảm kháng; khi ngắt điện nó sinh ra xung điện áp ngược rất lớn đánh thủng tầng ngõ ra chân 3. Hãy luôn mắc một <strong>diode 1N4007 phân cực ngược</strong> song song hai đầu cuộn hút rơ-le để dập xung bảo vệ IC.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </article>
+    </main>
+
+    <!-- =====================================================================
+         CHÂN TRANG (FOOTER)
+         ===================================================================== -->
+    <footer class="bg-slate-900/80 border-t border-slate-800 py-10 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-mono font-bold text-xs">NE555</span>
+                <span>Cẩm Nang Vi Mạch Định Thời & Kỹ Thuật Điện Tử Thực Hành.</span>
+            </div>
+            <div class="text-xs font-mono text-slate-500">
+                100% Hình Ảnh Nhúng Base64 • Chuẩn SEO Tiếng Việt
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         SCRIPT TẠO HÌNH ẢNH SƠ ĐỒ BASE64 SẮC NÉT & CÔNG CỤ TÍNH TOÁN TƯƠNG TÁC
+         ===================================================================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            /**
+             * HÀM TẠO HÌNH ẢNH SƠ ĐỒ KỸ THUẬT CHẤT LƯỢNG CAO VÀ XUẤT RA CHUỖI BASE64
+             * Đảm bảo toàn bộ thẻ <img> trên trang đều dùng src="data:image/png;base64,..."
+             */
+            function generateBase64Diagrams() {
+                try {
+                    // -------------------------------------------------------------
+                    // HÌNH 1: SƠ ĐỒ CHÂN IC NE555 (DIP-8) TIẾNG VIỆT
+                    // -------------------------------------------------------------
+                    const c1 = document.createElement('canvas');
+                    c1.width = 900;
+                    c1.height = 560;
+                    const ctx1 = c1.getContext('2d');
+
+                    // Nền tối chuẩn PCB
+                    ctx1.fillStyle = '#060d18';
+                    ctx1.fillRect(0, 0, c1.width, c1.height);
+
+                    // Lưới kỹ thuật mờ
+                    ctx1.strokeStyle = 'rgba(16, 185, 129, 0.08)';
+                    ctx1.lineWidth = 1;
+                    for (let x = 0; x < c1.width; x += 30) {
+                        ctx1.beginPath(); ctx1.moveTo(x, 0); ctx1.lineTo(x, c1.height); ctx1.stroke();
+                    }
+                    for (let y = 0; y < c1.height; y += 30) {
+                        ctx1.beginPath(); ctx1.moveTo(0, y); ctx1.lineTo(c1.width, y); ctx1.stroke();
+                    }
+
+                    // Tiêu đề trên ảnh
+                    ctx1.fillStyle = '#34d399';
+                    ctx1.font = 'bold 20px "JetBrains Mono", monospace';
+                    ctx1.textAlign = 'center';
+                    ctx1.fillText('SƠ ĐỒ CHÂN IC ĐỊNH THỜI NE555 (GÓI DIP-8)', 450, 42);
+
+                    // Thân chip IC màu đen nhám
+                    const chipX = 330, chipY = 95, chipW = 240, chipH = 400;
+                    ctx1.fillStyle = '#1e293b';
+                    ctx1.strokeStyle = '#475569';
+                    ctx1.lineWidth = 3;
+                    ctx1.beginPath();
+                    ctx1.roundRect(chipX, chipY, chipW, chipH, 16);
+                    ctx1.fill();
+                    ctx1.stroke();
+
+                    // Khuyết định vị bán nguyệt ở đỉnh chip
+                    ctx1.fillStyle = '#060d18';
+                    ctx1.beginPath();
+                    ctx1.arc(chipX + chipW / 2, chipY, 28, 0, Math.PI, false);
+                    ctx1.fill();
+                    ctx1.stroke();
+
+                    // Chấm tròn đánh dấu chân số 1
+                    ctx1.fillStyle = '#10b981';
+                    ctx1.beginPath();
+                    ctx1.arc(chipX + 34, chipY + 46, 10, 0, Math.PI * 2);
+                    ctx1.fill();
+
+                    // Chữ in laser trên lưng chip
+                    ctx1.save();
+                    ctx1.fillStyle = '#e2e8f0';
+                    ctx1.font = 'bold 34px "JetBrains Mono", monospace';
+                    ctx1.textAlign = 'center';
+                    ctx1.fillText('NE555P', 450, 280);
+                    ctx1.fillStyle = '#94a3b8';
+                    ctx1.font = '16px "JetBrains Mono", monospace';
+                    ctx1.fillText('TIMER IC', 450, 312);
+                    ctx1.restore();
+
+                    // Dữ liệu 8 chân
+                    const leftPins = [
+                        { num: '1', name: 'GND', desc: 'Mass (0V)', color: '#94a3b8' },
+                        { num: '2', name: 'TRIG', desc: 'Kích (<1/3 VCC)', color: '#fbbf24' },
+                        { num: '3', name: 'OUT', desc: 'Ngõ ra xung', color: '#34d399' },
+                        { num: '4', name: 'RESET', desc: 'Đặt lại (Mức thấp)', color: '#fb7185' }
+                    ];
+                    const rightPins = [
+                        { num: '8', name: 'VCC', desc: 'Nguồn (+4.5~15V)', color: '#fb7185' },
+                        { num: '7', name: 'DISCH', desc: 'Xả điện tụ', color: '#c084fc' },
+                        { num: '6', name: 'THRES', desc: 'Ngưỡng (>2/3 VCC)', color: '#fbbf24' },
+                        { num: '5', name: 'CTRL', desc: 'Áp điều khiển', color: '#38bdf8' }
+                    ];
+
+                    const startY = 155, stepY = 82;
+
+                    leftPins.forEach((p, idx) => {
+                        const py = startY + idx * stepY;
+                        // Chân kim loại
+                        ctx1.fillStyle = '#cbd5e1';
+                        ctx1.fillRect(chipX - 36, py - 14, 36, 28);
+                        // Số chân bên trong chip
+                        ctx1.fillStyle = '#f8fafc';
+                        ctx1.font = 'bold 18px "JetBrains Mono", monospace';
+                        ctx1.textAlign = 'left';
+                        ctx1.fillText(p.num, chipX + 16, py + 6);
+                        // Nhãn tên chân & mô tả bên trái
+                        ctx1.fillStyle = p.color;
+                        ctx1.font = 'bold 20px "JetBrains Mono", monospace';
+                        ctx1.textAlign = 'right';
+                        ctx1.fillText(p.name, chipX - 50, py - 2);
+                        ctx1.fillStyle = '#94a3b8';
+                        ctx1.font = '14px "Inter", sans-serif';
+                        ctx1.fillText(p.desc, chipX - 50, py + 18);
+                    });
+
+                    rightPins.forEach((p, idx) => {
+                        const py = startY + idx * stepY;
+                        // Chân kim loại
+                        ctx1.fillStyle = '#cbd5e1';
+                        ctx1.fillRect(chipX + chipW, py - 14, 36, 28);
+                        // Số chân bên trong chip
+                        ctx1.fillStyle = '#f8fafc';
+                        ctx1.font = 'bold 18px "JetBrains Mono", monospace';
+                        ctx1.textAlign = 'right';
+                        ctx1.fillText(p.num, chipX + chipW - 16, py + 6);
+                        // Nhãn tên chân & mô tả bên phải
+                        ctx1.fillStyle = p.color;
+                        ctx1.font = 'bold 20px "JetBrains Mono", monospace';
+                        ctx1.textAlign = 'left';
+                        ctx1.fillText(p.name, chipX + chipW + 50, py - 2);
+                        ctx1.fillStyle = '#94a3b8';
+                        ctx1.font = '14px "Inter", sans-serif';
+                        ctx1.fillText(p.desc, chipX + chipW + 50, py + 18);
+                    });
+
+                    const pinoutBase64 = c1.toDataURL('image/png');
+                    const heroImg = document.getElementById('img-pinout-hero');
+                    if (heroImg) heroImg.src = pinoutBase64;
+
+                    // Cập nhật thẻ SEO Open Graph & Twitter Image bằng chuỗi Base64 thực tế
+                    const ogMeta = document.getElementById('og-image-meta');
+                    const twMeta = document.getElementById('twitter-image-meta');
+                    if (ogMeta) ogMeta.setAttribute('content', pinoutBase64);
+                    if (twMeta) twMeta.setAttribute('content', pinoutBase64);
+
+                    // -------------------------------------------------------------
+                    // HÌNH 2: SƠ ĐỒ KHỐI CẤU TẠO BÊN TRONG IC NE555
+                    // -------------------------------------------------------------
+                    const c2 = document.createElement('canvas');
+                    c2.width = 960;
+                    c2.height = 580;
+                    const ctx2 = c2.getContext('2d');
+
+                    ctx2.fillStyle = '#060d18';
+                    ctx2.fillRect(0, 0, c2.width, c2.height);
+
+                    ctx2.fillStyle = '#fbbf24';
+                    ctx2.font = 'bold 19px "JetBrains Mono", monospace';
+                    ctx2.textAlign = 'center';
+                    ctx2.fillText('KIẾN TRÚC KHỐI BÊN TRONG VI MẠCH NE555', 480, 36);
+
+                    // Đường ray VCC trên & GND dưới
+                    ctx2.strokeStyle = '#fb7185';
+                    ctx2.lineWidth = 2.5;
+                    ctx2.beginPath(); ctx2.moveTo(140, 75); ctx2.lineTo(840, 75); ctx2.stroke();
+                    ctx2.fillStyle = '#fb7185';
+                    ctx2.font = 'bold 15px "JetBrains Mono", monospace';
+                    ctx2.textAlign = 'left';
+                    ctx2.fillText('VCC (Chân 8)', 35, 80);
+
+                    ctx2.strokeStyle = '#94a3b8';
+                    ctx2.beginPath(); ctx2.moveTo(140, 520); ctx2.lineTo(840, 520); ctx2.stroke();
+                    ctx2.fillStyle = '#94a3b8';
+                    ctx2.fillText('GND (Chân 1)', 35, 525);
+
+                    // Cầu phân áp 3 điện trở 5kOhm
+                    const resX = 200;
+                    const resPositions = [110, 240, 370];
+                    resPositions.forEach((ry, idx) => {
+                        ctx2.strokeStyle = '#38bdf8';
+                        ctx2.lineWidth = 2;
+                        ctx2.strokeRect(resX - 18, ry, 36, 75);
+                        ctx2.fillStyle = '#0f172a';
+                        ctx2.fillRect(resX - 17, ry + 1, 34, 73);
+                        ctx2.fillStyle = '#38bdf8';
+                        ctx2.font = 'bold 14px "JetBrains Mono", monospace';
+                        ctx2.textAlign = 'center';
+                        ctx2.fillText('5kΩ', resX, ry + 42);
+                    });
+
+                    // Nối dây cầu phân áp
+                    ctx2.strokeStyle = '#64748b';
+                    ctx2.beginPath();
+                    ctx2.moveTo(resX, 75); ctx2.lineTo(resX, 110);
+                    ctx2.moveTo(resX, 185); ctx2.lineTo(resX, 240);
+                    ctx2.moveTo(resX, 315); ctx2.lineTo(resX, 370);
+                    ctx2.moveTo(resX, 445); ctx2.lineTo(resX, 520);
+                    ctx2.stroke();
+
+                    // Điểm áp 2/3 VCC & 1/3 VCC
+                    ctx2.fillStyle = '#fbbf24';
+                    ctx2.font = 'bold 13px "JetBrains Mono", monospace';
+                    ctx2.textAlign = 'left';
+                    ctx2.fillText('2/3 VCC (Chân 5 CTRL)', resX + 12, 208);
+                    ctx2.fillText('1/3 VCC', resX + 12, 338);
+
+                    // Vẽ 2 Bộ So Sánh (Tam giác)
+                    function drawComparator(x, y, label) {
+                        ctx2.fillStyle = '#1e293b';
+                        ctx2.strokeStyle = '#34d399';
+                        ctx2.lineWidth = 2.5;
+                        ctx2.beginPath();
+                        ctx2.moveTo(x, y - 42);
+                        ctx2.lineTo(x + 95, y);
+                        ctx2.lineTo(x, y + 42);
+                        ctx2.closePath();
+                        ctx2.fill();
+                        ctx2.stroke();
+
+                        ctx2.fillStyle = '#e2e8f0';
+                        ctx2.font = 'bold 13px "JetBrains Mono", monospace';
+                        ctx2.textAlign = 'center';
+                        ctx2.fillText(label, x + 36, y + 5);
+                    }
+
+                    drawComparator(370, 185, 'COMP 1');
+                    drawComparator(370, 360, 'COMP 2');
+
+                    // Nối dây vào COMP 1 & COMP 2
+                    ctx2.strokeStyle = '#fbbf24';
+                    ctx2.lineWidth = 2;
+                    // Chân 6 THRES vào (+) COMP 1
+                    ctx2.beginPath(); ctx2.moveTo(80, 165); ctx2.lineTo(370, 165); ctx2.stroke();
+                    ctx2.fillStyle = '#fbbf24'; ctx2.textAlign = 'left';
+                    ctx2.fillText('Chân 6 (THRES)', 35, 155);
+                    // 2/3 VCC vào (-) COMP 1
+                    ctx2.beginPath(); ctx2.moveTo(resX, 212); ctx2.lineTo(370, 212); ctx2.stroke();
+
+                    // 1/3 VCC vào (+) COMP 2
+                    ctx2.beginPath(); ctx2.moveTo(resX, 342); ctx2.lineTo(370, 342); ctx2.stroke();
+                    // Chân 2 TRIG vào (-) COMP 2
+                    ctx2.beginPath(); ctx2.moveTo(80, 382); ctx2.lineTo(370, 382); ctx2.stroke();
+                    ctx2.fillText('Chân 2 (TRIG)', 35, 402);
+
+                    // Khối SR Flip-Flop
+                    ctx2.fillStyle = '#1e293b';
+                    ctx2.strokeStyle = '#c084fc';
+                    ctx2.lineWidth = 2.5;
+                    ctx2.beginPath();
+                    ctx2.roundRect(540, 160, 130, 225, 12);
+                    ctx2.fill();
+                    ctx2.stroke();
+
+                    ctx2.fillStyle = '#e9d5ff';
+                    ctx2.font = 'bold 16px "JetBrains Mono", monospace';
+                    ctx2.textAlign = 'center';
+                    ctx2.fillText('SR', 605, 265);
+                    ctx2.fillText('FLIP-FLOP', 605, 290);
+
+                    ctx2.font = 'bold 14px "JetBrains Mono", monospace';
+                    ctx2.fillText('R', 558, 190);
+                    ctx2.fillText('S', 558, 365);
+                    ctx2.fillText('Q̅', 652, 235);
+
+                    // Nối COMP -> Flip-Flop
+                    ctx2.strokeStyle = '#34d399';
+                    ctx2.beginPath();
+                    ctx2.moveTo(465, 185); ctx2.lineTo(540, 185);
+                    ctx2.moveTo(465, 360); ctx2.lineTo(540, 360);
+                    ctx2.stroke();
+
+                    // Chân 4 RESET
+                    ctx2.strokeStyle = '#fb7185';
+                    ctx2.beginPath();
+                    ctx2.moveTo(605, 110); ctx2.lineTo(605, 160);
+                    ctx2.stroke();
+                    ctx2.fillStyle = '#fb7185';
+                    ctx2.fillText('Chân 4 (RESET)', 605, 102);
+
+                    // Tầng đệm đảo Output Stage -> Chân 3
+                    ctx2.fillStyle = '#064e3b';
+                    ctx2.strokeStyle = '#10b981';
+                    ctx2.beginPath();
+                    ctx2.roundRect(720, 200, 105, 65, 10);
+                    ctx2.fill();
+                    ctx2.stroke();
+                    ctx2.fillStyle = '#34d399';
+                    ctx2.font = 'bold 13px "JetBrains Mono", monospace';
+                    ctx2.fillText('OUTPUT', 772, 230);
+                    ctx2.fillText('DRIVER', 772, 248);
+
+                    ctx2.strokeStyle = '#34d399';
+                    ctx2.beginPath();
+                    ctx2.moveTo(670, 232); ctx2.lineTo(720, 232);
+                    ctx2.moveTo(825, 232); ctx2.lineTo(920, 232);
+                    ctx2.stroke();
+                    ctx2.textAlign = 'right';
+                    ctx2.fillText('Chân 3 (OUT)', 930, 220);
+
+                    // Transistor xả điện Q1 -> Chân 7
+                    ctx2.strokeStyle = '#c084fc';
+                    ctx2.beginPath();
+                    ctx2.arc(750, 420, 26, 0, Math.PI * 2);
+                    ctx2.stroke();
+                    ctx2.fillStyle = '#c084fc';
+                    ctx2.textAlign = 'center';
+                    ctx2.fillText('Q1', 750, 425);
+
+                    // Nối Q̅ tới cực B của Q1 và C tới chân 7, E xuống GND
+                    ctx2.beginPath();
+                    ctx2.moveTo(695, 232); ctx2.lineTo(695, 420); ctx2.lineTo(724, 420);
+                    ctx2.moveTo(750, 446); ctx2.lineTo(750, 520);
+                    ctx2.moveTo(750, 394); ctx2.lineTo(750, 345); ctx2.lineTo(920, 345);
+                    ctx2.stroke();
+                    ctx2.textAlign = 'right';
+                    ctx2.fillText('Chân 7 (DISCH)', 930, 335);
+
+                    const blockImg = document.getElementById('img-block-diagram');
+                    if (blockImg) blockImg.src = c2.toDataURL('image/png');
+
+                    // -------------------------------------------------------------
+                    // HÌNH 3: 3 CHẾ ĐỘ HOẠT ĐỘNG & DẠNG SÓNG NGÕ RA
+                    // -------------------------------------------------------------
+                    const c3 = document.createElement('canvas');
+                    c3.width = 960;
+                    c3.height = 420;
+                    const ctx3 = c3.getContext('2d');
+
+                    ctx3.fillStyle = '#060d18';
+                    ctx3.fillRect(0, 0, c3.width, c3.height);
+
+                    const cols = [
+                        { title: '1. ASTABLE (DAO ĐỘNG)', color: '#34d399', sub: 'Tự tạo chuỗi xung vuông liên tục' },
+                        { title: '2. MONOSTABLE (ĐƠN ỔN)', color: '#fbbf24', sub: '1 xung kích -> 1 xung định thời T' },
+                        { title: '3. BISTABLE (LƯỠNG ỔN)', color: '#38bdf8', sub: '2 nút nhấn SET / RESET trạng thái' }
+                    ];
+
+                    cols.forEach((col, i) => {
+                        const bx = 24 + i * 310;
+                        const bw = 292;
+                        ctx3.fillStyle = '#0f172a';
+                        ctx3.strokeStyle = '#1e293b';
+                        ctx3.lineWidth = 2;
+                        ctx3.beginPath();
+                        ctx3.roundRect(bx, 24, bw, 372, 14);
+                        ctx3.fill();
+                        ctx3.stroke();
+
+                        ctx3.fillStyle = col.color;
+                        ctx3.font = 'bold 16px "JetBrains Mono", monospace';
+                        ctx3.textAlign = 'center';
+                        ctx3.fillText(col.title, bx + bw / 2, 58);
+
+                        ctx3.fillStyle = '#94a3b8';
+                        ctx3.font = '12px "Inter", sans-serif';
+                        ctx3.fillText(col.sub, bx + bw / 2, 80);
+
+                        // Vẽ khối IC mini tượng trưng
+                        ctx3.fillStyle = '#1e293b';
+                        ctx3.strokeStyle = col.color;
+                        ctx3.lineWidth = 2;
+                        ctx3.fillRect(bx + 96, 105, 100, 115);
+                        ctx3.strokeRect(bx + 96, 105, 100, 115);
+                        ctx3.fillStyle = '#f8fafc';
+                        ctx3.font = 'bold 16px "JetBrains Mono", monospace';
+                        ctx3.fillText('NE555', bx + 146, 168);
+
+                        // Chú thích đấu nối đặc trưng
+                        ctx3.fillStyle = '#cbd5e1';
+                        ctx3.font = '12px "JetBrains Mono", monospace';
+                        if (i === 0) {
+                            ctx3.fillText('Pin 2 nối Pin 6 + Tụ C', bx + 146, 245);
+                            ctx3.fillText('Nạp qua R1+R2, Xả qua R2', bx + 146, 265);
+                        } else if (i === 1) {
+                            ctx3.fillText('Pin 6 nối Pin 7 + Tụ C', bx + 146, 245);
+                            ctx3.fillText('Kích xung âm tại Pin 2', bx + 146, 265);
+                        } else {
+                            ctx3.fillText('Pin 2: Nút SET (Bật)', bx + 146, 245);
+                            ctx3.fillText('Pin 4: Nút RESET (Tắt)', bx + 146, 265);
+                        }
+
+                        // Khung vẽ dạng sóng ngõ ra Pin 3
+                        const wx = bx + 24, wy = 290, ww = bw - 48, wh = 80;
+                        ctx3.fillStyle = '#020617';
+                        ctx3.fillRect(wx, wy, ww, wh);
+                        ctx3.strokeStyle = col.color;
+                        ctx3.lineWidth = 2.5;
+                        ctx3.beginPath();
+
+                        if (i === 0) {
+                            // Sóng vuông liên tục
+                            ctx3.moveTo(wx + 10, wy + 60);
+                            ctx3.lineTo(wx + 30, wy + 60);
+                            ctx3.lineTo(wx + 30, wy + 20);
+                            ctx3.lineTo(wx + 85, wy + 20);
+                            ctx3.lineTo(wx + 85, wy + 60);
+                            ctx3.lineTo(wx + 125, wy + 60);
+                            ctx3.lineTo(wx + 125, wy + 20);
+                            ctx3.lineTo(wx + 180, wy + 20);
+                            ctx3.lineTo(wx + 180, wy + 60);
+                            ctx3.lineTo(wx + 230, wy + 60);
+                        } else if (i === 1) {
+                            // Xung đơn ổn
+                            ctx3.moveTo(wx + 10, wy + 60);
+                            ctx3.lineTo(wx + 60, wy + 60);
+                            ctx3.lineTo(wx + 60, wy + 20);
+                            ctx3.lineTo(wx + 165, wy + 20);
+                            ctx3.lineTo(wx + 165, wy + 60);
+                            ctx3.lineTo(wx + 230, wy + 60);
+                        } else {
+                            // Sóng lưỡng ổn giữ mức
+                            ctx3.moveTo(wx + 10, wy + 60);
+                            ctx3.lineTo(wx + 75, wy + 60);
+                            ctx3.lineTo(wx + 75, wy + 20);
+                            ctx3.lineTo(wx + 230, wy + 20);
+                        }
+                        ctx3.stroke();
+                    });
+
+                    const modesImg = document.getElementById('img-modes-diagram');
+                    if (modesImg) modesImg.src = c3.toDataURL('image/png');
+
+                } catch (err) {
+                    console.error('Lỗi khi khởi tạo sơ đồ Base64:', err);
+                }
+            }
+
+            /**
+             * BỘ TÍNH TOÁN & VẼ SÓNG OSCILLOSCOPE TƯƠNG TÁC CHO NE555
+             */
+            let currentMode = 'astable'; // 'astable' hoặc 'monostable'
+
+            const tabAstable = document.getElementById('tab-astable');
+            const tabMonostable = document.getElementById('tab-monostable');
+            const groupR2 = document.getElementById('group-r2');
+            const resAstableBox = document.getElementById('results-astable');
+            const resMonoBox = document.getElementById('results-monostable');
+
+            const inputR1 = document.getElementById('input-r1');
+            const inputR2 = document.getElementById('input-r2');
+            const inputC = document.getElementById('input-c');
+            const calcError = document.getElementById('calc-error');
+
+            const resFreq = document.getElementById('res-freq');
+            const resPeriod = document.getElementById('res-period');
+            const resDuty = document.getElementById('res-duty');
+            const resThTl = document.getElementById('res-th-tl');
+            const resMonoTime = document.getElementById('res-mono-time');
+            const waveCanvas = document.getElementById('wave-canvas');
+
+            function formatTime(seconds) {
+                if (seconds >= 1) return seconds.toFixed(2) + ' s';
+                if (seconds >= 0.001) return (seconds * 1000).toFixed(1) + ' ms';
+                return (seconds * 1e6).toFixed(1) + ' µs';
+            }
+
+            function formatFreq(hz) {
+                if (hz >= 1e6) return (hz / 1e6).toFixed(2) + ' MHz';
+                if (hz >= 1000) return (hz / 1000).toFixed(2) + ' kHz';
+                return hz.toFixed(2) + ' Hz';
+            }
+
+            function drawOscilloscope(dutyRatio, mode) {
+                if (!waveCanvas) return;
+                const rect = waveCanvas.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                waveCanvas.width = Math.max(300, rect.width * dpr);
+                waveCanvas.height = Math.max(150, rect.height * dpr);
+
+                const ctx = waveCanvas.getContext('2d');
+                ctx.scale(dpr, dpr);
+                const w = rect.width;
+                const h = rect.height;
+
+                ctx.fillStyle = '#020617';
+                ctx.fillRect(0, 0, w, h);
+
+                // Lưới oscilloscope
+                ctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+                ctx.lineWidth = 1;
+                for (let gx = 0; gx < w; gx += 32) {
+                    ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+                }
+                for (let gy = 0; gy < h; gy += 32) {
+                    ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+                }
+
+                // Đường ngưỡng tham chiếu 2/3 VCC và 1/3 VCC
+                const yHigh = h * 0.2;
+                const yLow = h * 0.82;
+                const yTwoThird = yLow - (yLow - yHigh) * (2 / 3);
+                const yOneThird = yLow - (yLow - yHigh) * (1 / 3);
+
+                ctx.setLineDash([4, 4]);
+                ctx.strokeStyle = 'rgba(251, 191, 36, 0.28)';
+                ctx.beginPath();
+                ctx.moveTo(0, yTwoThird); ctx.lineTo(w, yTwoThird);
+                ctx.moveTo(0, yOneThird); ctx.lineTo(w, yOneThird);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                ctx.fillStyle = '#64748b';
+                ctx.font = '10px "JetBrains Mono", monospace';
+                ctx.fillText('2/3 VCC', 6, yTwoThird - 4);
+                ctx.fillText('1/3 VCC', 6, yOneThird - 4);
+
+                if (mode === 'astable') {
+                    const cycles = 3;
+                    const cycleW = (w - 60) / cycles;
+                    const startX = 48;
+                    const highW = cycleW * dutyRatio;
+                    const lowW = cycleW * (1 - dutyRatio);
+
+                    // Vẽ xung ngõ ra OUT (Màu xanh ngọc)
+                    ctx.strokeStyle = '#34d399';
+                    ctx.lineWidth = 2.5;
+                    ctx.beginPath();
+                    let cx = startX;
+                    ctx.moveTo(cx, yLow);
+                    for (let i = 0; i < cycles; i++) {
+                        ctx.lineTo(cx, yHigh);
+                        ctx.lineTo(cx + highW, yHigh);
+                        ctx.lineTo(cx + highW, yLow);
+                        ctx.lineTo(cx + highW + lowW, yLow);
+                        cx += cycleW;
+                    }
+                    ctx.stroke();
+
+                    // Vẽ đường cong nạp/xả tụ Vc (Màu hổ phách)
+                    ctx.strokeStyle = '#fbbf24';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    cx = startX;
+                    ctx.moveTo(cx, yOneThird);
+                    for (let i = 0; i < cycles; i++) {
+                        ctx.quadraticCurveTo(cx + highW * 0.45, yTwoThird - 4, cx + highW, yTwoThird);
+                        ctx.quadraticCurveTo(cx + highW + lowW * 0.45, yOneThird + 4, cx + highW + lowW, yOneThird);
+                        cx += cycleW;
+                    }
+                    ctx.stroke();
+                } else {
+                    // Chế độ Monostable: 1 xung định thời duy nhất
+                    const startX = 65;
+                    const pulseW = Math.min(w - 130, Math.max(90, (w - 130) * 0.55));
+
+                    ctx.strokeStyle = '#34d399';
+                    ctx.lineWidth = 2.5;
+                    ctx.beginPath();
+                    ctx.moveTo(45, yLow);
+                    ctx.lineTo(startX, yLow);
+                    ctx.lineTo(startX, yHigh);
+                    ctx.lineTo(startX + pulseW, yHigh);
+                    ctx.lineTo(startX + pulseW, yLow);
+                    ctx.lineTo(w - 15, yLow);
+                    ctx.stroke();
+
+                    // Đường nạp tụ từ 0V lên 2/3 VCC rồi xả tức thì về 0V
+                    ctx.strokeStyle = '#fbbf24';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(45, yLow);
+                    ctx.lineTo(startX, yLow);
+                    ctx.quadraticCurveTo(startX + pulseW * 0.45, yTwoThird - 6, startX + pulseW, yTwoThird);
+                    ctx.lineTo(startX + pulseW, yLow);
+                    ctx.lineTo(w - 15, yLow);
+                    ctx.stroke();
+                }
+            }
+
+            function calculate555() {
+                const r1 = parseFloat(inputR1.value) * 1000; // Ohm
+                const r2 = parseFloat(inputR2.value) * 1000; // Ohm
+                const c = parseFloat(inputC.value) * 1e-6;   // Farad
+
+                if (isNaN(r1) || r1 <= 0 || isNaN(c) || c <= 0 || (currentMode === 'astable' && (isNaN(r2) || r2 <= 0))) {
+                    calcError.classList.remove('hidden');
+                    return;
+                }
+                calcError.classList.add('hidden');
+
+                if (currentMode === 'astable') {
+                    const tHigh = 0.693 * (r1 + r2) * c;
+                    const tLow = 0.693 * r2 * c;
+                    const period = tHigh + tLow;
+                    const freq = 1 / period;
+                    const duty = (tHigh / period) * 100;
+
+                    resFreq.textContent = formatFreq(freq);
+                    resPeriod.textContent = formatTime(period);
+                    resDuty.textContent = duty.toFixed(1) + ' %';
+                    resThTl.textContent = formatTime(tHigh) + ' / ' + formatTime(tLow);
+
+                    drawOscilloscope(duty / 100, 'astable');
+                } else {
+                    const tMono = 1.1 * r1 * c;
+                    resMonoTime.textContent = formatTime(tMono);
+                    drawOscilloscope(0.5, 'monostable');
+                }
+            }
+
+            // Chuyển đổi Tab Astable / Monostable
+            tabAstable.addEventListener('click', function () {
+                currentMode = 'astable';
+                tabAstable.className = 'px-4 py-2 rounded-lg text-sm font-bold bg-emerald-500 text-slate-950 transition-all';
+                tabMonostable.className = 'px-4 py-2 rounded-lg text-sm font-semibold text-slate-400 hover:text-white transition-all';
+                groupR2.classList.remove('hidden');
+                resAstableBox.classList.remove('hidden');
+                resMonoBox.classList.add('hidden');
+                resMonoBox.classList.remove('grid');
+                calculate555();
+            });
+
+            tabMonostable.addEventListener('click', function () {
+                currentMode = 'monostable';
+                tabMonostable.className = 'px-4 py-2 rounded-lg text-sm font-bold bg-amber-400 text-slate-950 transition-all';
+                tabAstable.className = 'px-4 py-2 rounded-lg text-sm font-semibold text-slate-400 hover:text-white transition-all';
+                groupR2.classList.add('hidden');
+                resAstableBox.classList.add('hidden');
+                resMonoBox.classList.remove('hidden');
+                resMonoBox.classList.add('grid');
+                calculate555();
+            });
+
+            // Lắng nghe thay đổi input trực tiếp
+            [inputR1, inputR2, inputC].forEach(el => {
+                el.addEventListener('input', calculate555);
+            });
+
+            // Nút cấu hình gợi ý nhanh
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const type = this.getAttribute('data-preset');
+                    if (currentMode !== 'astable') tabAstable.click();
+                    if (type === 'led') {
+                        inputR1.value = '10';
+                        inputR2.value = '47';
+                        inputC.value = '10';
+                    } else if (type === 'buzzer') {
+                        inputR1.value = '1';
+                        inputR2.value = '6.8';
+                        inputC.value = '0.1';
+                    } else if (type === 'pwm') {
+                        inputR1.value = '1';
+                        inputR2.value = '6.8';
+                        inputC.value = '0.01';
+                    }
+                    calculate555();
+                });
+            });
+
+            // Menu Mobile Toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+                });
+            }
+
+            // Khởi chạy toàn bộ sơ đồ Base64 và tính toán lần đầu
+            window.addEventListener('load', function () {
+                generateBase64Diagrams();
+                calculate555();
+            });
+
+            // Vẽ lại canvas oscilloscope khi đổi kích thước màn hình
+            window.addEventListener('resize', calculate555);
+        })();
+    </script>
+</body>
+</html>
+```
