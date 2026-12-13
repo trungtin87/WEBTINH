@@ -21,9 +21,10 @@ jobs:
           import os, glob, json, re, base64, shutil
           from datetime import datetime, timezone
 
-          # Dọn dẹp thư mục .thumbs cũ nếu còn tồn tại
-          if os.path.exists(".thumbs"):
-              shutil.rmtree(".thumbs")
+          # Xóa sạch thư mục thumbs cũ (loại bỏ cả .thumbs và file 0 bytes)
+          for d in [".thumbs", "thumbs"]:
+              if os.path.exists(d):
+                  shutil.rmtree(d)
 
           os.makedirs("thumbs", exist_ok=True)
           posts = []
@@ -37,8 +38,9 @@ jobs:
               with open(f, encoding="utf-8", errors="ignore") as html_in:
                   content = html_in.read()
 
-              # Xóa dấu ``` thừa ở cuối file nếu có
-              cleaned_content = re.sub(r"\s*```\s*$", "\n", content)
+              # Xóa markdown code fence ```html ở đầu và ``` ở cuối nếu có
+              cleaned_content = re.sub(r"^\s*```[a-zA-Z]*\s*\n?", "", content)
+              cleaned_content = re.sub(r"\s*```\s*$", "\n", cleaned_content)
 
               # Tự động gắn post-ui.js nếu file chưa có
               if "post-ui.js" not in cleaned_content:
@@ -60,14 +62,13 @@ jobs:
 
               cover_path = ""
 
-              # 1. Tìm ảnh Base64 thực sự (nằm trong thẻ <img ...>, dài > 100 ký tự và giải mã hợp lệ)
+              # 1. Tìm ảnh Base64 thực sự (trong thẻ <img>)
               for b64_m in re.finditer(r'<img[^>]+src=["\']data:image/(png|jpeg|jpg|webp|gif);base64,([^"\']+)["\']', content, re.I):
                   ext = "jpg" if b64_m.group(1).lower() == "jpeg" else b64_m.group(1).lower()
                   raw_b64 = re.sub(r"\s+", "", b64_m.group(2))
                   if len(raw_b64) < 100:
                       continue
                   try:
-                      # Bổ sung padding '=' nếu thiếu
                       padded = raw_b64 + "=" * (-len(raw_b64) % 4)
                       img_bytes = base64.b64decode(padded, validate=True)
                       if len(img_bytes) > 64:
@@ -79,18 +80,17 @@ jobs:
                   except Exception:
                       continue
 
-              # 2. Nếu không có ảnh Base64 hợp lệ, tìm link ảnh trực tiếp (https://...)
+              # 2. Tìm link ảnh trực tiếp (https://...)
               if not cover_path:
                   url_m = re.search(r'<img[^>]+src=["\'](https?://[^"\']+)["\']', content, re.I)
                   if url_m:
                       cover_path = url_m.group(1)
 
-              # 3. Nếu vẫn chưa có, trích xuất hình vẽ SVG lớn/đầu tiên làm ảnh bìa
+              # 3. Trích xuất hình vẽ SVG lớn (bỏ qua icon UI 24x24px)
               if not cover_path:
                   for svg_m in re.finditer(r"(<svg\b[\s\S]*?</svg>)", content, re.I):
                       svg_code = svg_m.group(1)
-                      # Bỏ qua icon siêu nhỏ nếu có nhiều SVG, ưu tiên sơ đồ/hình minh họa
-                      if len(svg_code) < 120:
+                      if 'viewBox="0 0 24 24"' in svg_code or len(svg_code) < 350:
                           continue
                       if "xmlns=" not in svg_code:
                           svg_code = svg_code.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"', 1)
@@ -113,7 +113,7 @@ jobs:
           with open("posts.json", "w", encoding="utf-8") as out:
               json.dump(posts, out, ensure_ascii=False, indent=2)
 
-          # Tự động cập nhật sitemap.xml và robots.txt cho SEO
+          # Tự động cập nhật sitemap.xml và robots.txt
           today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
           xml_items = "\n".join(
               f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in sitemap_urls
