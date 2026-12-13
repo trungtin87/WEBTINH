@@ -1,4 +1,5 @@
 name: Build Pinterest Blog From Saved HTML
+
 on:
   push:
     branches: [ main ]
@@ -13,55 +14,91 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Xử lý file HTML, trích ảnh bìa và gắn giao diện điều hướng
+
+      - name: Xử lý file HTML, trích ảnh bìa, tạo Sitemap SEO và gắn giao diện
         run: |
-          python3 -c '
-          import os, glob, json, re, base64
+          python3 - << 'EOF'
+          import os, glob, json, re, base64, shutil
+          from datetime import datetime, timezone
+
+          # Dọn dẹp thư mục .thumbs cũ nếu còn tồn tại
+          if os.path.exists(".thumbs"):
+              shutil.rmtree(".thumbs")
 
           os.makedirs("thumbs", exist_ok=True)
           posts = []
+          base_url = "https://trungtin87.github.io/WEBTINH"
+          sitemap_urls = [f"{base_url}/"]
 
           for f in sorted(glob.glob("*.html"), reverse=True):
-              if f == "index.html": continue
-              content = open(f, encoding="utf-8", errors="ignore").read()
-              slug = f[:-5]
-              
+              if f == "index.html":
+                  continue
+
+              with open(f, encoding="utf-8", errors="ignore") as html_in:
+                  content = html_in.read()
+
+              # Xóa dấu ``` thừa ở cuối file nếu có
+              cleaned_content = re.sub(r"\s*```\s*$", "\n", content)
+
               # Tự động gắn post-ui.js nếu file chưa có
-              if "post-ui.js" not in content:
-                  script_tag = "\n<script src=\"./post-ui.js\"></script>\n"
-                  if "</body>" in content.lower():
-                      content = re.sub(r"</body>", script_tag + "</body>", content, count=1, flags=re.I)
+              if "post-ui.js" not in cleaned_content:
+                  script_tag = '\n<script src="./post-ui.js"></script>\n'
+                  if "</body>" in cleaned_content.lower():
+                      cleaned_content = re.sub(r"</body>", script_tag + "</body>", cleaned_content, count=1, flags=re.I)
                   else:
-                      content += script_tag
+                      cleaned_content += script_tag
+
+              if cleaned_content != content:
+                  content = cleaned_content
                   with open(f, "w", encoding="utf-8") as html_out:
                       html_out.write(content)
 
+              slug = f[:-5]
               title_m = re.search(r"<title>(.*?)</title>", content, re.I | re.S)
-              cat_m = re.search(r"<meta\s+name=[\"\x27]category[\"\x27]\s+content=[\"\x27](.*?)[\"\x27]", content, re.I)
+              cat_m = re.search(r'<meta\s+name=["\']category["\']\s+content=["\'](.*?)["\']', content, re.I)
               date_m = re.match(r"^(\d{4}-\d{2}-\d{2})-(.+)\.html$", f)
 
               cover_path = ""
-              # 1. Ảnh Base64 (từ Save As Single File)
-              b64_m = re.search(r"src=[\"\x27]data:image/(png|jpeg|jpg|webp|gif);base64,([^\"\x27]+)[\"\x27]", content, re.I)
-              # 2. Link ảnh trực tiếp (https://...)
-              url_m = re.search(r"<img[^>]+src=[\"\x27](https?://[^\"\x27]+)[\"\x27]", content, re.I)
-              # 3. Hình vẽ SVG
-              svg_m = re.search(r"(<svg[\s\S]*?</svg>)", content, re.I)
 
-              if b64_m:
-                  ext = b64_m.group(1).lower()
-                  cover_path = f"./thumbs/{slug}.{ext}"
-                  with open(f"thumbs/{slug}.{ext}", "wb") as img_out:
-                      img_out.write(base64.b64decode(b64_m.group(2)))
-              elif url_m:
-                  cover_path = url_m.group(1)
-              elif svg_m:
-                  svg_code = svg_m.group(1)
-                  if "xmlns=" not in svg_code:
-                      svg_code = svg_code.replace("<svg", "<svg xmlns=\"http://www.w3.org/2000/svg\"", 1)
-                  cover_path = f"./thumbs/{slug}.svg"
-                  with open(f"thumbs/{slug}.svg", "w", encoding="utf-8") as svg_out:
-                      svg_out.write(svg_code)
+              # 1. Tìm ảnh Base64 thực sự (nằm trong thẻ <img ...>, dài > 100 ký tự và giải mã hợp lệ)
+              for b64_m in re.finditer(r'<img[^>]+src=["\']data:image/(png|jpeg|jpg|webp|gif);base64,([^"\']+)["\']', content, re.I):
+                  ext = "jpg" if b64_m.group(1).lower() == "jpeg" else b64_m.group(1).lower()
+                  raw_b64 = re.sub(r"\s+", "", b64_m.group(2))
+                  if len(raw_b64) < 100:
+                      continue
+                  try:
+                      # Bổ sung padding '=' nếu thiếu
+                      padded = raw_b64 + "=" * (-len(raw_b64) % 4)
+                      img_bytes = base64.b64decode(padded, validate=True)
+                      if len(img_bytes) > 64:
+                          out_file = f"thumbs/{slug}.{ext}"
+                          with open(out_file, "wb") as img_out:
+                              img_out.write(img_bytes)
+                          cover_path = f"./{out_file}"
+                          break
+                  except Exception:
+                      continue
+
+              # 2. Nếu không có ảnh Base64 hợp lệ, tìm link ảnh trực tiếp (https://...)
+              if not cover_path:
+                  url_m = re.search(r'<img[^>]+src=["\'](https?://[^"\']+)["\']', content, re.I)
+                  if url_m:
+                      cover_path = url_m.group(1)
+
+              # 3. Nếu vẫn chưa có, trích xuất hình vẽ SVG lớn/đầu tiên làm ảnh bìa
+              if not cover_path:
+                  for svg_m in re.finditer(r"(<svg\b[\s\S]*?</svg>)", content, re.I):
+                      svg_code = svg_m.group(1)
+                      # Bỏ qua icon siêu nhỏ nếu có nhiều SVG, ưu tiên sơ đồ/hình minh họa
+                      if len(svg_code) < 120:
+                          continue
+                      if "xmlns=" not in svg_code:
+                          svg_code = svg_code.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"', 1)
+                      out_svg = f"thumbs/{slug}.svg"
+                      with open(out_svg, "w", encoding="utf-8") as svg_out:
+                          svg_out.write(svg_code)
+                      cover_path = f"./{out_svg}"
+                      break
 
               fallback = (date_m.group(2) if date_m else slug).replace("-", " ").replace("_", " ")
               posts.append({
@@ -71,13 +108,26 @@ jobs:
                   "category": cat_m.group(1).strip() if cat_m else "Bộ sưu tập",
                   "cover": cover_path
               })
+              sitemap_urls.append(f"{base_url}/{f}")
 
           with open("posts.json", "w", encoding="utf-8") as out:
               json.dump(posts, out, ensure_ascii=False, indent=2)
-          '
+
+          # Tự động cập nhật sitemap.xml và robots.txt cho SEO
+          today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+          xml_items = "\n".join(
+              f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in sitemap_urls
+          )
+          with open("sitemap.xml", "w", encoding="utf-8") as sm:
+              sm.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{xml_items}\n</urlset>\n')
+
+          with open("robots.txt", "w", encoding="utf-8") as rb:
+              rb.write(f"User-agent: *\nAllow: /\nSitemap: {base_url}/sitemap.xml\n")
+          EOF
+
       - name: Lưu thay đổi vào repo
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add .
+          git add -A
           git diff --staged --quiet || (git commit -m "Tự động đóng gói bài viết mới" && git push)
