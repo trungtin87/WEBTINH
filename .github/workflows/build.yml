@@ -9,6 +9,11 @@ on:
 permissions:
   contents: write
 
+# Đảm bảo mỗi lần chỉ có 1 workflow chạy, tránh xung đột git push
+concurrency:
+  group: build-pinterest-blog
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -21,7 +26,6 @@ jobs:
           import os, glob, json, re, base64, shutil
           from datetime import datetime, timezone
 
-          # Xóa sạch thư mục thumbs cũ (loại bỏ cả .thumbs và file 0 bytes)
           for d in [".thumbs", "thumbs"]:
               if os.path.exists(d):
                   shutil.rmtree(d)
@@ -38,11 +42,9 @@ jobs:
               with open(f, encoding="utf-8", errors="ignore") as html_in:
                   content = html_in.read()
 
-              # Xóa markdown code fence ```html ở đầu và ``` ở cuối nếu có
               cleaned_content = re.sub(r"^\s*```[a-zA-Z]*\s*\n?", "", content)
               cleaned_content = re.sub(r"\s*```\s*$", "\n", cleaned_content)
 
-              # Tự động gắn post-ui.js nếu file chưa có
               if "post-ui.js" not in cleaned_content:
                   script_tag = '\n<script src="./post-ui.js"></script>\n'
                   if "</body>" in cleaned_content.lower():
@@ -62,7 +64,6 @@ jobs:
 
               cover_path = ""
 
-              # 1. Tìm ảnh Base64 thực sự (trong thẻ <img>)
               for b64_m in re.finditer(r'<img[^>]+src=["\']data:image/(png|jpeg|jpg|webp|gif);base64,([^"\']+)["\']', content, re.I):
                   ext = "jpg" if b64_m.group(1).lower() == "jpeg" else b64_m.group(1).lower()
                   raw_b64 = re.sub(r"\s+", "", b64_m.group(2))
@@ -80,13 +81,11 @@ jobs:
                   except Exception:
                       continue
 
-              # 2. Tìm link ảnh trực tiếp (https://...)
               if not cover_path:
                   url_m = re.search(r'<img[^>]+src=["\'](https?://[^"\']+)["\']', content, re.I)
                   if url_m:
                       cover_path = url_m.group(1)
 
-              # 3. Trích xuất hình vẽ SVG lớn (bỏ qua icon UI 24x24px)
               if not cover_path:
                   for svg_m in re.finditer(r"(<svg\b[\s\S]*?</svg>)", content, re.I):
                       svg_code = svg_m.group(1)
@@ -113,7 +112,6 @@ jobs:
           with open("posts.json", "w", encoding="utf-8") as out:
               json.dump(posts, out, ensure_ascii=False, indent=2)
 
-          # Tự động cập nhật sitemap.xml và robots.txt
           today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
           xml_items = "\n".join(
               f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in sitemap_urls
@@ -130,4 +128,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
-          git diff --staged --quiet || (git commit -m "Tự động đóng gói bài viết mới" && git push)
+          if ! git diff --staged --quiet; then
+            git commit -m "Tự động đóng gói bài viết mới"
+            git pull --rebase origin main
+            git push origin main
+          fi
