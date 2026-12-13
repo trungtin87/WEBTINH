@@ -3,11 +3,13 @@ name: Build Pinterest Blog From Saved HTML
 on:
   push:
     branches: [ main ]
-    paths: [ '*.html' ]
+    paths: [ '*.html', 'index.html', 'post-ui.js' ]
   workflow_dispatch:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: build-pinterest-blog
@@ -32,7 +34,6 @@ jobs:
           from pathlib import Path
           from playwright.sync_api import sync_playwright
 
-          # Dọn sạch thư mục thumbs cũ để không bao giờ tồn tại file 0 bytes hay thư mục .thumbs
           for d in [".thumbs", "thumbs"]:
               if os.path.exists(d):
                   shutil.rmtree(d)
@@ -52,11 +53,9 @@ jobs:
                   with open(f, encoding="utf-8", errors="ignore") as html_in:
                       content = html_in.read()
 
-                  # 1. Dọn dẹp dấu ```html / ``` thừa nếu file được dán trực tiếp từ AI
                   cleaned = re.sub(r"^\s*```[a-zA-Z]*\s*\n?", "", content)
                   cleaned = re.sub(r"\s*```\s*$", "\n", cleaned)
 
-                  # 2. Tự động gắn post-ui.js nếu chưa có
                   if "post-ui.js" not in cleaned:
                       script_tag = '\n<script src="./post-ui.js"></script>\n'
                       if "</body>" in cleaned.lower():
@@ -74,15 +73,13 @@ jobs:
                   cat_m = re.search(r'<meta\s+name=["\']category["\']\s+content=["\'](.*?)["\']', content, re.I)
                   date_m = re.match(r"^(\d{4}-\d{2}-\d{2})-(.+)\.html$", f)
 
-                  # 3. Mở trang trên trình duyệt thật để chạy xong JS/Canvas/Base64
                   file_uri = Path(f).resolve().as_uri()
                   try:
                       page.goto(file_uri, wait_until="networkidle", timeout=15000)
-                      page.wait_for_timeout(800) # Chờ thêm 0.8s cho hàm vẽ Canvas hoàn tất
+                      page.wait_for_timeout(800)
                   except Exception:
                       pass
 
-                  # 4. Tìm ảnh lớn nhất trên trang đã render (ưu tiên <img> đã load hoặc <canvas> lớn)
                   best_media = page.evaluate("""() => {
                       let candidates = [];
                       document.querySelectorAll('img').forEach(img => {
@@ -107,7 +104,6 @@ jobs:
                   cover_path = ""
                   if best_media:
                       src = best_media["src"]
-                      # Trường hợp A: Ảnh Base64 (từ Canvas vẽ ra hoặc SingleFile) -> Giải mã lưu thành file thật
                       b64_match = re.match(r"^data:image/(png|jpeg|jpg|webp|gif);base64,(.+)$", src, re.I | re.S)
                       if b64_match:
                           ext = "jpg" if b64_match.group(1).lower() == "jpeg" else b64_match.group(1).lower()
@@ -122,7 +118,6 @@ jobs:
                                   cover_path = f"./{out_file}"
                           except Exception:
                               pass
-                      # Trường hợp B: Link ảnh ngoài (https://...) -> Tải về lưu cục bộ để không bao giờ chết link
                       elif src.startswith("http://") or src.startswith("https://"):
                           try:
                               req = urllib.request.Request(src, headers={"User-Agent": "Mozilla/5.0"})
@@ -136,7 +131,7 @@ jobs:
                                           img_out.write(img_bytes)
                                       cover_path = f"./{out_file}"
                           except Exception:
-                              cover_path = src # Fallback dùng link gốc nếu server chặn tải
+                              cover_path = src
 
                   fallback_title = (date_m.group(2) if date_m else slug).replace("-", " ").replace("_", " ").title()
                   posts.append({
@@ -153,7 +148,6 @@ jobs:
           with open("posts.json", "w", encoding="utf-8") as out:
               json.dump(posts, out, ensure_ascii=False, indent=2)
 
-          # Tự động cập nhật sitemap.xml và robots.txt cho Google SEO
           today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
           xml_items = "\n".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in sitemap_urls)
           with open("sitemap.xml", "w", encoding="utf-8") as sm:
@@ -173,3 +167,19 @@ jobs:
             git pull --rebase origin main
             git push origin main
           fi
+
+      - name: Chuẩn bị gói xuất bản GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Xuất bản trực tiếp lên GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
