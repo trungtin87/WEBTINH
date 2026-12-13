@@ -12,5 +12,12 @@
     "title": "IC NE555 Là Gì? Sơ Đồ Chân, Cấu Tạo, Nguyên Lý & Công Cụ Tính Toán 555 Timer",
     "category": "Bộ sưu tập",
     "cover": "./thumbs/NE555.png"
+  },
+  {
+    "url": "./Led7doan.html",
+    "date": "",
+    "title": "LED 7 Đoạn Là Gì? Sơ Đồ Chân, Anode/Cathode Chung & Bộ Tạo Mã Hex Trực Tuyến",
+    "category": "Điện tử",
+    "cover": "./thumbs/Led7doan.png"
   }
 ]
