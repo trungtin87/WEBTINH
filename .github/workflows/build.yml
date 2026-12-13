@@ -18,7 +18,7 @@ jobs:
           python3 -c '
           import os, glob, json, re, base64
 
-          os.makedirs(".thumbs", exist_ok=True)
+          os.makedirs("thumbs", exist_ok=True)
           posts = []
 
           for f in sorted(glob.glob("*.html"), reverse=True):
