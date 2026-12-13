@@ -9,7 +9,6 @@ on:
 permissions:
   contents: write
 
-# Đảm bảo mỗi lần chỉ có 1 workflow chạy, tránh xung đột git push
 concurrency:
   group: build-pinterest-blog
   cancel-in-progress: false
@@ -20,102 +19,143 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Xử lý file HTML, trích ảnh bìa, tạo Sitemap SEO và gắn giao diện
+      - name: Cài đặt Playwright để render trang & trích xuất ảnh thật
+        run: |
+          pip install playwright
+          playwright install chromium
+
+      - name: Xử lý HTML, trích xuất ảnh bìa từ DOM/Canvas, tạo SEO Sitemap
         run: |
           python3 - << 'EOF'
-          import os, glob, json, re, base64, shutil
+          import os, glob, json, re, base64, shutil, urllib.request
           from datetime import datetime, timezone
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
 
+          # Dọn sạch thư mục thumbs cũ để không bao giờ tồn tại file 0 bytes hay thư mục .thumbs
           for d in [".thumbs", "thumbs"]:
               if os.path.exists(d):
                   shutil.rmtree(d)
-
           os.makedirs("thumbs", exist_ok=True)
+
           posts = []
           base_url = "https://trungtin87.github.io/WEBTINH"
           sitemap_urls = [f"{base_url}/"]
 
-          for f in sorted(glob.glob("*.html"), reverse=True):
-              if f == "index.html":
-                  continue
+          html_files = [f for f in sorted(glob.glob("*.html"), reverse=True) if f != "index.html"]
 
-              with open(f, encoding="utf-8", errors="ignore") as html_in:
-                  content = html_in.read()
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              page = browser.new_page(viewport={"width": 1280, "height": 900})
 
-              cleaned_content = re.sub(r"^\s*```[a-zA-Z]*\s*\n?", "", content)
-              cleaned_content = re.sub(r"\s*```\s*$", "\n", cleaned_content)
+              for f in html_files:
+                  with open(f, encoding="utf-8", errors="ignore") as html_in:
+                      content = html_in.read()
 
-              if "post-ui.js" not in cleaned_content:
-                  script_tag = '\n<script src="./post-ui.js"></script>\n'
-                  if "</body>" in cleaned_content.lower():
-                      cleaned_content = re.sub(r"</body>", script_tag + "</body>", cleaned_content, count=1, flags=re.I)
-                  else:
-                      cleaned_content += script_tag
+                  # 1. Dọn dẹp dấu ```html / ``` thừa nếu file được dán trực tiếp từ AI
+                  cleaned = re.sub(r"^\s*```[a-zA-Z]*\s*\n?", "", content)
+                  cleaned = re.sub(r"\s*```\s*$", "\n", cleaned)
 
-              if cleaned_content != content:
-                  content = cleaned_content
-                  with open(f, "w", encoding="utf-8") as html_out:
-                      html_out.write(content)
+                  # 2. Tự động gắn post-ui.js nếu chưa có
+                  if "post-ui.js" not in cleaned:
+                      script_tag = '\n<script src="./post-ui.js"></script>\n'
+                      if "</body>" in cleaned.lower():
+                          cleaned = re.sub(r"</body>", script_tag + "</body>", cleaned, count=1, flags=re.I)
+                      else:
+                          cleaned += script_tag
 
-              slug = f[:-5]
-              title_m = re.search(r"<title>(.*?)</title>", content, re.I | re.S)
-              cat_m = re.search(r'<meta\s+name=["\']category["\']\s+content=["\'](.*?)["\']', content, re.I)
-              date_m = re.match(r"^(\d{4}-\d{2}-\d{2})-(.+)\.html$", f)
+                  if cleaned != content:
+                      content = cleaned
+                      with open(f, "w", encoding="utf-8") as html_out:
+                          html_out.write(content)
 
-              cover_path = ""
+                  slug = f[:-5]
+                  title_m = re.search(r"<title>(.*?)</title>", content, re.I | re.S)
+                  cat_m = re.search(r'<meta\s+name=["\']category["\']\s+content=["\'](.*?)["\']', content, re.I)
+                  date_m = re.match(r"^(\d{4}-\d{2}-\d{2})-(.+)\.html$", f)
 
-              for b64_m in re.finditer(r'<img[^>]+src=["\']data:image/(png|jpeg|jpg|webp|gif);base64,([^"\']+)["\']', content, re.I):
-                  ext = "jpg" if b64_m.group(1).lower() == "jpeg" else b64_m.group(1).lower()
-                  raw_b64 = re.sub(r"\s+", "", b64_m.group(2))
-                  if len(raw_b64) < 100:
-                      continue
+                  # 3. Mở trang trên trình duyệt thật để chạy xong JS/Canvas/Base64
+                  file_uri = Path(f).resolve().as_uri()
                   try:
-                      padded = raw_b64 + "=" * (-len(raw_b64) % 4)
-                      img_bytes = base64.b64decode(padded, validate=True)
-                      if len(img_bytes) > 64:
-                          out_file = f"thumbs/{slug}.{ext}"
-                          with open(out_file, "wb") as img_out:
-                              img_out.write(img_bytes)
-                          cover_path = f"./{out_file}"
-                          break
+                      page.goto(file_uri, wait_until="networkidle", timeout=15000)
+                      page.wait_for_timeout(800) # Chờ thêm 0.8s cho hàm vẽ Canvas hoàn tất
                   except Exception:
-                      continue
+                      pass
 
-              if not cover_path:
-                  url_m = re.search(r'<img[^>]+src=["\'](https?://[^"\']+)["\']', content, re.I)
-                  if url_m:
-                      cover_path = url_m.group(1)
+                  # 4. Tìm ảnh lớn nhất trên trang đã render (ưu tiên <img> đã load hoặc <canvas> lớn)
+                  best_media = page.evaluate("""() => {
+                      let candidates = [];
+                      document.querySelectorAll('img').forEach(img => {
+                          const src = img.getAttribute('src') || '';
+                          const w = img.naturalWidth || img.width || 0;
+                          const h = img.naturalHeight || img.height || 0;
+                          if (src && !src.includes('post-ui') && (w >= 120 || src.startsWith('data:image') || src.startsWith('http'))) {
+                              candidates.push({ type: 'img', src: src, area: (w * h) || 10000 });
+                          }
+                      });
+                      document.querySelectorAll('canvas').forEach(cv => {
+                          if (cv.width >= 200 && cv.height >= 120) {
+                              try {
+                                  candidates.push({ type: 'canvas', src: cv.toDataURL('image/png'), area: cv.width * cv.height });
+                              } catch (e) {}
+                          }
+                      });
+                      candidates.sort((a, b) => b.area - a.area);
+                      return candidates.length > 0 ? candidates[0] : null;
+                  }""")
 
-              if not cover_path:
-                  for svg_m in re.finditer(r"(<svg\b[\s\S]*?</svg>)", content, re.I):
-                      svg_code = svg_m.group(1)
-                      if 'viewBox="0 0 24 24"' in svg_code or len(svg_code) < 350:
-                          continue
-                      if "xmlns=" not in svg_code:
-                          svg_code = svg_code.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"', 1)
-                      out_svg = f"thumbs/{slug}.svg"
-                      with open(out_svg, "w", encoding="utf-8") as svg_out:
-                          svg_out.write(svg_code)
-                      cover_path = f"./{out_svg}"
-                      break
+                  cover_path = ""
+                  if best_media:
+                      src = best_media["src"]
+                      # Trường hợp A: Ảnh Base64 (từ Canvas vẽ ra hoặc SingleFile) -> Giải mã lưu thành file thật
+                      b64_match = re.match(r"^data:image/(png|jpeg|jpg|webp|gif);base64,(.+)$", src, re.I | re.S)
+                      if b64_match:
+                          ext = "jpg" if b64_match.group(1).lower() == "jpeg" else b64_match.group(1).lower()
+                          raw_b64 = re.sub(r"\s+", "", b64_match.group(2))
+                          try:
+                              padded = raw_b64 + "=" * (-len(raw_b64) % 4)
+                              img_bytes = base64.b64decode(padded)
+                              if len(img_bytes) > 100:
+                                  out_file = f"thumbs/{slug}.{ext}"
+                                  with open(out_file, "wb") as img_out:
+                                      img_out.write(img_bytes)
+                                  cover_path = f"./{out_file}"
+                          except Exception:
+                              pass
+                      # Trường hợp B: Link ảnh ngoài (https://...) -> Tải về lưu cục bộ để không bao giờ chết link
+                      elif src.startswith("http://") or src.startswith("https://"):
+                          try:
+                              req = urllib.request.Request(src, headers={"User-Agent": "Mozilla/5.0"})
+                              with urllib.request.urlopen(req, timeout=10) as resp:
+                                  img_bytes = resp.read()
+                                  ctype = resp.headers.get("Content-Type", "").lower()
+                                  ext = "webp" if "webp" in ctype else ("png" if "png" in ctype else "jpg")
+                                  if len(img_bytes) > 200:
+                                      out_file = f"thumbs/{slug}.{ext}"
+                                      with open(out_file, "wb") as img_out:
+                                          img_out.write(img_bytes)
+                                      cover_path = f"./{out_file}"
+                          except Exception:
+                              cover_path = src # Fallback dùng link gốc nếu server chặn tải
 
-              fallback = (date_m.group(2) if date_m else slug).replace("-", " ").replace("_", " ")
-              posts.append({
-                  "url": "./" + f,
-                  "date": date_m.group(1) if date_m else "",
-                  "title": title_m.group(1).strip() if title_m else fallback,
-                  "category": cat_m.group(1).strip() if cat_m else "Bộ sưu tập",
-                  "cover": cover_path
-              })
-              sitemap_urls.append(f"{base_url}/{f}")
+                  fallback_title = (date_m.group(2) if date_m else slug).replace("-", " ").replace("_", " ").title()
+                  posts.append({
+                      "url": "./" + f,
+                      "date": date_m.group(1) if date_m else "",
+                      "title": title_m.group(1).strip() if title_m else fallback_title,
+                      "category": cat_m.group(1).strip() if cat_m else "Bộ sưu tập",
+                      "cover": cover_path
+                  })
+                  sitemap_urls.append(f"{base_url}/{f}")
+
+              browser.close()
 
           with open("posts.json", "w", encoding="utf-8") as out:
               json.dump(posts, out, ensure_ascii=False, indent=2)
 
+          # Tự động cập nhật sitemap.xml và robots.txt cho Google SEO
           today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-          xml_items = "\n".join(
-              f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in sitemap_urls
-          )
+          xml_items = "\n".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in sitemap_urls)
           with open("sitemap.xml", "w", encoding="utf-8") as sm:
               sm.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{xml_items}\n</urlset>\n')
 
@@ -129,7 +169,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
           if ! git diff --staged --quiet; then
-            git commit -m "Tự động đóng gói bài viết mới"
+            git commit -m "Tự động đóng gói bài viết và ảnh bìa"
             git pull --rebase origin main
             git push origin main
           fi
